@@ -19,7 +19,7 @@ SIGNALS = ("day", "night")
 class Lab:
     """一段时间上的实验台。first、last 是列号（含两头）。模型只训练一次，反复用。"""
 
-    def __init__(self, panel, first, last, cases, warm_first, boosting=None):
+    def __init__(self, panel, first, last, cases, warm_first, boosting=None, methods=METHODS):
         self.p, self.first, self.last, self.cases = panel, first, last, cases
         self.base = panel.base_year_mean
         self.rows, self.inj = injected_use(panel, cases)
@@ -29,10 +29,12 @@ class Lab:
         self.clean, self.dirty = {}, {}      # 预期值：真实数据的、插了假故障的
         for weeks in (4, 8):
             self._rules(weeks)
-        for s in SIGNALS:
-            e = regression_expected(panel, panel.use[s], d0, d1)
-            self.clean["regression", s], self.dirty["regression", s] = e, e[self.rows]
-        self._boost(boosting, d0, d1)
+        if "regression" in methods:
+            for s in SIGNALS:
+                e = regression_expected(panel, panel.use[s], d0, d1)
+                self.clean["regression", s], self.dirty["regression", s] = e, e[self.rows]
+        if "boosting" in methods:
+            self._boost(boosting, d0, d1)
 
     def _rules(self, weeks):
         for s in SIGNALS:

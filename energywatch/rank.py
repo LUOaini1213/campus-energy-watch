@@ -2,6 +2,7 @@
 import numpy as np
 
 from . import config
+from .evaluate import Lab
 from .inject import Case, added_use, usual_hourly
 
 POLICIES = ["waste", "alarm_waste", "usage", "eui_gap", "random", "oracle"]
@@ -78,3 +79,49 @@ def paired_gap(a, b, seed, times=1000):
     d = a - b
     g = d[rng.integers(0, len(d), size=(times, len(d)))].mean(axis=1)
     return {"gap": float(d.mean()), "low": float(np.quantile(g, 0.025)), "high": float(np.quantile(g, 0.975))}
+
+
+def week_tables(rounds, panel, first, last, warm, boosting, method, options, limits):
+    """每一轮每块表四个数：估计多用、总用量、报没报警、真正插进去的浪费。没出故障的表用真实数据。"""
+    line = np.array([limits[m] for m in panel.meter])
+    flat = [c for _, cs in rounds for c in cs]
+    week = [w for w, cs in rounds for _ in cs]
+    faulty, clean = [], None
+    for i in range(0, len(flat), 1000):
+        part = flat[i:i + 1000]
+        lab = Lab(panel, first, last, part, warm, boosting=boosting, methods=[method])
+        if clean is None:
+            e = lab._expected(lab.clean, method, options, "day")
+            clean = (np.nan_to_num(panel.use["day"] - e), np.nan_to_num(panel.use["day"]),
+                     lab.scores(method, options) > line[:, None])
+        e, z = lab._expected(lab.dirty, method, options, "day"), lab.scores(method, options, injected=True)
+        for k, c in enumerate(part):
+            w = slice(week[i + k], week[i + k] + 7)
+            faulty.append((np.nansum(lab.inj["day"][k, w] - e[k, w]), np.nansum(lab.inj["day"][k, w]),
+                           float((z[k, w] > line[c.row]).any()), added_in_week(panel, c, w.start)))
+    out, at = [], 0
+    for w, cs in rounds:
+        t = {"excess": clean[0][:, w:w + 7].sum(1), "used": clean[1][:, w:w + 7].sum(1),
+             "alarmed": clean[2][:, w:w + 7].any(1).astype(float), "injected": np.zeros(len(panel.meter))}
+        for c in cs:
+            t["excess"][c.row], t["used"][c.row], t["alarmed"][c.row], t["injected"][c.row] = faulty[at]
+            at += 1
+        out.append(t)
+    return out
+
+
+def summarise(panel, tables, price):
+    """price：每块表的单价。返回前 1 到 15 栋的覆盖曲线、前 5 栋的覆盖、和按总用能排的差。"""
+    per_sqm = panel.base_year_mean["day"] / panel.sqm
+    above = np.zeros(len(panel.meter))
+    for u in set(panel.usage):
+        for m in config.METERS:
+            pick = (panel.usage == u) & (panel.meter == m)
+            if pick.any():
+                above[pick] = np.maximum(per_sqm[pick] - np.median(per_sqm[pick]), 0) * panel.sqm[pick]
+    eui_gap = score_building(above * price, panel.building, sorted(set(panel.building)))
+    c = simulate(tables, panel.building, price, eui_gap)
+    return {"rounds": len(c["waste"]), "curve": {p: [round(float(v), 4) for v in c[p].mean(0)] for p in POLICIES},
+            "at5": {p: float(c[p][:, 4].mean()) for p in POLICIES},
+            "waste_minus_usage": paired_gap(c["waste"][:, 4], c["usage"][:, 4], config.SEED_BOOT),
+            "alarm_minus_usage": paired_gap(c["alarm_waste"][:, 4], c["usage"][:, 4], config.SEED_BOOT)}

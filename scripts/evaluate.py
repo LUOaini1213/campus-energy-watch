@@ -2,13 +2,13 @@
 
     python scripts/evaluate.py --period tune        # 演练，结果写 data/dryrun_*，不进仓
     python scripts/evaluate.py --period holdout --why "第一次"   # 留出期，每跑一次记一笔
+    python scripts/evaluate.py --period holdout --replay         # 重算一遍，核对和存档一样
 """
 import argparse
 import csv
 import json
-import subprocess
 import time
-from datetime import date, datetime
+from datetime import date
 
 import _path  # noqa: F401
 import numpy as np
@@ -18,24 +18,25 @@ from energywatch import detect as D
 from energywatch.arrays import load_panel
 from energywatch.db import connect
 from energywatch.evaluate import METHODS, SIGNALS, Lab, bootstrap_gap, choose, recall_table
+from energywatch.holdlog import note
 from energywatch.inject import sample_cases
 from energywatch.models import Boosting
-from energywatch.rank import POLICIES, added_in_week, draw_rounds, paired_gap, simulate
+from energywatch.rank import draw_rounds, summarise, week_tables
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--period", choices=["tune", "holdout"], required=True)
 ap.add_argument("--why", default="")
+ap.add_argument("--replay", action="store_true")
 args = ap.parse_args()
 hold = args.period == "holdout"
 if hold:
-    assert args.why, "跑留出期要写原因"
+    assert args.why or args.replay, "跑留出期要写原因"
     first_day, last_day, seed, draws = config.HOLD_START, config.HOLD_END, config.SEED_HOLD, 2
     warm_day, out_dir, prefix = date(2017, 7, 1), config.RESULTS, "holdout"
-    log = config.RESULTS / "holdout_log.json"
-    runs = json.loads(log.read_text(encoding="utf-8")) if log.exists() else []
-    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=config.ROOT, capture_output=True, text=True).stdout.strip()
-    runs.append({"n": len(runs) + 1, "when": datetime.now().strftime("%Y-%m-%d %H:%M"), "commit": commit, "why": args.why})
-    log.write_text(json.dumps(runs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    if args.replay:   # 重算核对：写到 data/，和 results/ 里存的逐字节比，不算又看了一次
+        out_dir = config.ROOT / "data"
+    else:
+        note(args.why)
 else:
     first_day, last_day, seed, draws = config.TUNE_START, config.TUNE_END, 777, 1
     warm_day, out_dir, prefix = date(2017, 1, 1), config.ROOT / "data", "dryrun"
@@ -124,82 +125,29 @@ with open(out_dir / f"{prefix}_cases.csv", "w", encoding="utf-8", newline="") as
 say("选中", chosen)
 
 # 先查哪几栋：只用选中的算法
-opt = tuning["methods"][chosen]["options"]
-line = np.array([tuning["methods"][chosen]["limits"][str(config.BUDGET)][m] for m in panel.meter])
 price = np.array([config.USD_PER_KWH[m] for m in panel.meter])
-eui16 = base["day"] / panel.sqm
-usage_of = {}
-con = connect(read_only=True)
-for b, u in con.execute("SELECT building_id, usage FROM building").fetchall():
-    usage_of[b] = u
-con.close()
-usage = np.array([usage_of[b] for b in panel.building])
-
-
-def week_tables(rounds):
-    out = []
-    flat = [c for _, cs in rounds for c in cs]
-    week = np.array([w for w, cs in rounds for _ in cs])
-    ex, us, al, inj = [], [], [], []
-    clean_excess = clean_used = clean_alarm = None
-    for i in range(0, len(flat), 1000):
-        part = flat[i:i + 1000]
-        lab = Lab(panel, first, last, part, warm, boosting=boost)
-        cs, ds = lab.scores(chosen, opt), lab.scores(chosen, opt, injected=True)
-        e, e2 = lab._expected(lab.clean, chosen, opt, "day"), lab._expected(lab.dirty, chosen, opt, "day")
-        if clean_excess is None:
-            clean_excess = np.nan_to_num(panel.use["day"] - e)
-            clean_used = np.nan_to_num(panel.use["day"])
-            clean_alarm = cs > line[:, None]
-        for k, c in enumerate(part):
-            w = week[i + k]
-            ex.append(np.nansum(lab.inj["day"][k, w:w + 7] - e2[k, w:w + 7]))
-            us.append(np.nansum(lab.inj["day"][k, w:w + 7]))
-            al.append(bool((ds[k, w:w + 7] > line[c.row]).any()))
-            inj.append(added_in_week(panel, c, w))
-        say("排先后", min(i + 1000, len(flat)), "/", len(flat))
-    at = 0
-    for w, cs in rounds:
-        t = {"excess": clean_excess[:, w:w + 7].sum(1), "used": clean_used[:, w:w + 7].sum(1),
-             "alarmed": clean_alarm[:, w:w + 7].any(1).astype(float), "injected": np.zeros(len(panel.meter))}
-        for c in cs:
-            t["excess"][c.row], t["used"][c.row] = ex[at], us[at]
-            t["alarmed"][c.row], t["injected"][c.row] = float(al[at]), inj[at]
-            at += 1
-        out.append(t)
-    return out
-
-
-def summarise(tables, price):
-    gap_m = np.zeros(len(panel.meter))
-    for u in set(usage):
-        for m in config.METERS:
-            pick = (usage == u) & (panel.meter == m)
-            gap_m[pick] = np.maximum(eui16[pick] - np.median(eui16[pick]), 0) * panel.sqm[pick]
-    names = sorted(set(panel.building))
-    eui_gap = np.array([(gap_m * price)[panel.building == n].sum() for n in names])
-    c = simulate(tables, panel.building, price, eui_gap)
-    return {"rounds": len(c["waste"]), "curve": {p: [round(float(v), 4) for v in c[p].mean(0)] for p in POLICIES},
-            "at5": {p: float(c[p][:, 4].mean()) for p in POLICIES},
-            "waste_minus_usage": paired_gap(c["waste"][:, 4], c["usage"][:, 4], config.SEED_BOOT),
-            "alarm_minus_usage": paired_gap(c["alarm_waste"][:, 4], c["usage"][:, 4], config.SEED_BOOT)}
-
-
 rank_seed = config.SEED_RANK if hold else 888
-tables = week_tables(draw_rounds(panel, first, last, 500, 0.2, rank_seed))
-elec = week_tables(draw_rounds(panel, first, last, 500, 0.2, rank_seed + 1, only="electricity"))
+setup = dict(panel=panel, first=first, last=last, warm=warm, boosting=boost, method=chosen,
+             options=tuning["methods"][chosen]["options"], limits=tuning["methods"][chosen]["limits"][str(config.BUDGET)])
+tables = week_tables(draw_rounds(panel, first, last, 500, 0.2, rank_seed), **setup)
+elec = week_tables(draw_rounds(panel, first, last, 500, 0.2, rank_seed + 1, only="electricity"), **setup)
 is_cool, is_heat = panel.meter == "chilledwater", panel.meter == "heat"
 ranking = {
     "faulty_buildings": round(0.2 * len(set(panel.building))), "usd_per_kwh": config.USD_PER_KWH,
-    "money": summarise(tables, price),
-    "electricity_only": summarise(elec, np.where(panel.meter == "electricity", 1.0, 0.0)),
+    "money": summarise(panel, tables, price),
+    "electricity_only": summarise(panel, elec, np.where(panel.meter == "electricity", 1.0, 0.0)),
     "price_checks": {
-        "冷价减半": summarise(tables, np.where(is_cool, price * 0.5, price)),
-        "冷价加倍": summarise(tables, np.where(is_cool, price * 2, price)),
-        "冷的读数其实大了 3.517 倍": summarise(tables, np.where(is_cool, price / 3.51685, price)),
-        "热价减半": summarise(tables, np.where(is_heat, price * 0.5, price)),
-        "热价加倍": summarise(tables, np.where(is_heat, price * 2, price)),
+        "冷价减半": summarise(panel, tables, np.where(is_cool, price * 0.5, price)),
+        "冷价加倍": summarise(panel, tables, np.where(is_cool, price * 2, price)),
+        "冷的读数其实大了 3.517 倍": summarise(panel, tables, np.where(is_cool, price / 3.51685, price)),
+        "热价减半": summarise(panel, tables, np.where(is_heat, price * 0.5, price)),
+        "热价加倍": summarise(panel, tables, np.where(is_heat, price * 2, price)),
     },
 }
 save("_ranking", ranking)
 say("完成")
+if args.replay:
+    for name in ("holdout.json", "holdout_cases.csv", "holdout_ranking.json"):
+        same = (config.RESULTS / name).read_bytes() == (out_dir / name).read_bytes()
+        print(name, "和存档一致" if same else "和存档不一样")
+        assert same
