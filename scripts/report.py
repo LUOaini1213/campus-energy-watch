@@ -173,7 +173,7 @@ def slow_change(r):
 
 
 slow = sorted((r for r in elec if r["weather_adjusted_change"] >= 0.10), key=lambda r: -r["extra_kwh_vs_last_year"])
-total_use = {r["meter"]: r["kwh"] for r in rows(con, "SELECT meter, SUM(kwh_day) AS kwh FROM daily WHERE year(d) = 2017 GROUP BY 1")}
+total_use = {r["meter"]: r["kwh"] for r in rows(con, "SELECT meter, ROUND(SUM(kwh_day)) AS kwh FROM daily WHERE year(d) = 2017 GROUP BY 1 ORDER BY 1")}
 med = lambda key, m: float(np.median([r[key] for r in metrics if r["meter"] == m]))  # noqa: E731
 summary = {
     "tree_minus_rule1_by_meter": {m: compare(m, "boosting", "rule1") for m in config.METERS},

@@ -110,7 +110,7 @@ Efren 是按事先写好的挑选办法排第一的。Beau 排第二，Lydia 是
 ```bash
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt   # Linux 和 Mac 用 .venv/bin/python
-python scripts/run_all.py      # 下载约 344 MB，核对校验码，重算全部结果，约 10 分钟
+python scripts/run_all.py      # 下载约 344 MB，核对校验码，重算全部结果，约 13 分钟（4 核笔记本）
 python -m pytest               # 测试，不需要下载数据
 python scripts/mutation_check.py   # 故意改坏代码，看测试会不会变红
 python scripts/sql.py "SELECT * FROM building LIMIT 5"   # 直接查数据库
@@ -118,7 +118,7 @@ python scripts/sql.py "SELECT * FROM building LIMIT 5"   # 直接查数据库
 
 留出的最后四个月一共看过 4 次，每次为什么看，记在 `results/holdout_log.json`。`run_all.py` 重算时只核对结果和存档是否一样。
 
-测试 0 项。改坏代码 26 处，26 处被测试发现。
+测试 59 项。改坏代码 26 处，26 处被测试发现。
 
 ## 没做到的
 

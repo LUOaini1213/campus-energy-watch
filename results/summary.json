@@ -455,9 +455,9 @@
  ],
  "slow_change_count": 7,
  "use_2017_kwh": {
-  "electricity": 138412613.7974,
-  "chilledwater": 1128885365.330293,
-  "heat": 29002869.0954
+  "chilledwater": 1128885365.0,
+  "electricity": 138412614.0,
+  "heat": 29002869.0
  },
  "events": {
   "electricity": 48,

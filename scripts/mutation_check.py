@@ -43,7 +43,7 @@ MUTATIONS = [  # (文件, 原来的, 改坏的, 坏在哪, 先跑哪个测试)
 
 
 def run(folder, target):
-    args = [sys.executable, "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider"] + ([f"tests/{target}.py"] if target else [])
+    args = [sys.executable, "-m", "pytest", "-x", "-p", "no:cacheprovider"] + ([f"tests/{target}.py"] if target else [])
     done = subprocess.run(args, cwd=folder, capture_output=True, text=True, encoding="utf-8", errors="replace")
     passed = re.search(r"(\d+) passed", done.stdout)
     return done.returncode, int(passed.group(1)) if passed else 0

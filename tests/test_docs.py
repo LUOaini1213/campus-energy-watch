@@ -24,6 +24,7 @@ def test_headline_numbers_can_be_recounted_from_the_case_list(v):
     import csv
     rows = list(csv.DictReader(open(config.RESULTS / "holdout_cases.csv", encoding="utf-8")))
     assert v["n_cases"] == f"{len(rows):,}"
+    assert v["n_tests"] > 40 and v["mut_total"] >= 12, "先跑一遍 scripts/mutation_check.py"
     for key, col in (("rule1_recall", "rule1_equal"), ("tree_recall", "boosting_equal")):
         assert v[key] == f"{sum(int(r[col]) > 0 for r in rows) / len(rows) * 100:.1f}%"
     elec = [r for r in rows if r["meter"] == "electricity"]
