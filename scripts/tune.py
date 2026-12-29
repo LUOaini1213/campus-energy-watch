@@ -70,7 +70,7 @@ for m in METHODS:
     out["methods"][m] = {
         "tried": tried, "options": best, "limits": limits,
         "false_alarms": lab.false_alarms(clean, limits[str(config.BUDGET)]),
-        "recall": recall_table(lab, lab.detect(clean, dirty, limits[str(config.BUDGET)])),
+        "recall": recall_table(panel, cases, lab.detect(clean, dirty, limits[str(config.BUDGET)])),
     }
 (config.RESULTS / "tuning.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n",
                                             encoding="utf-8", newline="\n")

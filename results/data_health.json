@@ -1,0 +1,110 @@
+{
+ "site": "Bull",
+ "three_meter_buildings": 88,
+ "kept_buildings": 76,
+ "dropped": [
+  "Bull_assembly_Maren",
+  "Bull_education_Annette",
+  "Bull_education_Bernice",
+  "Bull_education_Clarita",
+  "Bull_education_Delia",
+  "Bull_education_Matilda",
+  "Bull_lodging_Anibal",
+  "Bull_lodging_Danielle",
+  "Bull_lodging_Leonard",
+  "Bull_lodging_Terence",
+  "Bull_office_Mai",
+  "Bull_office_Trevor"
+ ],
+ "hours": 4000032,
+ "flags": {
+  "chilledwater": {
+   "missing": 2354,
+   "ok": 1330612,
+   "spike": 378
+  },
+  "electricity": {
+   "missing": 2051,
+   "ok": 1306888,
+   "spike": 158,
+   "zero": 24247
+  },
+  "heat": {
+   "missing": 1629,
+   "ok": 1331107,
+   "spike": 495,
+   "stuck": 113
+  }
+ },
+ "days": {
+  "chilledwater": {
+   "meter_days": 55556,
+   "usable": 55529
+  },
+  "electricity": {
+   "meter_days": 55556,
+   "usable": 53886
+  },
+  "heat": {
+   "meter_days": 55556,
+   "usable": 55500
+  }
+ },
+ "same_series_pairs": [],
+ "area": {
+  "lo": 0.09290131755848346,
+  "hi": 0.09290363276657969,
+  "min_sqm": 1892.6,
+  "max_sqm": 69275.1,
+  "total_sqm": 1181561.3
+ },
+ "usage": {
+  "Education": 48,
+  "Entertainment/public assembly": 11,
+  "Lodging/residential": 9,
+  "Office": 6,
+  "Public services": 2
+ },
+ "electricity_gap_days_top": [
+  {
+   "day": "2016-01-20",
+   "meters_without_day": 76
+  },
+  {
+   "day": "2016-01-25",
+   "meters_without_day": 76
+  },
+  {
+   "day": "2016-01-26",
+   "meters_without_day": 76
+  },
+  {
+   "day": "2016-02-26",
+   "meters_without_day": 76
+  },
+  {
+   "day": "2016-03-30",
+   "meters_without_day": 76
+  },
+  {
+   "day": "2016-05-11",
+   "meters_without_day": 76
+  },
+  {
+   "day": "2016-07-01",
+   "meters_without_day": 76
+  },
+  {
+   "day": "2016-07-02",
+   "meters_without_day": 76
+  },
+  {
+   "day": "2016-07-03",
+   "meters_without_day": 76
+  },
+  {
+   "day": "2016-07-04",
+   "meters_without_day": 76
+  }
+ ]
+}

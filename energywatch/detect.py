@@ -89,6 +89,14 @@ def combine(day_score, night_score):
     return np.where(np.isnan(day_score), np.nan, np.fmax(day_score, night_score))
 
 
+def persist(score, days):
+    """连续 days 天都超线才报 = 拿这几天里最低的那个分数去比报警线。中间缺一天就不报。"""
+    if days == 1:
+        return score
+    padded = np.concatenate([np.full((score.shape[0], days - 1), np.nan), score], axis=1)
+    return np.min(np.lib.stride_tricks.sliding_window_view(padded, days, axis=1), axis=-1)
+
+
 def quota(budget):
     """把「每栋楼每周几个报警日」换成「每块表每天报警的比例」：三种表平分，一周七天。"""
     return budget / len(config.METERS) / 7

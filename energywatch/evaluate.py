@@ -9,12 +9,10 @@ from .models import Boosting, regression_expected
 METHODS = ["rule1", "rule2", "regression", "boosting"]
 METHOD_CN = {"rule1": "规则一：同星期中位数", "rule2": "规则二：再看全园", "regression": "线性回归",
              "boosting": "梯度提升树"}
-OPTIONS = {
-    "rule1": [dict(weeks=w, width=d, smooth=s) for w in (4, 8) for d in (28, 56) for s in (1, 3)],
-    "rule2": [dict(weeks=w, width=d, smooth=s) for w in (4, 8) for d in (28, 56) for s in (1, 3)],
-    "regression": [dict(width=d, smooth=s) for d in (28, 56) for s in (1, 3)],
-    "boosting": [dict(width=d, smooth=s) for d in (28, 56) for s in (1, 3)],
-}
+ALARM_STYLES = [dict(smooth=1, hold=1), dict(smooth=3, hold=1), dict(smooth=1, hold=2), dict(smooth=1, hold=3)]
+OPTIONS = {m: [dict(**w, width=d, **a) for w in weeks for d in (28, 56) for a in ALARM_STYLES]
+           for m, weeks in (("rule1", [dict(weeks=4), dict(weeks=8)]), ("rule2", [dict(weeks=4), dict(weeks=8)]),
+                            ("regression", [{}]), ("boosting", [{}]))}
 SIGNALS = ("day", "night")
 
 
@@ -84,8 +82,10 @@ class Lab:
         for s in SIGNALS:
             base = self.base[s][self.rows] if injected else self.base[s]
             parts.append(D.anomaly_score(use[s], self._expected(store, method, opt, s), base,
-                                         opt["width"], opt["smooth"], self.first))
-        return D.combine(*parts)[:, : self.last + 1]
+                                         opt["width"], opt["smooth"], self.first - opt["hold"] + 1))
+        score = D.persist(D.combine(*parts), opt["hold"])[:, : self.last + 1]
+        score[:, : self.first] = np.nan
+        return score
 
     def thresholds(self, score, budget):
         return {m: D.threshold(score[self.group == m, self.first:], D.quota(budget)) for m in config.METERS}
@@ -115,11 +115,11 @@ class Lab:
         return out
 
 
-def recall_table(lab, day_found):
+def recall_table(panel, cases, day_found):
     """查全和几天查到，按类型、大小、表种分开。"""
-    kind = np.array([c.kind for c in lab.cases])
-    size = np.array([c.size for c in lab.cases])
-    meter = lab.group[lab.rows]
+    kind = np.array([c.kind for c in cases])
+    size = np.array([c.size for c in cases])
+    meter = panel.meter[[c.row for c in cases]]
     hit = day_found > 0
 
     def one(pick):
@@ -138,11 +138,11 @@ def recall_table(lab, day_found):
     }
 
 
-def bootstrap_gap(lab, found_a, found_b, seed, times=1000):
+def bootstrap_gap(panel, cases, found_a, found_b, seed, times=1000):
     """查全之差（a 减 b）的 95% 区间。按楼整栋重抽，因为同一栋楼的案例不是互相独立的。"""
     rng = np.random.default_rng(seed)
-    names = sorted(set(lab.p.building))
-    b = lab.p.building[lab.rows]
+    b = panel.building[[c.row for c in cases]]
+    names = sorted(set(b))
     diff = (found_a > 0).astype(float) - (found_b > 0).astype(float)
     total = np.array([diff[b == n].sum() for n in names])
     count = np.array([(b == n).sum() for n in names])
@@ -150,3 +150,15 @@ def bootstrap_gap(lab, found_a, found_b, seed, times=1000):
     gaps = total[pick].sum(1) / count[pick].sum(1)
     return {"gap": float(diff.mean()), "low": float(np.quantile(gaps, 0.025)),
             "high": float(np.quantile(gaps, 0.975))}
+
+
+def choose(gaps, realised_total, order=METHODS):
+    """设计稿第 7 节的选法：从最简单的往上走，够格才换。gaps[(复杂的, 当前的)] 是查全之差和区间。"""
+    current, steps = order[0], []
+    for m in order[1:]:
+        g = gaps[m, current]
+        ok = g["gap"] >= 0.05 and g["low"] > 0 and realised_total[m] <= 2 * config.BUDGET
+        steps.append({"from": current, "to": m, **g, "realised_false_alarms": realised_total[m], "switch": bool(ok)})
+        if ok:
+            current = m
+    return current, steps
