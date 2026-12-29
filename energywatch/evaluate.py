@@ -1,0 +1,152 @@
+"""四种算法放在一起：算预期、算分数、定报警线、看查全。"""
+import numpy as np
+
+from . import config
+from . import detect as D
+from .inject import injected_use
+from .models import Boosting, regression_expected
+
+METHODS = ["rule1", "rule2", "regression", "boosting"]
+METHOD_CN = {"rule1": "规则一：同星期中位数", "rule2": "规则二：再看全园", "regression": "线性回归",
+             "boosting": "梯度提升树"}
+OPTIONS = {
+    "rule1": [dict(weeks=w, width=d, smooth=s) for w in (4, 8) for d in (28, 56) for s in (1, 3)],
+    "rule2": [dict(weeks=w, width=d, smooth=s) for w in (4, 8) for d in (28, 56) for s in (1, 3)],
+    "regression": [dict(width=d, smooth=s) for d in (28, 56) for s in (1, 3)],
+    "boosting": [dict(width=d, smooth=s) for d in (28, 56) for s in (1, 3)],
+}
+SIGNALS = ("day", "night")
+
+
+class Lab:
+    """一段时间上的实验台。first、last 是列号（含两头）。模型只训练一次，反复用。"""
+
+    def __init__(self, panel, first, last, cases, warm_first, boosting=None):
+        self.p, self.first, self.last, self.cases = panel, first, last, cases
+        self.base = panel.base_year_mean
+        self.rows, self.inj = injected_use(panel, cases)
+        self.group = panel.meter
+        d0, d1 = panel.days[warm_first], panel.days[last]
+        self.warm_first = warm_first
+        self.clean, self.dirty = {}, {}      # 预期值：真实数据的、插了假故障的
+        for weeks in (4, 8):
+            self._rules(weeks)
+        for s in SIGNALS:
+            e = regression_expected(panel, panel.use[s], d0, d1)
+            self.clean["regression", s], self.dirty["regression", s] = e, e[self.rows]
+        self._boost(boosting, d0, d1)
+
+    def _rules(self, weeks):
+        for s in SIGNALS:
+            y, base = self.p.use[s], self.base[s]
+            e1 = D.same_weekday_expected(y, weeks)
+            ratio = D.ratio_for_factor(y, e1, base)
+            factor = D.campus_factor(ratio, self.group)
+            self.clean["rule1", weeks, s] = e1
+            self.clean["rule2", weeks, s] = e1 * factor
+            self.clean["factor", weeks, s] = factor
+            y2 = self.inj[s]
+            e2 = D.same_weekday_expected(y2, weeks)
+            ratio2 = D.ratio_for_factor(y2, e2, base[self.rows])
+            f2 = factor[self.rows].copy()
+            for k, c in enumerate(self.cases):   # 自己变了，全园的中位数也会跟着动一点
+                w = slice(c.start, c.start + c.days)
+                peers = (self.group == self.group[c.row]) & (np.arange(len(self.group)) != c.row)
+                f2[k, w] = D.nanmedian(np.vstack([ratio[peers][:, w], ratio2[k, w]]).T)
+            f2 = np.where(np.isnan(f2), 1.0, f2)
+            self.dirty["rule1", weeks, s] = e2
+            self.dirty["rule2", weeks, s] = e2 * f2
+            self.dirty["factor", weeks, s] = f2
+
+    def _boost(self, given, d0, d1):
+        p = self.p
+        self.boost = given or Boosting(p)
+        for s in SIGNALS:
+            e1, f = self.clean["rule1", 8, s], self.clean["factor", 8, s]
+            if not given:
+                self.boost.fit(p.use[s], e1, f, self.base[s], s, d0, d1)
+            for store, rule, fac, idx in ((self.clean, e1, f, np.arange(len(p.building))),
+                                          (self.dirty, self.dirty["rule1", 8, s], self.dirty["factor", 8, s],
+                                           self.rows)):
+                out = np.full(rule.shape, np.nan)
+                i, j = np.meshgrid(np.arange(len(idx)), np.arange(self.warm_first, self.last + 1), indexing="ij")
+                i, j = i.ravel(), j.ravel()
+                out[i, j] = self.boost.predict(s, idx[i], j, rule[i, j], fac[i, j], self.base[s][idx[i]])
+                store["boosting", s] = out
+
+    def _expected(self, store, method, opt, s):
+        return store[(method, opt["weeks"], s) if "weeks" in opt else (method, s)]
+
+    def scores(self, method, opt, injected=False):
+        store = self.dirty if injected else self.clean
+        use = self.inj if injected else self.p.use
+        parts = []
+        for s in SIGNALS:
+            base = self.base[s][self.rows] if injected else self.base[s]
+            parts.append(D.anomaly_score(use[s], self._expected(store, method, opt, s), base,
+                                         opt["width"], opt["smooth"], self.first))
+        return D.combine(*parts)[:, : self.last + 1]
+
+    def thresholds(self, score, budget):
+        return {m: D.threshold(score[self.group == m, self.first:], D.quota(budget)) for m in config.METERS}
+
+    def line(self, limits, rows):
+        return np.array([limits[m] for m in self.group[rows]])[:, None]
+
+    def false_alarms(self, score, limits):
+        """每栋楼每周几个报警日。没插故障的日子里报的都算。"""
+        a = score[:, self.first:] > self.line(limits, np.arange(len(self.group)))
+        weeks = a.shape[1] / 7
+        n_buildings = len(set(self.p.building))
+        out = {m: float(a[self.group == m].sum() / n_buildings / weeks) for m in config.METERS}
+        out["total"] = float(a.sum() / n_buildings / weeks)
+        by_building = np.stack([a[self.p.building == b].any(axis=0) for b in sorted(set(self.p.building))])
+        out["building_days"] = float(by_building.sum() / n_buildings / weeks)
+        return out
+
+    def detect(self, clean_score, dirty_score, limits):
+        """每个案例第几天查到，查不到是 0。只认「插了才响」的日子。"""
+        line = self.line(limits, self.rows)
+        new = (dirty_score > line) & ~(clean_score[self.rows] > line)
+        out = np.zeros(len(self.cases), dtype=int)
+        for k, c in enumerate(self.cases):
+            hit = np.flatnonzero(new[k, c.start:c.start + c.days])
+            out[k] = hit[0] + 1 if len(hit) else 0
+        return out
+
+
+def recall_table(lab, day_found):
+    """查全和几天查到，按类型、大小、表种分开。"""
+    kind = np.array([c.kind for c in lab.cases])
+    size = np.array([c.size for c in lab.cases])
+    meter = lab.group[lab.rows]
+    hit = day_found > 0
+
+    def one(pick):
+        n = int(pick.sum())
+        return {"cases": n, "found": int(hit[pick].sum()), "recall": float(hit[pick].mean()) if n else None,
+                "median_days": float(np.median(day_found[pick & hit])) if (pick & hit).any() else None}
+    return {
+        "all": one(np.ones(len(hit), bool)),
+        "by_size": {f"{s:.0%}": one(size == s) for s in config.FAULT_SIZES},
+        "by_kind": {k: one(kind == k) for k in config.FAULT_KINDS},
+        "by_meter": {m: one(meter == m) for m in config.METERS},
+        "by_kind_size": {k: {f"{s:.0%}": one((kind == k) & (size == s)) for s in config.FAULT_SIZES}
+                         for k in config.FAULT_KINDS},
+        "by_meter_size": {m: {f"{s:.0%}": one((meter == m) & (size == s)) for s in config.FAULT_SIZES}
+                          for m in config.METERS},
+    }
+
+
+def bootstrap_gap(lab, found_a, found_b, seed, times=1000):
+    """查全之差（a 减 b）的 95% 区间。按楼整栋重抽，因为同一栋楼的案例不是互相独立的。"""
+    rng = np.random.default_rng(seed)
+    names = sorted(set(lab.p.building))
+    b = lab.p.building[lab.rows]
+    diff = (found_a > 0).astype(float) - (found_b > 0).astype(float)
+    total = np.array([diff[b == n].sum() for n in names])
+    count = np.array([(b == n).sum() for n in names])
+    pick = rng.integers(0, len(names), size=(times, len(names)))
+    gaps = total[pick].sum(1) / count[pick].sum(1)
+    return {"gap": float(diff.mean()), "low": float(np.quantile(gaps, 0.025)),
+            "high": float(np.quantile(gaps, 0.975))}

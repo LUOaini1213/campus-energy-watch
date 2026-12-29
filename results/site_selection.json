@@ -1,0 +1,51 @@
+{
+ "rule": "qualified_5pct",
+ "chosen": "Bull",
+ "sites": [
+  {
+   "site": "Bull",
+   "three_meter_buildings": 88,
+   "weather_share": 0.9973,
+   "qualified_5pct": 76,
+   "qualified_10pct": 82,
+   "median_bad_share": 0.0019,
+   "duplicate_rows": 0
+  },
+  {
+   "site": "Eagle",
+   "three_meter_buildings": 86,
+   "weather_share": 0.9994,
+   "qualified_5pct": 50,
+   "qualified_10pct": 65,
+   "median_bad_share": 0.0108,
+   "duplicate_rows": 0
+  },
+  {
+   "site": "Fox",
+   "three_meter_buildings": 67,
+   "weather_share": 0.9999,
+   "qualified_5pct": 41,
+   "qualified_10pct": 46,
+   "median_bad_share": 0.0007,
+   "duplicate_rows": 0
+  },
+  {
+   "site": "Hog",
+   "three_meter_buildings": 59,
+   "weather_share": 0.9998,
+   "qualified_5pct": 49,
+   "qualified_10pct": 54,
+   "median_bad_share": 0.0,
+   "duplicate_rows": 0
+  },
+  {
+   "site": "Cockatoo",
+   "three_meter_buildings": 56,
+   "weather_share": 0.9675,
+   "qualified_5pct": 0,
+   "qualified_10pct": 22,
+   "median_bad_share": 0.0865,
+   "duplicate_rows": 0
+  }
+ ]
+}
