@@ -1,0 +1,1 @@
+playwright==1.66.1   # 只有 scripts/screenshot.py 用，借用本机的 Edge 或 Chrome

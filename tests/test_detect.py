@@ -112,13 +112,17 @@ def with_fault():
     return con
 
 
-def test_sql_and_python_agree(with_fault):
+@pytest.mark.parametrize("source", ["rule2", "rule1"])
+def test_sql_and_python_agree(with_fault, source):
+    """rule1 放在后面跑，跑完留在库里的就是现在用的规则一。"""
+    build_alarm(with_fault, LIMITS, source)
     p = load_panel(with_fault)
     parts = []
     base = p.base_year_mean
     for s in ("day", "night"):
         e = D.same_weekday_expected(p.use[s], 4)
-        e = e * D.campus_factor(D.ratio_for_factor(p.use[s], e, base[s]), p.meter)
+        if source == "rule2":
+            e = e * D.campus_factor(D.ratio_for_factor(p.use[s], e, base[s]), p.meter)
         parts.append(D.anomaly_score(p.use[s], e, base[s], 28, 1))
     want = D.persist(D.combine(*parts), 2)
     got = np.full(want.shape, NAN)

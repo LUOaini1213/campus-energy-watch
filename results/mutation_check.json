@@ -1,0 +1,137 @@
+{
+ "tests": 0,
+ "total": 26,
+ "caught": 26,
+ "mutations": [
+  {
+   "file": "sql/01_hour_flag.sql",
+   "what": "卡住要 25 小时才算",
+   "caught": true
+  },
+  {
+   "file": "sql/01_hour_flag.sql",
+   "what": "冷冻水为 0 也当坏数据",
+   "caught": true
+  },
+  {
+   "file": "sql/01_hour_flag.sql",
+   "what": "尖峰门槛偷看了后面的数",
+   "caught": true
+  },
+  {
+   "file": "sql/03_daily.sql",
+   "what": "缺太多小时也照算",
+   "caught": true
+  },
+  {
+   "file": "sql/03_daily.sql",
+   "what": "缺小时的天没有按 24 小时补齐",
+   "caught": true
+  },
+  {
+   "file": "sql/04_eui_rank.sql",
+   "what": "按总量排，没除面积",
+   "caught": true
+  },
+  {
+   "file": "sql/05_night_weekend.sql",
+   "what": "夜间按 8 小时平均",
+   "caught": true
+  },
+  {
+   "file": "sql/06_weather_change.sql",
+   "what": "没按气温分档",
+   "caught": true
+  },
+  {
+   "file": "sql/07_same_weekday.sql",
+   "what": "预期值里混进了今天",
+   "caught": true
+  },
+  {
+   "file": "sql/08_campus_adjust.sql",
+   "what": "全园变化没按天算",
+   "caught": true
+  },
+  {
+   "file": "sql/09_alarm.sql",
+   "what": "离差下限放大十倍",
+   "caught": true
+  },
+  {
+   "file": "sql/09_alarm.sql",
+   "what": "一天超线就报",
+   "caught": true
+  },
+  {
+   "file": "sql/10_alarm_events.sql",
+   "what": "空三天也并成一件",
+   "caught": true
+  },
+  {
+   "file": "sql/11_priority.sql",
+   "what": "少用的拿来抵多用的",
+   "caught": true
+  },
+  {
+   "file": "sql/case/2_weather.sql",
+   "what": "出事那几天也混进了参照",
+   "caught": true
+  },
+  {
+   "file": "sql/case/5_first_last.sql",
+   "what": "不连续的日子也算一段",
+   "caught": true
+  },
+  {
+   "file": "energywatch/detect.py",
+   "what": "预期值里混进了今天",
+   "caught": true
+  },
+  {
+   "file": "energywatch/detect.py",
+   "what": "离差偷看了明天",
+   "caught": true
+  },
+  {
+   "file": "energywatch/detect.py",
+   "what": "三种表没有平分额度",
+   "caught": true
+  },
+  {
+   "file": "energywatch/inject.py",
+   "what": "夜里没关按全天加",
+   "caught": true
+  },
+  {
+   "file": "energywatch/inject.py",
+   "what": "平时用量拿了出事之后的",
+   "caught": true
+  },
+  {
+   "file": "energywatch/evaluate.py",
+   "what": "本来就在响的也算查到",
+   "caught": true
+  },
+  {
+   "file": "energywatch/evaluate.py",
+   "what": "差一点点也换复杂算法",
+   "caught": true
+  },
+  {
+   "file": "energywatch/evaluate.py",
+   "what": "误报压不住也照样换",
+   "caught": true
+  },
+  {
+   "file": "energywatch/rank.py",
+   "what": "少用的拿来抵多用的",
+   "caught": true
+  },
+  {
+   "file": "energywatch/config.py",
+   "what": "冷和电一个价",
+   "caught": true
+  }
+ ]
+}

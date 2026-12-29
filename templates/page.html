@@ -107,11 +107,11 @@ a{color:var(--focus)}
     <div><div class="small">每晚 0 点到 6 点，平均每小时用多少冷冻水（千瓦时）</div><div class="plot" id="efNight"></div></div>
     <div><div class="small">上班日每个钟点平均用多少冷冻水（千瓦时）</div><div class="key"><span><i style="background:var(--orange)"></i>出事期间</span><span><i style="background:var(--gray)"></i>出事前 4 周</span></div><div class="plot" id="efHours"></div></div>
   </div>
-  <p class="small"><b>不能确定的：</b>为什么没停。可能是定时设置被改过，也可能是有人特意要求整夜开。数据里看不出来，要去问那天中午谁动过。还有一点要小心：报警只响到 9 月 28 日，因为“本来该用多少”是拿最近 4 周算的，坏久了它就当成正常了。</p>
+  <p class="small"><b>不能确定的：</b>为什么没停。可能是定时设置被改过，也可能是有人特意要求整夜开。数据里看不出来，要去问那天中午谁动过。还有一点要小心：报警只响到{{ef_alarm_to}}，因为“本来该用多少”是拿最近 4 周算的，坏久了它就当成正常了。</p>
 </div>
 <div class="card">
   <h3>会议中心 Beau：六天多用了 {{be_extra}} 度电，但多半不是浪费</h3>
-  <p>电、冷、热三种表一起涨，最高的一天是平时的两倍。可是这栋楼过去 {{be_past}} 天里有 {{be_same}} 天也这么高，大约每 {{be_every}} 天一次，不分季节。更像是那几天有人用，不像设备坏了。数据里没有活动日程，所以只能说“像”。</p>
+  <p>电、冷、热三种表一起涨，最高的一天是平时的两倍。可是这栋楼过去 {{be_past}} 天里有 {{be_same}} 天也这么高，大约每 {{be_every}} 天一次，几乎每个月都有。更像是那几天有人用，不像设备坏了。数据里没有活动日程，所以只能说“像”。</p>
   <div class="small">每天用电（千瓦时）</div>
   <div class="key"><span><i style="background:var(--blue)"></i>实际</span><span><i style="background:var(--gray)"></i>本来该用</span><span><i class="dot"></i>报警</span></div>
   <div class="plot" id="beDays"></div>
@@ -126,7 +126,7 @@ a{color:var(--focus)}
 <h2>这套办法有多准</h2>
 <p>数据里没有真实的故障记录，所以我们往最后四个月的数据里插了 {{n_cases}} 个假故障（多用 10%、20%、40%，持续两到四周），看能找出来几成。先把误报定死：平均每栋楼每周不超过 {{budget}} 次，四种算法一样，再比谁找得多。</p>
 <div class="third" id="recall"></div>
-<p class="small">电表上，最简单的规则和树模型没有分出高下；冷冻水上树模型明显好；热力上谁都不行。所以第一步只上电表、用简单规则就够。</p>
+<p class="small">蓝色是选中的规则一。树模型找得最多，可是搬到新的月份，误报涨到预定的 {{tree_fa_times}} 倍，没过事先定的线。规则一在电表上够用，误报也压得住；在冷冻水和热力上压不住。所以第一步只上电表。</p>
 <div class="card">
   <h3>每周只查 5 栋，能盖住多少浪费？</h3>
   <p class="small">随机让 15 栋楼的电表出故障，重复 {{rank_rounds}} 次。按“估计多用了多少电”排，查 5 栋能盖住 {{fs_waste}} 的浪费；按总用电量从大到小查，只有 {{fs_usage}}。</p>
@@ -161,7 +161,8 @@ const md=d=>{const[,m,x]=d.split("-");return +m+" 月 "+ +x+" 日"};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 function txt(p,x,y,s,a){const t=el("text",{x,y,...a},p);t.textContent=s;return t}
-function step(max){const r=max/3,p=10**Math.floor(Math.log10(r));return[1,2,2.5,5,10].map(k=>k*p).find(v=>v>=r)}
+function wide(t){return[...t].reduce((a,c)=>a+(c>"~"?12:7),0)}
+function step(max){const r=max/5,p=10**Math.floor(Math.log10(r));return[1,2,2.5,5,10].map(k=>k*p).find(v=>v>=r)}
 /* 折线图：labels 横轴，series=[{v,color,name}]，alarm=下标，band=[起,止] */
 function lines(box,o){
   box.innerHTML="";
@@ -171,8 +172,9 @@ function lines(box,o){
   const x=i=>L+(W-L-R)*(n>1?i/(n-1):.5),y=v=>H-B-(H-T-B)*v/max;
   if(o.band)el("rect",{x:x(o.band[0]),y:T,width:Math.max(2,x(o.band[1])-x(o.band[0])),height:H-T-B,fill:"var(--wash)"},s);
   for(let v=0;v<=max+1e-9;v+=st){el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--grid)"},s);txt(s,L-6,y(v)+4,o.yfmt?o.yfmt(v):fmt(v),{"text-anchor":"end"})}
-  let lastX=-99;
-  o.ticks.forEach(([i,t],k)=>{if(x(i)-lastX<(o.gap||56))return;lastX=x(i);txt(s,x(i),H-6,t,{"text-anchor":k==0?"start":x(i)>W-R-24?"end":"middle"})});
+  let used=-99;   /* 横轴的字挨太近就跳过 */
+  o.ticks.forEach(([i,t],k)=>{const w=wide(t),a=k==0?"start":x(i)+w/2>W?"end":"middle",l=x(i)-(a=="start"?0:a=="end"?w:w/2);
+    if(l<used+10)return;used=l+w;txt(s,x(i),H-6,t,{"text-anchor":a})});
   o.series.forEach(q=>{let d="",on=false;q.v.forEach((v,i)=>{if(v==null){on=false;return}d+=(on?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1);on=true});
     el("path",{d,fill:"none",stroke:q.color,"stroke-width":2,"stroke-linejoin":"round"},s);
     if(q.end){const i=q.v.length-1;txt(s,x(i)+6,y(q.v[i])+4+(q.dy||0),q.end,{class:"k"})}});
@@ -188,8 +190,8 @@ function lines(box,o){
 }
 const M={electricity:"电",chilledwater:"冷冻水",heat:"热力"};
 const NOTE={electricity:"电表用最简单的规则：过去 4 周同一个星期几的中位数。这是最有把握的一种。",
-chilledwater:"冷冻水用梯度提升树算“本来该用多少”。读数的单位没核实，看多了几成就好，别拿去算钱。",
-heat:"热力只供参考：试验里 100 个假故障只找得出两三个，不建议拿它派人。"};
+chilledwater:"冷冻水只当参考。换季时误报会涨到预定的 {{r1_cool_times}} 倍，读数的单位也没核实，看多了几成就好，别拿去算钱。",
+heat:"热力先别用来派人：试验里 100 个假故障只找得出一两个，误报还超。"};
 let meter="electricity",day=16,pick=null;
 function week(b){const m=b.meters[meter];let ex=0,use=0,ok=0;for(let i=day-6;i<=day;i++)if(m.use[i]!=null&&m.exp[i]!=null){ex+=m.use[i]-m.exp[i];use+=m.exp[i];ok++}
   const last=m.alarm.filter(i=>i<=day&&i>day-7).pop();return{b,ex:Math.max(0,ex),share:use?ex/use:0,ok,last}}
@@ -201,7 +203,7 @@ function draw(){
   const all=P.buildings.map(week).sort((a,b)=>b.ex-a.ex),top=all.slice(0,8);
   if(!pick||!P.buildings.some(b=>b.id==pick))pick=top[0].b.id;
   const nAlarm=all.filter(r=>r.last!=null).length,mx=top[0].ex||1;
-  $("listTitle").textContent="前 8 栋（最近 7 天报过警的共 "+nAlarm+" 栋）";
+  $("listTitle").textContent="前 8 栋，单位千瓦时（最近 7 天报过警的共 "+nAlarm+" 栋）";
   $("list").innerHTML="";
   top.forEach((r,i)=>{const li=document.createElement("li"),b=document.createElement("button");b.setAttribute("aria-pressed",r.b.id==pick);
     b.innerHTML=`<span class="n">${i+1}</span><span>${esc(r.b.name)}<span class="small">（${r.b.usage}）</span> ${r.last!=null?`<span class="tag">${r.last==day?"今天报警":md(P.days[r.last])+"报过"}</span>`:""}</span><span class="v">多用 ${fmt(r.ex)}</span><span class="track"><span class="fill" style="width:${Math.max(1,r.ex/mx*100)}%"></span></span>`;
@@ -212,7 +214,7 @@ function draw(){
   $("about").textContent=w.ok?"最近 7 天"+(w.ex>0?"多用 "+fmt(w.ex)+" 千瓦时（多 "+pct(w.share)+"）"+money:"没有多用"):"最近 7 天没有读数";
   lines($("main"),{title:b.name+M[meter]+"每天实际用量和本来该用的量",labels:P.days.map(md),ticks:ticks(P.days),alarm:m.alarm,band:[day-6,day],
     series:[{v:m.use,color:"var(--blue)",name:"实际"},{v:m.exp,color:"var(--gray)",name:"本来该用"}]});
-  $("tiles").innerHTML=[["一年每平方米",m.sqmUse,"千瓦时；同类 "+m.peers+" 栋里第 "+m.rank+" 高"],["夜间底数占比",pct(m.night),"半夜每小时 ÷ 全天每小时"],["周末 ÷ 工作日",pct(m.weekend),"日均用量之比"],["比去年",(m.change>0?"多 ":"少 ")+pct(Math.abs(m.change)),"已经拉平天气"]]
+  $("tiles").innerHTML=[["一年每平方米",m.sqmUse,"千瓦时；同类 "+m.peers+" 栋里第 "+m.rank+" 高"],["夜间底数占比",pct(m.night),"半夜每小时 ÷ 全天每小时"],["周末 ÷ 工作日",pct(m.weekend),"日均用量之比"],["比去年",Math.abs(m.change)<.005?"持平":(m.change>0?"多 ":"少 ")+pct(Math.abs(m.change)),"已经拉平天气"]]
     .map(t=>`<div class="tile">${t[0]}<b>${t[1]}</b>${t[2]}</div>`).join("");
   $("mainTable").innerHTML="<table><tr><th>日期</th><th class=r>实际</th><th class=r>本来该用</th><th>报警</th></tr>"+P.days.map((d,i)=>`<tr><td>${md(d)}</td><td class=r>${fmt(m.use[i])}</td><td class=r>${fmt(m.exp[i])}</td><td>${m.alarm.includes(i)?"是":""}</td></tr>`).join("")+"</table>";
 }
@@ -220,17 +222,17 @@ function fixed(){
   const e=X.ef,wd=e.days;
   lines($("efNight"),{title:"Efren 每晚冷冻水用量",labels:wd.map(d=>md(d[0])),ticks:wd.map((d,i)=>[i,md(d[0])]).filter((_,i)=>i%14==0),h:210,left:44,band:[wd.findIndex(d=>d[0]==e.from),wd.findIndex(d=>d[0]==e.to)],
     series:[{v:wd.map(d=>d[1]),color:"var(--orange)",name:"每小时"}]});
-  lines($("efHours"),{title:"Efren 出事前后每个钟点的冷冻水用量",labels:e.before.map((_,i)=>i+" 点"),ticks:[0,6,12,18,23].map(i=>[i,i+" 点"]),gap:30,h:210,left:44,
+  lines($("efHours"),{title:"Efren 出事前后每个钟点的冷冻水用量",labels:e.before.map((_,i)=>i+" 点"),ticks:[0,6,12,18,23].map(i=>[i,i+" 点"]),h:210,left:44,
     series:[{v:e.during,color:"var(--orange)",name:"出事期间"},{v:e.before,color:"var(--gray)",name:"出事前"}]});
   const b=X.be.days;
   lines($("beDays"),{title:"Beau 每天用电",labels:b.map(d=>md(d[0])),ticks:b.map((d,i)=>[i,md(d[0])]).filter((_,i)=>i%14==0),h:210,alarm:b.map((d,i)=>d[3]?i:-1).filter(i=>i>=0),
     series:[{v:b.map(d=>d[1]),color:"var(--blue)",name:"实际"},{v:b.map(d=>d[2]),color:"var(--gray)",name:"本来该用"}]});
-  lines($("lyMonths"),{title:"Lydia 每月平均每天用电",labels:X.ly.map(d=>d[0].replace("-"," 年 ")+" 月"),ticks:X.ly.map((d,i)=>[i,d[0].replace("-0","-").replace("-"," 年 ")+" 月"]).filter((_,i)=>i%6==0),gap:80,h:200,
+  lines($("lyMonths"),{title:"Lydia 每月平均每天用电",labels:X.ly.map(d=>d[0].replace("-"," 年 ")+" 月"),ticks:X.ly.map((d,i)=>[i,d[0].replace("-0","-").replace("-"," 年 ")+" 月"]).filter((_,i)=>i%6==0),h:200,
     series:[{v:X.ly.map(d=>d[1]),color:"var(--blue)",name:"每天"}]});
   $("recall").innerHTML=X.recall.map(m=>`<div class="card"><h3>${m.name}：找出来几成</h3><div class="rows">`+m.rows.map(r=>`<span>${r[0]}</span><span class="t${r[2]?" on":""}" style="width:${Math.max(1,r[1]*100)}%"></span><b>${(r[1]*100).toFixed(1)}%</b>`).join("")+"</div></div>").join("");
   const c=X.cover,name={oracle:"知道答案",waste:"按估计多用",usage:"按总用电",random:"随机"},col={oracle:"var(--gray)",waste:"var(--blue)",usage:"var(--orange)",random:"var(--aqua)"};
   const ks=["oracle","waste","usage","random"];
-  lines($("cover"),{title:"查前几栋能盖住多少浪费",labels:c.waste.map((_,i)=>"查 "+(i+1)+" 栋"),ticks:[0,4,9,14].map(i=>[i,(i+1)+" 栋"]),gap:30,h:260,max:1.02,step:.25,left:44,right:84,yfmt:pct,vfmt:pct,
+  lines($("cover"),{title:"查前几栋能盖住多少浪费",labels:c.waste.map((_,i)=>"查 "+(i+1)+" 栋"),ticks:[0,4,9,14].map(i=>[i,(i+1)+" 栋"]),h:260,max:1.02,step:.25,left:44,right:84,yfmt:pct,vfmt:pct,
     series:ks.map(k=>({v:c[k],color:col[k],name:name[k],end:name[k]}))});
   $("coverTable").innerHTML="<table><tr><th>查几栋</th>"+ks.map(k=>"<th class=r>"+name[k]+"</th>").join("")+"</tr>"+c.waste.map((_,i)=>`<tr><td>${i+1}</td>`+ks.map(k=>`<td class=r>${pct(c[k][i])}</td>`).join("")+"</tr>").join("")+"</table>";
 }

@@ -1,0 +1,146 @@
+{
+ "electricity": {
+  "Gator": {
+   "meters": 73,
+   "median_kwh_per_sqm": 180.0
+  },
+  "Rat": {
+   "meters": 304,
+   "median_kwh_per_sqm": 152.4
+  },
+  "Robin": {
+   "meters": 52,
+   "median_kwh_per_sqm": 144.2
+  },
+  "Eagle": {
+   "meters": 102,
+   "median_kwh_per_sqm": 141.2
+  },
+  "Fox": {
+   "meters": 136,
+   "median_kwh_per_sqm": 115.0
+  },
+  "Moose": {
+   "meters": 13,
+   "median_kwh_per_sqm": 113.6
+  },
+  "Hog": {
+   "meters": 144,
+   "median_kwh_per_sqm": 108.8
+  },
+  "Peacock": {
+   "meters": 36,
+   "median_kwh_per_sqm": 101.9
+  },
+  "Cockatoo": {
+   "meters": 117,
+   "median_kwh_per_sqm": 100.7
+  },
+  "Panther": {
+   "meters": 105,
+   "median_kwh_per_sqm": 95.4
+  },
+  "Bobcat": {
+   "meters": 32,
+   "median_kwh_per_sqm": 94.1
+  },
+  "Bull": {
+   "meters": 123,
+   "median_kwh_per_sqm": 91.8
+  },
+  "Wolf": {
+   "meters": 36,
+   "median_kwh_per_sqm": 89.5
+  },
+  "Bear": {
+   "meters": 92,
+   "median_kwh_per_sqm": 86.3
+  },
+  "Lamb": {
+   "meters": 146,
+   "median_kwh_per_sqm": 39.2
+  }
+ },
+ "chilledwater": {
+  "Eagle": {
+   "meters": 86,
+   "median_kwh_per_sqm": 218984.4
+  },
+  "Bull": {
+   "meters": 95,
+   "median_kwh_per_sqm": 865.2
+  },
+  "Fox": {
+   "meters": 100,
+   "median_kwh_per_sqm": 697.6
+  },
+  "Panther": {
+   "meters": 25,
+   "median_kwh_per_sqm": 682.3
+  },
+  "Peacock": {
+   "meters": 21,
+   "median_kwh_per_sqm": 536.6
+  },
+  "Hog": {
+   "meters": 84,
+   "median_kwh_per_sqm": 190.6
+  },
+  "Cockatoo": {
+   "meters": 66,
+   "median_kwh_per_sqm": 179.1
+  },
+  "Moose": {
+   "meters": 15,
+   "median_kwh_per_sqm": 58.0
+  },
+  "Bobcat": {
+   "meters": 13,
+   "median_kwh_per_sqm": 0.2
+  }
+ },
+ "steam": {
+  "Moose": {
+   "meters": 12,
+   "median_kwh_per_sqm": 356.7
+  },
+  "Hog": {
+   "meters": 93,
+   "median_kwh_per_sqm": 327.0
+  },
+  "Eagle": {
+   "meters": 44,
+   "median_kwh_per_sqm": 228.0
+  },
+  "Cockatoo": {
+   "meters": 69,
+   "median_kwh_per_sqm": 210.4
+  },
+  "Peacock": {
+   "meters": 24,
+   "median_kwh_per_sqm": 95.6
+  },
+  "Bull": {
+   "meters": 90,
+   "median_kwh_per_sqm": 21.8
+  }
+ },
+ "hotwater": {
+  "Eagle": {
+   "meters": 57,
+   "median_kwh_per_sqm": 132107.6
+  },
+  "Fox": {
+   "meters": 66,
+   "median_kwh_per_sqm": 3144.0
+  },
+  "Robin": {
+   "meters": 14,
+   "median_kwh_per_sqm": 73.6
+  },
+  "Bobcat": {
+   "meters": 15,
+   "median_kwh_per_sqm": 28.3
+  }
+ }
+}

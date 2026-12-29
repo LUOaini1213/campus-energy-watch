@@ -4,7 +4,7 @@
   "2017-12-31"
  ],
  "cases": 5448,
- "chosen": "boosting",
+ "chosen": "rule1",
  "steps": [
   {
    "from": "rule1",
@@ -27,11 +27,11 @@
   {
    "from": "rule1",
    "to": "boosting",
-   "gap": 0.08700440528634361,
-   "low": 0.0742171725862702,
-   "high": 0.09937956817436906,
-   "realised_false_alarms": 0.2906600517687662,
-   "switch": true
+   "gap": 0.08314977973568281,
+   "low": 0.06636896059932687,
+   "high": 0.09850146198830409,
+   "realised_false_alarms": 0.43863244176013805,
+   "switch": false
   }
  ],
  "methods": {
@@ -47,7 +47,7 @@
      "false_alarms": {
       "limits": {
        "electricity": 3.7841559492712875,
-       "chilledwater": 2.9887250173257334,
+       "chilledwater": 2.9887250173257303,
        "heat": 12.700584714522149
       },
       "electricity": 0.061906816220880075,
@@ -279,8 +279,8 @@
      "false_alarms": {
       "limits": {
        "electricity": 4.8929160178980124,
-       "chilledwater": 3.4671443368093913,
-       "heat": 18.93939162436049
+       "chilledwater": 3.467144336809376,
+       "heat": 18.939391624360383
       },
       "electricity": 0.030953408110440037,
       "chilledwater": 0.032463330457290766,
@@ -511,8 +511,8 @@
      "false_alarms": {
       "limits": {
        "electricity": 2.7878951391699265,
-       "chilledwater": 2.4161932707180775,
-       "heat": 7.136504611136419
+       "chilledwater": 2.416193270718079,
+       "heat": 7.136504611136432
       },
       "electricity": 0.15552200172562555,
       "chilledwater": 0.1660914581535807,
@@ -746,7 +746,7 @@
       "limits": {
        "electricity": 3.798447961262931,
        "chilledwater": 2.3797242503287186,
-       "heat": 5.556439174857064
+       "heat": 5.55643917592281
       },
       "electricity": 0.06115185504745471,
       "chilledwater": 0.17666091458153582,
@@ -977,8 +977,8 @@
      "false_alarms": {
       "limits": {
        "electricity": 4.943330448696613,
-       "chilledwater": 3.048905489545707,
-       "heat": 9.393202846895223
+       "chilledwater": 3.0489054895457124,
+       "heat": 9.393202846895262
       },
       "electricity": 0.030198446937014668,
       "chilledwater": 0.061906816220880075,
@@ -1208,9 +1208,9 @@
     "0.5": {
      "false_alarms": {
       "limits": {
-       "electricity": 2.6559801989825678,
+       "electricity": 2.655980272836072,
        "chilledwater": 1.7617530132204269,
-       "heat": 2.907078129250473
+       "heat": 2.907077960619958
       },
       "electricity": 0.17741587575496118,
       "chilledwater": 0.42806298533218295,
@@ -1452,8 +1452,8 @@
      "false_alarms": {
       "limits": {
        "electricity": 4.20500672412661,
-       "chilledwater": 3.870908108708783,
-       "heat": 11.59263948345231
+       "chilledwater": 3.870908108708767,
+       "heat": 11.592640104319925
       },
       "electricity": 0.061906816220880075,
       "chilledwater": 0.06643658326143227,
@@ -1684,8 +1684,8 @@
      "false_alarms": {
       "limits": {
        "electricity": 5.049954464820428,
-       "chilledwater": 4.807909300701895,
-       "heat": 15.615369895934208
+       "chilledwater": 4.807909136510816,
+       "heat": 15.615369900092732
       },
       "electricity": 0.030953408110440037,
       "chilledwater": 0.032463330457290766,
@@ -1916,8 +1916,8 @@
      "false_alarms": {
       "limits": {
        "electricity": 3.0577819117112446,
-       "chilledwater": 2.831231166136081,
-       "heat": 5.490702074441957
+       "chilledwater": 2.831231192559118,
+       "heat": 5.490702074441954
       },
       "electricity": 0.15552200172562555,
       "chilledwater": 0.1660914581535807,
@@ -2150,8 +2150,8 @@
      "false_alarms": {
       "limits": {
        "electricity": 3.80080246203761,
-       "chilledwater": 3.4792879397047956,
-       "heat": 4.980179250068784
+       "chilledwater": 3.4792879397047973,
+       "heat": 4.98017925006881
       },
       "electricity": 0.08833045729076791,
       "chilledwater": 0.09210526315789475,
@@ -2381,9 +2381,9 @@
     "0.1": {
      "false_alarms": {
       "limits": {
-       "electricity": 5.109420709878043,
-       "chilledwater": 5.165401694495178,
-       "heat": 9.406657073294383
+       "electricity": 5.109420709878047,
+       "chilledwater": 5.16540169449518,
+       "heat": 9.40665707530107
       },
       "electricity": 0.029443485763589305,
       "chilledwater": 0.030198446937014668,
@@ -2614,8 +2614,8 @@
      "false_alarms": {
       "limits": {
        "electricity": 2.7159974672259084,
-       "chilledwater": 2.435738120672564,
-       "heat": 2.6620150570142993
+       "chilledwater": 2.435738120672557,
+       "heat": 2.6620150570143073
       },
       "electricity": 0.21440897325280417,
       "chilledwater": 0.24385245901639346,
@@ -2855,9 +2855,9 @@
     "0.2": {
      "false_alarms": {
       "limits": {
-       "electricity": 4.146150892105508,
-       "chilledwater": 3.2340436774754218,
-       "heat": 6.368735673637385
+       "electricity": 4.146162626695691,
+       "chilledwater": 3.2341139615815373,
+       "heat": 6.368696289171872
       },
       "electricity": 0.061906816220880075,
       "chilledwater": 0.0656816220880069,
@@ -3087,9 +3087,9 @@
     "0.1": {
      "false_alarms": {
       "limits": {
-       "electricity": 4.9799768160616384,
-       "chilledwater": 4.184121854723253,
-       "heat": 9.479719900219331
+       "electricity": 4.980022046882502,
+       "chilledwater": 4.184181477104975,
+       "heat": 9.479683427835962
       },
       "electricity": 0.030953408110440037,
       "chilledwater": 0.033218291630716136,
@@ -3319,9 +3319,9 @@
     "0.5": {
      "false_alarms": {
       "limits": {
-       "electricity": 3.0178871707367985,
-       "chilledwater": 2.433218873749892,
-       "heat": 4.151730506007782
+       "electricity": 3.017877729210851,
+       "chilledwater": 2.433258630179774,
+       "heat": 4.151760770023003
       },
       "electricity": 0.15627696289905094,
       "chilledwater": 0.1660914581535807,
@@ -3553,9 +3553,9 @@
     "0.2": {
      "false_alarms": {
       "limits": {
-       "electricity": 3.8057920967037178,
-       "chilledwater": 3.0480517904192457,
-       "heat": 3.37232068948833
+       "electricity": 3.8057996276794905,
+       "chilledwater": 3.048201299396894,
+       "heat": 3.3723208819331667
       },
       "electricity": 0.08455565142364108,
       "chilledwater": 0.0838006902502157,
@@ -3785,9 +3785,9 @@
     "0.1": {
      "false_alarms": {
       "limits": {
-       "electricity": 4.754514313835394,
-       "chilledwater": 3.7591585573397825,
-       "heat": 4.603733232549161
+       "electricity": 4.754515290565135,
+       "chilledwater": 3.7590455295362464,
+       "heat": 4.603737864574898
       },
       "electricity": 0.03472821397756687,
       "chilledwater": 0.04303278688524591,
@@ -4017,9 +4017,9 @@
     "0.5": {
      "false_alarms": {
       "limits": {
-       "electricity": 2.8365907975574123,
-       "chilledwater": 2.325630205002505,
-       "heat": 2.342653672649561
+       "electricity": 2.8365967656997384,
+       "chilledwater": 2.3256790800914273,
+       "heat": 2.342665169673493
       },
       "electricity": 0.17892579810181192,
       "chilledwater": 0.18949525452976707,
@@ -4251,7 +4251,7 @@
   },
   "boosting": {
    "options": {
-    "width": 28,
+    "width": 56,
     "smooth": 1,
     "hold": 2
    },
@@ -4259,168 +4259,168 @@
     "0.2": {
      "false_alarms": {
       "limits": {
-       "electricity": 4.177427827354455,
-       "chilledwater": 3.4285315992610945,
-       "heat": 9.543573953423882
+       "electricity": 4.332127583362359,
+       "chilledwater": 3.6090581261248813,
+       "heat": 13.973479211728534
       },
-      "electricity": 0.061906816220880075,
+      "electricity": 0.06115185504745471,
       "chilledwater": 0.06643658326143227,
       "heat": 0.06643658326143227,
-      "total": 0.19477998274374464,
-      "building_days": 0.16533649698015535
+      "total": 0.19402502157031926,
+      "building_days": 0.16986626402070754
      },
      "recall": {
       "all": {
        "cases": 5448,
-       "found": 1738,
-       "recall": 0.3190161527165932,
-       "median_days": 2.0
+       "found": 1717,
+       "recall": 0.31516152716593243,
+       "median_days": 3.0
       },
       "by_size": {
        "10%": {
         "cases": 1816,
-        "found": 213,
-        "recall": 0.11729074889867841,
+        "found": 181,
+        "recall": 0.09966960352422907,
         "median_days": 4.0
        },
        "20%": {
         "cases": 1816,
-        "found": 597,
-        "recall": 0.32874449339207046,
-        "median_days": 2.0
+        "found": 588,
+        "recall": 0.3237885462555066,
+        "median_days": 3.0
        },
        "40%": {
         "cases": 1816,
-        "found": 928,
-        "recall": 0.5110132158590308,
+        "found": 948,
+        "recall": 0.5220264317180616,
         "median_days": 2.0
        }
       },
       "by_kind": {
        "night": {
         "cases": 1362,
-        "found": 476,
-        "recall": 0.34948604992657856,
+        "found": 445,
+        "recall": 0.3267254038179148,
         "median_days": 2.0
        },
        "allday": {
         "cases": 1362,
-        "found": 569,
-        "recall": 0.4177679882525698,
+        "found": 548,
+        "recall": 0.4023494860499266,
         "median_days": 2.0
        },
        "drift": {
         "cases": 1362,
-        "found": 195,
-        "recall": 0.14317180616740088,
-        "median_days": 11.0
+        "found": 291,
+        "recall": 0.21365638766519823,
+        "median_days": 15.0
        },
        "weekend": {
         "cases": 1362,
-        "found": 498,
-        "recall": 0.3656387665198238,
-        "median_days": 5.0
+        "found": 433,
+        "recall": 0.31791483113069013,
+        "median_days": 6.0
        }
       },
       "by_meter": {
        "electricity": {
         "cases": 1824,
-        "found": 1019,
-        "recall": 0.5586622807017544,
-        "median_days": 2.0
+        "found": 1061,
+        "recall": 0.5816885964912281,
+        "median_days": 3.0
        },
        "chilledwater": {
         "cases": 1824,
-        "found": 679,
-        "recall": 0.37225877192982454,
-        "median_days": 2.0
+        "found": 630,
+        "recall": 0.34539473684210525,
+        "median_days": 3.0
        },
        "heat": {
         "cases": 1800,
-        "found": 40,
-        "recall": 0.022222222222222223,
-        "median_days": 4.0
+        "found": 26,
+        "recall": 0.014444444444444444,
+        "median_days": 7.0
        }
       },
       "by_kind_size": {
        "night": {
         "10%": {
          "cases": 454,
-         "found": 54,
-         "recall": 0.11894273127753303,
-         "median_days": 3.0
+         "found": 46,
+         "recall": 0.1013215859030837,
+         "median_days": 4.0
         },
         "20%": {
          "cases": 454,
-         "found": 162,
-         "recall": 0.3568281938325991,
+         "found": 152,
+         "recall": 0.33480176211453744,
          "median_days": 2.0
         },
         "40%": {
          "cases": 454,
-         "found": 260,
-         "recall": 0.5726872246696035,
+         "found": 247,
+         "recall": 0.5440528634361234,
          "median_days": 2.0
         }
        },
        "allday": {
         "10%": {
          "cases": 454,
-         "found": 90,
-         "recall": 0.19823788546255505,
-         "median_days": 2.0
+         "found": 75,
+         "recall": 0.16519823788546256,
+         "median_days": 3.0
         },
         "20%": {
          "cases": 454,
-         "found": 198,
-         "recall": 0.43612334801762115,
+         "found": 202,
+         "recall": 0.44493392070484583,
          "median_days": 2.0
         },
         "40%": {
          "cases": 454,
-         "found": 281,
-         "recall": 0.6189427312775331,
+         "found": 271,
+         "recall": 0.5969162995594713,
          "median_days": 2.0
         }
        },
        "drift": {
         "10%": {
          "cases": 454,
-         "found": 22,
-         "recall": 0.048458149779735685,
-         "median_days": 16.0
+         "found": 26,
+         "recall": 0.05726872246696035,
+         "median_days": 16.5
         },
         "20%": {
          "cases": 454,
-         "found": 54,
-         "recall": 0.11894273127753303,
-         "median_days": 15.0
+         "found": 81,
+         "recall": 0.17841409691629956,
+         "median_days": 18.0
         },
         "40%": {
          "cases": 454,
-         "found": 119,
-         "recall": 0.2621145374449339,
-         "median_days": 10.0
+         "found": 184,
+         "recall": 0.4052863436123348,
+         "median_days": 12.5
         }
        },
        "weekend": {
         "10%": {
          "cases": 454,
-         "found": 47,
-         "recall": 0.10352422907488987,
-         "median_days": 6.0
+         "found": 34,
+         "recall": 0.07488986784140969,
+         "median_days": 5.0
         },
         "20%": {
          "cases": 454,
-         "found": 183,
-         "recall": 0.40308370044052866,
-         "median_days": 5.0
+         "found": 153,
+         "recall": 0.3370044052863436,
+         "median_days": 6.0
         },
         "40%": {
          "cases": 454,
-         "found": 268,
-         "recall": 0.5903083700440529,
-         "median_days": 5.0
+         "found": 246,
+         "recall": 0.5418502202643172,
+         "median_days": 6.0
         }
        }
       },
@@ -4428,40 +4428,40 @@
        "electricity": {
         "10%": {
          "cases": 608,
-         "found": 137,
-         "recall": 0.22532894736842105,
+         "found": 130,
+         "recall": 0.2138157894736842,
          "median_days": 4.0
         },
         "20%": {
          "cases": 608,
-         "found": 382,
-         "recall": 0.6282894736842105,
-         "median_days": 2.0
+         "found": 393,
+         "recall": 0.6463815789473685,
+         "median_days": 3.0
         },
         "40%": {
          "cases": 608,
-         "found": 500,
-         "recall": 0.8223684210526315,
+         "found": 538,
+         "recall": 0.8848684210526315,
          "median_days": 2.0
         }
        },
        "chilledwater": {
         "10%": {
          "cases": 608,
-         "found": 72,
-         "recall": 0.11842105263157894,
-         "median_days": 4.0
+         "found": 47,
+         "recall": 0.07730263157894737,
+         "median_days": 6.0
         },
         "20%": {
          "cases": 608,
-         "found": 208,
-         "recall": 0.34210526315789475,
-         "median_days": 3.0
+         "found": 186,
+         "recall": 0.3059210526315789,
+         "median_days": 4.0
         },
         "40%": {
          "cases": 608,
-         "found": 399,
-         "recall": 0.65625,
+         "found": 397,
+         "recall": 0.6529605263157895,
          "median_days": 2.0
         }
        },
@@ -4470,19 +4470,19 @@
          "cases": 600,
          "found": 4,
          "recall": 0.006666666666666667,
-         "median_days": 8.5
+         "median_days": 6.0
         },
         "20%": {
          "cases": 600,
-         "found": 7,
-         "recall": 0.011666666666666667,
-         "median_days": 5.0
+         "found": 9,
+         "recall": 0.015,
+         "median_days": 8.0
         },
         "40%": {
          "cases": 600,
-         "found": 29,
-         "recall": 0.04833333333333333,
-         "median_days": 3.0
+         "found": 13,
+         "recall": 0.021666666666666667,
+         "median_days": 5.0
         }
        }
       }
@@ -4491,131 +4491,151 @@
     "0.1": {
      "false_alarms": {
       "limits": {
-       "electricity": 5.20010176933059,
-       "chilledwater": 4.6804040288330615,
-       "heat": 13.729602641263018
+       "electricity": 5.157287251366096,
+       "chilledwater": 6.3842960661186225,
+       "heat": 19.42264128675508
       },
       "electricity": 0.030953408110440037,
       "chilledwater": 0.033218291630716136,
       "heat": 0.033218291630716136,
       "total": 0.09738999137187232,
-      "building_days": 0.08531061259706645
+      "building_days": 0.08229076790336497
      },
      "recall": {
       "all": {
        "cases": 5448,
-       "found": 1246,
-       "recall": 0.22870778267254038,
-       "median_days": 2.0
+       "found": 1076,
+       "recall": 0.19750367107195302,
+       "median_days": 3.0
       },
       "by_size": {
        "10%": {
         "cases": 1816,
         "found": 73,
         "recall": 0.040198237885462555,
-        "median_days": 4.0
+        "median_days": 6.0
        },
        "20%": {
         "cases": 1816,
-        "found": 416,
-        "recall": 0.2290748898678414,
-        "median_days": 2.0
+        "found": 336,
+        "recall": 0.18502202643171806,
+        "median_days": 3.0
        },
        "40%": {
         "cases": 1816,
-        "found": 757,
-        "recall": 0.4168502202643172,
+        "found": 667,
+        "recall": 0.3672907488986784,
         "median_days": 2.0
        }
       },
       "by_kind": {
        "night": {
         "cases": 1362,
-        "found": 358,
-        "recall": 0.26284875183553597,
+        "found": 294,
+        "recall": 0.21585903083700442,
         "median_days": 2.0
        },
        "allday": {
         "cases": 1362,
-        "found": 425,
-        "recall": 0.3120411160058737,
+        "found": 357,
+        "recall": 0.2621145374449339,
         "median_days": 2.0
        },
        "drift": {
         "cases": 1362,
-        "found": 88,
-        "recall": 0.06461086637298091,
-        "median_days": 11.0
+        "found": 138,
+        "recall": 0.1013215859030837,
+        "median_days": 14.0
        },
        "weekend": {
         "cases": 1362,
-        "found": 375,
-        "recall": 0.2753303964757709,
+        "found": 287,
+        "recall": 0.21071953010279001,
         "median_days": 6.0
        }
       },
       "by_meter": {
        "electricity": {
         "cases": 1824,
-        "found": 814,
-        "recall": 0.44627192982456143,
-        "median_days": 2.0
+        "found": 872,
+        "recall": 0.4780701754385965,
+        "median_days": 3.0
        },
        "chilledwater": {
         "cases": 1824,
-        "found": 408,
-        "recall": 0.2236842105263158,
+        "found": 186,
+        "recall": 0.10197368421052631,
         "median_days": 2.0
        },
        "heat": {
         "cases": 1800,
-        "found": 24,
-        "recall": 0.013333333333333334,
-        "median_days": 5.0
+        "found": 18,
+        "recall": 0.01,
+        "median_days": 7.0
        }
       },
       "by_kind_size": {
        "night": {
         "10%": {
          "cases": 454,
-         "found": 20,
-         "recall": 0.04405286343612335,
-         "median_days": 2.0
+         "found": 26,
+         "recall": 0.05726872246696035,
+         "median_days": 5.0
         },
         "20%": {
          "cases": 454,
-         "found": 115,
-         "recall": 0.2533039647577093,
+         "found": 88,
+         "recall": 0.19383259911894274,
          "median_days": 2.0
         },
         "40%": {
          "cases": 454,
-         "found": 223,
-         "recall": 0.4911894273127753,
+         "found": 180,
+         "recall": 0.3964757709251101,
          "median_days": 2.0
         }
        },
        "allday": {
         "10%": {
          "cases": 454,
-         "found": 32,
-         "recall": 0.07048458149779736,
-         "median_days": 4.0
+         "found": 30,
+         "recall": 0.06607929515418502,
+         "median_days": 6.0
         },
         "20%": {
          "cases": 454,
-         "found": 145,
-         "recall": 0.31938325991189426,
+         "found": 118,
+         "recall": 0.2599118942731278,
          "median_days": 2.0
         },
         "40%": {
          "cases": 454,
-         "found": 248,
-         "recall": 0.5462555066079295,
+         "found": 209,
+         "recall": 0.460352422907489,
          "median_days": 2.0
         }
        },
        "drift": {
+        "10%": {
+         "cases": 454,
+         "found": 6,
+         "recall": 0.013215859030837005,
+         "median_days": 21.0
+        },
+        "20%": {
+         "cases": 454,
+         "found": 35,
+         "recall": 0.07709251101321586,
+         "median_days": 20.0
+        },
+        "40%": {
+         "cases": 454,
+         "found": 97,
+         "recall": 0.21365638766519823,
+         "median_days": 13.0
+        }
+       },
+       "weekend": {
         "10%": {
          "cases": 454,
          "found": 11,
@@ -4624,34 +4644,14 @@
         },
         "20%": {
          "cases": 454,
-         "found": 20,
-         "recall": 0.04405286343612335,
-         "median_days": 10.0
-        },
-        "40%": {
-         "cases": 454,
-         "found": 57,
-         "recall": 0.12555066079295155,
-         "median_days": 11.0
-        }
-       },
-       "weekend": {
-        "10%": {
-         "cases": 454,
-         "found": 10,
-         "recall": 0.022026431718061675,
-         "median_days": 7.0
-        },
-        "20%": {
-         "cases": 454,
-         "found": 136,
-         "recall": 0.29955947136563876,
+         "found": 95,
+         "recall": 0.2092511013215859,
          "median_days": 5.0
         },
         "40%": {
          "cases": 454,
-         "found": 229,
-         "recall": 0.5044052863436124,
+         "found": 181,
+         "recall": 0.3986784140969163,
          "median_days": 6.0
         }
        }
@@ -4660,60 +4660,60 @@
        "electricity": {
         "10%": {
          "cases": 608,
-         "found": 45,
-         "recall": 0.07401315789473684,
-         "median_days": 4.0
+         "found": 62,
+         "recall": 0.10197368421052631,
+         "median_days": 6.0
         },
         "20%": {
          "cases": 608,
-         "found": 315,
-         "recall": 0.5180921052631579,
+         "found": 312,
+         "recall": 0.5131578947368421,
          "median_days": 2.0
         },
         "40%": {
          "cases": 608,
-         "found": 454,
-         "recall": 0.7467105263157895,
+         "found": 498,
+         "recall": 0.819078947368421,
          "median_days": 2.0
         }
        },
        "chilledwater": {
         "10%": {
          "cases": 608,
-         "found": 23,
-         "recall": 0.03782894736842105,
-         "median_days": 5.0
+         "found": 8,
+         "recall": 0.013157894736842105,
+         "median_days": 4.5
         },
         "20%": {
          "cases": 608,
-         "found": 94,
-         "recall": 0.15460526315789475,
-         "median_days": 3.0
+         "found": 16,
+         "recall": 0.02631578947368421,
+         "median_days": 4.0
         },
         "40%": {
          "cases": 608,
-         "found": 291,
-         "recall": 0.4786184210526316,
+         "found": 162,
+         "recall": 0.26644736842105265,
          "median_days": 2.0
         }
        },
        "heat": {
         "10%": {
          "cases": 600,
-         "found": 5,
-         "recall": 0.008333333333333333,
-         "median_days": 5.0
+         "found": 3,
+         "recall": 0.005,
+         "median_days": 10.0
         },
         "20%": {
          "cases": 600,
-         "found": 7,
-         "recall": 0.011666666666666667,
-         "median_days": 7.0
+         "found": 8,
+         "recall": 0.013333333333333334,
+         "median_days": 7.5
         },
         "40%": {
          "cases": 600,
-         "found": 12,
-         "recall": 0.02,
+         "found": 7,
+         "recall": 0.011666666666666667,
          "median_days": 4.0
         }
        }
@@ -4723,121 +4723,355 @@
     "0.5": {
      "false_alarms": {
       "limits": {
-       "electricity": 2.8538796739730854,
-       "chilledwater": 2.4861579052700002,
-       "heat": 4.860432183002551
+       "electricity": 3.1044419663567595,
+       "chilledwater": 2.5820423913872355,
+       "heat": 6.4841883239922415
       },
       "electricity": 0.15627696289905094,
       "chilledwater": 0.1660914581535807,
-      "heat": 0.1660914581535807,
-      "total": 0.4884598792062123,
-      "building_days": 0.43108283002588443
+      "heat": 0.16533649698015535,
+      "total": 0.4877049180327869,
+      "building_days": 0.4174935289042278
      },
      "recall": {
       "all": {
        "cases": 5448,
-       "found": 2645,
-       "recall": 0.4854992657856094,
+       "found": 2573,
+       "recall": 0.4722834067547724,
        "median_days": 3.0
       },
       "by_size": {
        "10%": {
         "cases": 1816,
-        "found": 515,
-        "recall": 0.28359030837004406,
+        "found": 474,
+        "recall": 0.2610132158590308,
         "median_days": 4.0
        },
        "20%": {
         "cases": 1816,
-        "found": 899,
-        "recall": 0.4950440528634361,
+        "found": 877,
+        "recall": 0.4829295154185022,
         "median_days": 3.0
        },
        "40%": {
         "cases": 1816,
-        "found": 1231,
-        "recall": 0.677863436123348,
-        "median_days": 2.0
+        "found": 1222,
+        "recall": 0.6729074889867841,
+        "median_days": 3.0
        }
       },
       "by_kind": {
        "night": {
         "cases": 1362,
-        "found": 691,
-        "recall": 0.5073421439060205,
+        "found": 657,
+        "recall": 0.48237885462555063,
         "median_days": 2.0
        },
        "allday": {
         "cases": 1362,
-        "found": 782,
-        "recall": 0.5741556534508077,
+        "found": 750,
+        "recall": 0.5506607929515418,
         "median_days": 2.0
        },
        "drift": {
         "cases": 1362,
-        "found": 484,
-        "recall": 0.355359765051395,
-        "median_days": 11.0
+        "found": 552,
+        "recall": 0.4052863436123348,
+        "median_days": 13.0
        },
        "weekend": {
         "cases": 1362,
-        "found": 688,
-        "recall": 0.5051395007342144,
+        "found": 614,
+        "recall": 0.45080763582966227,
         "median_days": 5.0
        }
       },
       "by_meter": {
        "electricity": {
         "cases": 1824,
-        "found": 1395,
-        "recall": 0.7648026315789473,
+        "found": 1402,
+        "recall": 0.768640350877193,
         "median_days": 3.0
        },
        "chilledwater": {
         "cases": 1824,
-        "found": 1016,
-        "recall": 0.5570175438596491,
+        "found": 983,
+        "recall": 0.5389254385964912,
         "median_days": 3.0
        },
        "heat": {
         "cases": 1800,
-        "found": 234,
-        "recall": 0.13,
-        "median_days": 3.0
+        "found": 188,
+        "recall": 0.10444444444444445,
+        "median_days": 6.0
        }
       },
       "by_kind_size": {
        "night": {
         "10%": {
          "cases": 454,
-         "found": 131,
-         "recall": 0.28854625550660795,
-         "median_days": 2.0
+         "found": 128,
+         "recall": 0.28193832599118945,
+         "median_days": 3.0
         },
         "20%": {
          "cases": 454,
-         "found": 242,
-         "recall": 0.5330396475770925,
+         "found": 220,
+         "recall": 0.4845814977973568,
          "median_days": 2.0
         },
         "40%": {
          "cases": 454,
-         "found": 318,
-         "recall": 0.7004405286343612,
+         "found": 309,
+         "recall": 0.6806167400881057,
          "median_days": 2.0
         }
        },
        "allday": {
         "10%": {
          "cases": 454,
-         "found": 161,
-         "recall": 0.35462555066079293,
-         "median_days": 2.0
+         "found": 158,
+         "recall": 0.34801762114537443,
+         "median_days": 3.0
         },
         "20%": {
          "cases": 454,
-         "found": 266,
-         "recall": 0.5859030837004405,
+         "found": 256,
+         "recall": 0.5638766519823789,
+         "median_days": 2.0
+        },
+        "40%": {
+         "cases": 454,
+         "found": 336,
+         "recall": 0.7400881057268722,
+         "median_days": 2.0
+        }
+       },
+       "drift": {
+        "10%": {
+         "cases": 454,
+         "found": 89,
+         "recall": 0.1960352422907489,
+         "median_days": 19.0
+        },
+        "20%": {
+         "cases": 454,
+         "found": 192,
+         "recall": 0.42290748898678415,
+         "median_days": 14.0
+        },
+        "40%": {
+         "cases": 454,
+         "found": 271,
+         "recall": 0.5969162995594713,
+         "median_days": 10.0
+        }
+       },
+       "weekend": {
+        "10%": {
+         "cases": 454,
+         "found": 99,
+         "recall": 0.21806167400881057,
+         "median_days": 5.0
+        },
+        "20%": {
+         "cases": 454,
+         "found": 209,
+         "recall": 0.460352422907489,
+         "median_days": 5.0
+        },
+        "40%": {
+         "cases": 454,
+         "found": 306,
+         "recall": 0.6740088105726872,
+         "median_days": 5.5
+        }
+       }
+      },
+      "by_meter_size": {
+       "electricity": {
+        "10%": {
+         "cases": 608,
+         "found": 316,
+         "recall": 0.5197368421052632,
+         "median_days": 4.0
+        },
+        "20%": {
+         "cases": 608,
+         "found": 506,
+         "recall": 0.8322368421052632,
+         "median_days": 3.0
+        },
+        "40%": {
+         "cases": 608,
+         "found": 580,
+         "recall": 0.9539473684210527,
+         "median_days": 2.5
+        }
+       },
+       "chilledwater": {
+        "10%": {
+         "cases": 608,
+         "found": 141,
+         "recall": 0.23190789473684212,
+         "median_days": 5.0
+        },
+        "20%": {
+         "cases": 608,
+         "found": 325,
+         "recall": 0.5345394736842105,
+         "median_days": 4.0
+        },
+        "40%": {
+         "cases": 608,
+         "found": 517,
+         "recall": 0.850328947368421,
+         "median_days": 3.0
+        }
+       },
+       "heat": {
+        "10%": {
+         "cases": 600,
+         "found": 17,
+         "recall": 0.028333333333333332,
+         "median_days": 9.0
+        },
+        "20%": {
+         "cases": 600,
+         "found": 46,
+         "recall": 0.07666666666666666,
+         "median_days": 8.0
+        },
+        "40%": {
+         "cases": 600,
+         "found": 125,
+         "recall": 0.20833333333333334,
+         "median_days": 4.0
+        }
+       }
+      }
+     }
+    }
+   },
+   "carried": {
+    "0.2": {
+     "false_alarms": {
+      "limits": {
+       "electricity": 3.9048854630431227,
+       "chilledwater": 3.6051639008679546,
+       "heat": 4.0919816665131945
+      },
+      "electricity": 0.08984037963761865,
+      "chilledwater": 0.067946505608283,
+      "heat": 0.2808455565142364,
+      "total": 0.43863244176013805,
+      "building_days": 0.39106988783434
+     },
+     "recall": {
+      "all": {
+       "cases": 5448,
+       "found": 2284,
+       "recall": 0.41923641703377384,
+       "median_days": 3.0
+      },
+      "by_size": {
+       "10%": {
+        "cases": 1816,
+        "found": 294,
+        "recall": 0.1618942731277533,
+        "median_days": 5.0
+       },
+       "20%": {
+        "cases": 1816,
+        "found": 751,
+        "recall": 0.41354625550660795,
+        "median_days": 4.0
+       },
+       "40%": {
+        "cases": 1816,
+        "found": 1239,
+        "recall": 0.6822687224669604,
+        "median_days": 3.0
+       }
+      },
+      "by_kind": {
+       "night": {
+        "cases": 1362,
+        "found": 584,
+        "recall": 0.4287812041116006,
+        "median_days": 2.0
+       },
+       "allday": {
+        "cases": 1362,
+        "found": 711,
+        "recall": 0.5220264317180616,
+        "median_days": 2.0
+       },
+       "drift": {
+        "cases": 1362,
+        "found": 419,
+        "recall": 0.3076358296622614,
+        "median_days": 15.0
+       },
+       "weekend": {
+        "cases": 1362,
+        "found": 570,
+        "recall": 0.4185022026431718,
+        "median_days": 6.0
+       }
+      },
+      "by_meter": {
+       "electricity": {
+        "cases": 1824,
+        "found": 1182,
+        "recall": 0.6480263157894737,
+        "median_days": 3.0
+       },
+       "chilledwater": {
+        "cases": 1824,
+        "found": 629,
+        "recall": 0.34484649122807015,
+        "median_days": 3.0
+       },
+       "heat": {
+        "cases": 1800,
+        "found": 473,
+        "recall": 0.2627777777777778,
+        "median_days": 5.0
+       }
+      },
+      "by_kind_size": {
+       "night": {
+        "10%": {
+         "cases": 454,
+         "found": 76,
+         "recall": 0.16740088105726872,
+         "median_days": 3.0
+        },
+        "20%": {
+         "cases": 454,
+         "found": 185,
+         "recall": 0.40748898678414097,
+         "median_days": 2.0
+        },
+        "40%": {
+         "cases": 454,
+         "found": 323,
+         "recall": 0.711453744493392,
+         "median_days": 2.0
+        }
+       },
+       "allday": {
+        "10%": {
+         "cases": 454,
+         "found": 108,
+         "recall": 0.23788546255506607,
+         "median_days": 3.5
+        },
+        "20%": {
+         "cases": 454,
+         "found": 248,
+         "recall": 0.5462555066079295,
          "median_days": 2.0
         },
         "40%": {
@@ -4850,41 +5084,41 @@
        "drift": {
         "10%": {
          "cases": 454,
-         "found": 91,
-         "recall": 0.20044052863436124,
-         "median_days": 16.0
+         "found": 50,
+         "recall": 0.11013215859030837,
+         "median_days": 19.5
         },
         "20%": {
          "cases": 454,
-         "found": 156,
-         "recall": 0.3436123348017621,
+         "found": 127,
+         "recall": 0.27973568281938327,
+         "median_days": 17.0
+        },
+        "40%": {
+         "cases": 454,
+         "found": 242,
+         "recall": 0.5330396475770925,
          "median_days": 12.0
-        },
-        "40%": {
-         "cases": 454,
-         "found": 237,
-         "recall": 0.5220264317180616,
-         "median_days": 8.0
         }
        },
        "weekend": {
         "10%": {
          "cases": 454,
-         "found": 132,
-         "recall": 0.2907488986784141,
+         "found": 60,
+         "recall": 0.13215859030837004,
          "median_days": 6.0
         },
         "20%": {
          "cases": 454,
-         "found": 235,
-         "recall": 0.5176211453744494,
+         "found": 191,
+         "recall": 0.42070484581497797,
          "median_days": 5.0
         },
         "40%": {
          "cases": 454,
-         "found": 321,
-         "recall": 0.7070484581497798,
-         "median_days": 5.0
+         "found": 319,
+         "recall": 0.7026431718061674,
+         "median_days": 6.0
         }
        }
       },
@@ -4892,295 +5126,61 @@
        "electricity": {
         "10%": {
          "cases": 608,
-         "found": 337,
-         "recall": 0.5542763157894737,
-         "median_days": 3.0
-        },
-        "20%": {
-         "cases": 608,
-         "found": 497,
-         "recall": 0.8174342105263158,
-         "median_days": 2.0
-        },
-        "40%": {
-         "cases": 608,
-         "found": 561,
-         "recall": 0.9226973684210527,
-         "median_days": 2.0
-        }
-       },
-       "chilledwater": {
-        "10%": {
-         "cases": 608,
-         "found": 164,
-         "recall": 0.26973684210526316,
-         "median_days": 5.0
-        },
-        "20%": {
-         "cases": 608,
-         "found": 344,
-         "recall": 0.5657894736842105,
-         "median_days": 3.0
-        },
-        "40%": {
-         "cases": 608,
-         "found": 508,
-         "recall": 0.8355263157894737,
-         "median_days": 2.0
-        }
-       },
-       "heat": {
-        "10%": {
-         "cases": 600,
-         "found": 14,
-         "recall": 0.023333333333333334,
-         "median_days": 6.0
-        },
-        "20%": {
-         "cases": 600,
-         "found": 58,
-         "recall": 0.09666666666666666,
-         "median_days": 4.0
-        },
-        "40%": {
-         "cases": 600,
-         "found": 162,
-         "recall": 0.27,
-         "median_days": 2.5
-        }
-       }
-      }
-     }
-    }
-   },
-   "carried": {
-    "0.2": {
-     "false_alarms": {
-      "limits": {
-       "electricity": 3.8365708272290497,
-       "chilledwater": 3.467453879736357,
-       "heat": 5.28259066355609
-      },
-      "electricity": 0.08002588438308887,
-      "chilledwater": 0.06492666091458153,
-      "heat": 0.14570750647109576,
-      "total": 0.2906600517687662,
-      "building_days": 0.255176876617774
-     },
-     "recall": {
-      "all": {
-       "cases": 5448,
-       "found": 1963,
-       "recall": 0.3603157121879589,
-       "median_days": 2.0
-      },
-      "by_size": {
-       "10%": {
-        "cases": 1816,
-        "found": 255,
-        "recall": 0.14041850220264318,
-        "median_days": 4.0
-       },
-       "20%": {
-        "cases": 1816,
-        "found": 657,
-        "recall": 0.361784140969163,
-        "median_days": 2.0
-       },
-       "40%": {
-        "cases": 1816,
-        "found": 1051,
-        "recall": 0.5787444933920705,
-        "median_days": 2.0
-       }
-      },
-      "by_kind": {
-       "night": {
-        "cases": 1362,
-        "found": 530,
-        "recall": 0.3891336270190896,
-        "median_days": 2.0
-       },
-       "allday": {
-        "cases": 1362,
-        "found": 644,
-        "recall": 0.47283406754772395,
-        "median_days": 2.0
-       },
-       "drift": {
-        "cases": 1362,
-        "found": 237,
-        "recall": 0.17400881057268722,
-        "median_days": 11.0
-       },
-       "weekend": {
-        "cases": 1362,
-        "found": 552,
-        "recall": 0.4052863436123348,
-        "median_days": 5.0
-       }
-      },
-      "by_meter": {
-       "electricity": {
-        "cases": 1824,
-        "found": 1110,
-        "recall": 0.6085526315789473,
-        "median_days": 2.0
-       },
-       "chilledwater": {
-        "cases": 1824,
-        "found": 662,
-        "recall": 0.36293859649122806,
-        "median_days": 2.0
-       },
-       "heat": {
-        "cases": 1800,
-        "found": 191,
-        "recall": 0.10611111111111111,
-        "median_days": 3.0
-       }
-      },
-      "by_kind_size": {
-       "night": {
-        "10%": {
-         "cases": 454,
-         "found": 68,
-         "recall": 0.14977973568281938,
-         "median_days": 3.0
-        },
-        "20%": {
-         "cases": 454,
-         "found": 175,
-         "recall": 0.3854625550660793,
-         "median_days": 2.0
-        },
-        "40%": {
-         "cases": 454,
-         "found": 287,
-         "recall": 0.6321585903083701,
-         "median_days": 2.0
-        }
-       },
-       "allday": {
-        "10%": {
-         "cases": 454,
-         "found": 98,
-         "recall": 0.21585903083700442,
-         "median_days": 2.0
-        },
-        "20%": {
-         "cases": 454,
-         "found": 214,
-         "recall": 0.4713656387665198,
-         "median_days": 2.0
-        },
-        "40%": {
-         "cases": 454,
-         "found": 332,
-         "recall": 0.7312775330396476,
-         "median_days": 2.0
-        }
-       },
-       "drift": {
-        "10%": {
-         "cases": 454,
-         "found": 27,
-         "recall": 0.05947136563876652,
-         "median_days": 15.0
-        },
-        "20%": {
-         "cases": 454,
-         "found": 72,
-         "recall": 0.15859030837004406,
-         "median_days": 14.5
-        },
-        "40%": {
-         "cases": 454,
-         "found": 138,
-         "recall": 0.3039647577092511,
-         "median_days": 10.0
-        }
-       },
-       "weekend": {
-        "10%": {
-         "cases": 454,
-         "found": 62,
-         "recall": 0.13656387665198239,
-         "median_days": 6.0
-        },
-        "20%": {
-         "cases": 454,
          "found": 196,
-         "recall": 0.43171806167400884,
-         "median_days": 5.0
-        },
-        "40%": {
-         "cases": 454,
-         "found": 294,
-         "recall": 0.6475770925110133,
-         "median_days": 5.5
-        }
-       }
-      },
-      "by_meter_size": {
-       "electricity": {
-        "10%": {
-         "cases": 608,
-         "found": 178,
-         "recall": 0.29276315789473684,
+         "recall": 0.3223684210526316,
          "median_days": 4.0
         },
         "20%": {
          "cases": 608,
-         "found": 409,
-         "recall": 0.6726973684210527,
-         "median_days": 2.0
+         "found": 434,
+         "recall": 0.7138157894736842,
+         "median_days": 3.0
         },
         "40%": {
          "cases": 608,
-         "found": 523,
-         "recall": 0.8601973684210527,
+         "found": 552,
+         "recall": 0.9078947368421053,
          "median_days": 2.0
         }
        },
        "chilledwater": {
         "10%": {
          "cases": 608,
-         "found": 66,
-         "recall": 0.10855263157894737,
-         "median_days": 3.5
+         "found": 46,
+         "recall": 0.0756578947368421,
+         "median_days": 6.5
         },
         "20%": {
          "cases": 608,
-         "found": 203,
-         "recall": 0.3338815789473684,
-         "median_days": 3.0
+         "found": 186,
+         "recall": 0.3059210526315789,
+         "median_days": 4.0
         },
         "40%": {
          "cases": 608,
-         "found": 393,
-         "recall": 0.6463815789473685,
+         "found": 397,
+         "recall": 0.6529605263157895,
          "median_days": 2.0
         }
        },
        "heat": {
         "10%": {
          "cases": 600,
-         "found": 11,
-         "recall": 0.018333333333333333,
-         "median_days": 6.0
+         "found": 52,
+         "recall": 0.08666666666666667,
+         "median_days": 8.5
         },
         "20%": {
          "cases": 600,
-         "found": 45,
-         "recall": 0.075,
+         "found": 131,
+         "recall": 0.21833333333333332,
          "median_days": 5.0
         },
         "40%": {
          "cases": 600,
-         "found": 135,
-         "recall": 0.225,
-         "median_days": 2.0
+         "found": 290,
+         "recall": 0.48333333333333334,
+         "median_days": 4.0
         }
        }
       }
@@ -5189,107 +5189,107 @@
     "0.1": {
      "false_alarms": {
       "limits": {
-       "electricity": 4.916039962258126,
-       "chilledwater": 4.473568456008373,
-       "heat": 7.642630575918687
+       "electricity": 5.252822573809722,
+       "chilledwater": 4.499675146538458,
+       "heat": 6.273748714494013
       },
-      "electricity": 0.03699309749784297,
-      "chilledwater": 0.03925798101811907,
-      "heat": 0.08304572907679035,
-      "total": 0.1592968075927524,
-      "building_days": 0.1411777394305436
+      "electricity": 0.02868852459016394,
+      "chilledwater": 0.047562553925798105,
+      "heat": 0.172886108714409,
+      "total": 0.24913718723037104,
+      "building_days": 0.218183779119931
      },
      "recall": {
       "all": {
        "cases": 5448,
-       "found": 1384,
-       "recall": 0.2540381791483113,
-       "median_days": 2.0
+       "found": 1458,
+       "recall": 0.26762114537444937,
+       "median_days": 3.0
       },
       "by_size": {
        "10%": {
         "cases": 1816,
-        "found": 95,
-        "recall": 0.05231277533039647,
-        "median_days": 4.0
+        "found": 92,
+        "recall": 0.05066079295154185,
+        "median_days": 6.0
        },
        "20%": {
         "cases": 1816,
-        "found": 453,
-        "recall": 0.24944933920704845,
-        "median_days": 2.0
+        "found": 441,
+        "recall": 0.24284140969162996,
+        "median_days": 3.0
        },
        "40%": {
         "cases": 1816,
-        "found": 836,
-        "recall": 0.460352422907489,
+        "found": 925,
+        "recall": 0.5093612334801763,
         "median_days": 2.0
        }
       },
       "by_kind": {
        "night": {
         "cases": 1362,
-        "found": 386,
-        "recall": 0.2834067547723935,
+        "found": 381,
+        "recall": 0.27973568281938327,
         "median_days": 2.0
        },
        "allday": {
         "cases": 1362,
-        "found": 475,
-        "recall": 0.3487518355359765,
+        "found": 489,
+        "recall": 0.3590308370044053,
         "median_days": 2.0
        },
        "drift": {
         "cases": 1362,
-        "found": 110,
-        "recall": 0.08076358296622614,
-        "median_days": 11.0
+        "found": 204,
+        "recall": 0.14977973568281938,
+        "median_days": 14.0
        },
        "weekend": {
         "cases": 1362,
-        "found": 413,
-        "recall": 0.30323054331864907,
+        "found": 384,
+        "recall": 0.28193832599118945,
         "median_days": 6.0
        }
       },
       "by_meter": {
        "electricity": {
         "cases": 1824,
-        "found": 865,
-        "recall": 0.47423245614035087,
-        "median_days": 2.0
+        "found": 849,
+        "recall": 0.4654605263157895,
+        "median_days": 3.0
        },
        "chilledwater": {
         "cases": 1824,
-        "found": 437,
-        "recall": 0.23958333333333334,
-        "median_days": 2.0
+        "found": 408,
+        "recall": 0.2236842105263158,
+        "median_days": 3.0
        },
        "heat": {
         "cases": 1800,
-        "found": 82,
-        "recall": 0.04555555555555556,
-        "median_days": 5.0
+        "found": 201,
+        "recall": 0.11166666666666666,
+        "median_days": 6.0
        }
       },
       "by_kind_size": {
        "night": {
         "10%": {
          "cases": 454,
-         "found": 25,
-         "recall": 0.05506607929515418,
-         "median_days": 3.0
+         "found": 24,
+         "recall": 0.05286343612334802,
+         "median_days": 4.5
         },
         "20%": {
          "cases": 454,
-         "found": 124,
-         "recall": 0.27312775330396477,
+         "found": 110,
+         "recall": 0.2422907488986784,
          "median_days": 2.0
         },
         "40%": {
          "cases": 454,
-         "found": 237,
-         "recall": 0.5220264317180616,
+         "found": 247,
+         "recall": 0.5440528634361234,
          "median_days": 2.0
         }
        },
@@ -5298,58 +5298,58 @@
          "cases": 454,
          "found": 42,
          "recall": 0.09251101321585903,
-         "median_days": 3.0
+         "median_days": 6.0
         },
         "20%": {
          "cases": 454,
-         "found": 157,
-         "recall": 0.3458149779735683,
+         "found": 158,
+         "recall": 0.34801762114537443,
          "median_days": 2.0
         },
         "40%": {
          "cases": 454,
-         "found": 276,
-         "recall": 0.6079295154185022,
+         "found": 289,
+         "recall": 0.6365638766519823,
          "median_days": 2.0
         }
        },
        "drift": {
         "10%": {
          "cases": 454,
-         "found": 10,
-         "recall": 0.022026431718061675,
-         "median_days": 11.0
+         "found": 15,
+         "recall": 0.03303964757709251,
+         "median_days": 18.0
         },
         "20%": {
          "cases": 454,
-         "found": 28,
-         "recall": 0.06167400881057269,
-         "median_days": 12.5
+         "found": 45,
+         "recall": 0.09911894273127753,
+         "median_days": 19.0
         },
         "40%": {
          "cases": 454,
-         "found": 72,
-         "recall": 0.15859030837004406,
-         "median_days": 11.0
+         "found": 144,
+         "recall": 0.31718061674008813,
+         "median_days": 13.0
         }
        },
        "weekend": {
         "10%": {
          "cases": 454,
-         "found": 18,
-         "recall": 0.039647577092511016,
-         "median_days": 6.5
+         "found": 11,
+         "recall": 0.024229074889867842,
+         "median_days": 7.0
         },
         "20%": {
          "cases": 454,
-         "found": 144,
-         "recall": 0.31718061674008813,
-         "median_days": 5.0
+         "found": 128,
+         "recall": 0.28193832599118945,
+         "median_days": 6.0
         },
         "40%": {
          "cases": 454,
-         "found": 251,
-         "recall": 0.552863436123348,
+         "found": 245,
+         "recall": 0.539647577092511,
          "median_days": 6.0
         }
        }
@@ -5358,60 +5358,60 @@
        "electricity": {
         "10%": {
          "cases": 608,
-         "found": 64,
-         "recall": 0.10526315789473684,
-         "median_days": 3.5
+         "found": 52,
+         "recall": 0.08552631578947369,
+         "median_days": 6.0
         },
         "20%": {
          "cases": 608,
-         "found": 335,
-         "recall": 0.5509868421052632,
+         "found": 305,
+         "recall": 0.5016447368421053,
          "median_days": 2.0
         },
         "40%": {
          "cases": 608,
-         "found": 466,
-         "recall": 0.7664473684210527,
+         "found": 492,
+         "recall": 0.8092105263157895,
          "median_days": 2.0
         }
        },
        "chilledwater": {
         "10%": {
          "cases": 608,
-         "found": 27,
-         "recall": 0.044407894736842105,
-         "median_days": 5.0
+         "found": 17,
+         "recall": 0.027960526315789474,
+         "median_days": 4.0
         },
         "20%": {
          "cases": 608,
-         "found": 106,
-         "recall": 0.17434210526315788,
-         "median_days": 3.0
+         "found": 90,
+         "recall": 0.14802631578947367,
+         "median_days": 4.0
         },
         "40%": {
          "cases": 608,
-         "found": 304,
-         "recall": 0.5,
+         "found": 301,
+         "recall": 0.49506578947368424,
          "median_days": 2.0
         }
        },
        "heat": {
         "10%": {
          "cases": 600,
-         "found": 4,
-         "recall": 0.006666666666666667,
+         "found": 23,
+         "recall": 0.03833333333333333,
          "median_days": 8.0
         },
         "20%": {
          "cases": 600,
-         "found": 12,
-         "recall": 0.02,
-         "median_days": 8.5
+         "found": 46,
+         "recall": 0.07666666666666666,
+         "median_days": 7.5
         },
         "40%": {
          "cases": 600,
-         "found": 66,
-         "recall": 0.11,
+         "found": 132,
+         "recall": 0.22,
          "median_days": 4.0
         }
        }
@@ -5421,156 +5421,156 @@
     "0.5": {
      "false_alarms": {
       "limits": {
-       "electricity": 2.661392024036785,
-       "chilledwater": 2.6313741885976056,
-       "heat": 3.320390261670552
+       "electricity": 2.8314774928679443,
+       "chilledwater": 2.6487911037128913,
+       "heat": 2.694007825220737
       },
-      "electricity": 0.1834555651423641,
-      "chilledwater": 0.1404227782571182,
-      "heat": 0.26650129421915447,
-      "total": 0.5903796376186368,
-      "building_days": 0.5216781708369285
+      "electricity": 0.1977998274374461,
+      "chilledwater": 0.1525021570319241,
+      "heat": 0.5095987920621226,
+      "total": 0.8599007765314928,
+      "building_days": 0.7564710957722175
      },
      "recall": {
       "all": {
        "cases": 5448,
-       "found": 2918,
-       "recall": 0.5356093979441997,
-       "median_days": 3.0
+       "found": 3229,
+       "recall": 0.5926945668135095,
+       "median_days": 4.0
       },
       "by_size": {
        "10%": {
         "cases": 1816,
-        "found": 589,
-        "recall": 0.32433920704845814,
-        "median_days": 4.0
+        "found": 615,
+        "recall": 0.33865638766519823,
+        "median_days": 5.0
        },
        "20%": {
         "cases": 1816,
-        "found": 974,
-        "recall": 0.5363436123348018,
-        "median_days": 3.0
+        "found": 1098,
+        "recall": 0.6046255506607929,
+        "median_days": 4.0
        },
        "40%": {
         "cases": 1816,
-        "found": 1355,
-        "recall": 0.7461453744493393,
-        "median_days": 2.0
+        "found": 1516,
+        "recall": 0.8348017621145375,
+        "median_days": 3.0
        }
       },
       "by_kind": {
        "night": {
         "cases": 1362,
-        "found": 743,
-        "recall": 0.5455212922173275,
+        "found": 824,
+        "recall": 0.604992657856094,
         "median_days": 2.0
        },
        "allday": {
         "cases": 1362,
-        "found": 853,
-        "recall": 0.6262848751835536,
+        "found": 923,
+        "recall": 0.6776798825256976,
         "median_days": 2.0
        },
        "drift": {
         "cases": 1362,
-        "found": 575,
-        "recall": 0.4221732745961821,
-        "median_days": 11.0
+        "found": 729,
+        "recall": 0.5352422907488987,
+        "median_days": 13.0
        },
        "weekend": {
         "cases": 1362,
-        "found": 747,
-        "recall": 0.5484581497797357,
+        "found": 753,
+        "recall": 0.552863436123348,
         "median_days": 5.0
        }
       },
       "by_meter": {
        "electricity": {
         "cases": 1824,
-        "found": 1457,
-        "recall": 0.7987938596491229,
+        "found": 1463,
+        "recall": 0.8020833333333334,
         "median_days": 3.0
        },
        "chilledwater": {
         "cases": 1824,
-        "found": 958,
-        "recall": 0.5252192982456141,
-        "median_days": 3.0
+        "found": 970,
+        "recall": 0.5317982456140351,
+        "median_days": 4.0
        },
        "heat": {
         "cases": 1800,
-        "found": 503,
-        "recall": 0.27944444444444444,
-        "median_days": 4.0
+        "found": 796,
+        "recall": 0.44222222222222224,
+        "median_days": 5.0
        }
       },
       "by_kind_size": {
        "night": {
         "10%": {
          "cases": 454,
-         "found": 153,
-         "recall": 0.3370044052863436,
-         "median_days": 2.0
+         "found": 164,
+         "recall": 0.36123348017621143,
+         "median_days": 3.0
         },
         "20%": {
          "cases": 454,
-         "found": 250,
-         "recall": 0.5506607929515418,
+         "found": 277,
+         "recall": 0.6101321585903083,
          "median_days": 2.0
         },
         "40%": {
          "cases": 454,
-         "found": 340,
-         "recall": 0.748898678414097,
+         "found": 383,
+         "recall": 0.8436123348017621,
          "median_days": 2.0
         }
        },
        "allday": {
         "10%": {
          "cases": 454,
-         "found": 182,
-         "recall": 0.4008810572687225,
-         "median_days": 2.0
+         "found": 192,
+         "recall": 0.42290748898678415,
+         "median_days": 3.0
         },
         "20%": {
          "cases": 454,
-         "found": 286,
-         "recall": 0.6299559471365639,
+         "found": 328,
+         "recall": 0.7224669603524229,
          "median_days": 2.0
         },
         "40%": {
          "cases": 454,
-         "found": 385,
-         "recall": 0.8480176211453745,
+         "found": 403,
+         "recall": 0.8876651982378855,
          "median_days": 2.0
         }
        },
        "drift": {
         "10%": {
          "cases": 454,
-         "found": 111,
-         "recall": 0.2444933920704846,
-         "median_days": 15.0
+         "found": 132,
+         "recall": 0.2907488986784141,
+         "median_days": 17.0
         },
         "20%": {
          "cases": 454,
-         "found": 185,
-         "recall": 0.40748898678414097,
-         "median_days": 13.0
+         "found": 240,
+         "recall": 0.5286343612334802,
+         "median_days": 15.0
         },
         "40%": {
          "cases": 454,
-         "found": 279,
-         "recall": 0.6145374449339207,
-         "median_days": 9.0
+         "found": 357,
+         "recall": 0.7863436123348018,
+         "median_days": 11.0
         }
        },
        "weekend": {
         "10%": {
          "cases": 454,
-         "found": 143,
-         "recall": 0.31497797356828194,
-         "median_days": 5.0
+         "found": 127,
+         "recall": 0.27973568281938327,
+         "median_days": 6.0
         },
         "20%": {
          "cases": 454,
@@ -5580,9 +5580,9 @@
         },
         "40%": {
          "cases": 454,
-         "found": 351,
-         "recall": 0.7731277533039648,
-         "median_days": 5.0
+         "found": 373,
+         "recall": 0.8215859030837004,
+         "median_days": 6.0
         }
        }
       },
@@ -5590,68 +5590,68 @@
        "electricity": {
         "10%": {
          "cases": 608,
-         "found": 375,
-         "recall": 0.6167763157894737,
-         "median_days": 3.0
+         "found": 353,
+         "recall": 0.5805921052631579,
+         "median_days": 4.0
         },
         "20%": {
          "cases": 608,
-         "found": 514,
-         "recall": 0.8453947368421053,
-         "median_days": 2.5
+         "found": 523,
+         "recall": 0.8601973684210527,
+         "median_days": 3.0
         },
         "40%": {
          "cases": 608,
-         "found": 568,
-         "recall": 0.9342105263157895,
-         "median_days": 2.0
+         "found": 587,
+         "recall": 0.9654605263157895,
+         "median_days": 3.0
         }
        },
        "chilledwater": {
         "10%": {
          "cases": 608,
-         "found": 143,
-         "recall": 0.23519736842105263,
-         "median_days": 5.0
+         "found": 138,
+         "recall": 0.22697368421052633,
+         "median_days": 5.5
         },
         "20%": {
          "cases": 608,
-         "found": 321,
-         "recall": 0.5279605263157895,
-         "median_days": 3.0
+         "found": 322,
+         "recall": 0.5296052631578947,
+         "median_days": 4.0
         },
         "40%": {
          "cases": 608,
-         "found": 494,
-         "recall": 0.8125,
-         "median_days": 2.0
+         "found": 510,
+         "recall": 0.8388157894736842,
+         "median_days": 3.0
         }
        },
        "heat": {
         "10%": {
          "cases": 600,
-         "found": 71,
-         "recall": 0.11833333333333333,
-         "median_days": 5.0
+         "found": 124,
+         "recall": 0.20666666666666667,
+         "median_days": 7.0
         },
         "20%": {
          "cases": 600,
-         "found": 139,
-         "recall": 0.23166666666666666,
-         "median_days": 4.0
+         "found": 253,
+         "recall": 0.4216666666666667,
+         "median_days": 5.0
         },
         "40%": {
          "cases": 600,
-         "found": 293,
-         "recall": 0.48833333333333334,
-         "median_days": 3.0
+         "found": 419,
+         "recall": 0.6983333333333334,
+         "median_days": 4.0
         }
        }
       }
      }
     }
    },
-   "recall_when_window_in_one_month": 0.35069075451647186
+   "recall_when_window_in_one_month": 0.3290825363088912
   }
  },
  "cases_in_one_month": 2823

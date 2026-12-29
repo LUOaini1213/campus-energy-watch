@@ -44,7 +44,7 @@ def main():
             part.unlink()
             sys.exit(f"{out.name} 的 SHA-256 对不上：{got}")
         part.replace(out)
-        print("下载好", out.name, out.stat().st_size, "字节")
+        print("下载好", out.name)
 
 
 if __name__ == "__main__":

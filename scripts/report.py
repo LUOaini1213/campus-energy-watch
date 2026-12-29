@@ -6,7 +6,7 @@ import _path  # noqa: F401
 import numpy as np
 
 from energywatch import config
-from energywatch.db import connect, rows, run_sql, sql_text
+from energywatch.db import connect, rows, run_sql
 
 con = connect(read_only=True)
 
@@ -59,20 +59,15 @@ metrics = [{
 } for k, e in sorted(eui.items())]
 write_csv("metrics_2017.csv", metrics)
 
-# 报警合成一件件事：选中的算法、分步上线的组合各一份
+# 报警合成一件件事
 hold = dict(first=config.HOLD_START, last=config.HOLD_END)
 events = table("10_alarm_events.sql", **hold)
-stepwise_sql = sql_text("10_alarm_events.sql").replace("FROM alarm\n", "FROM alarm_stepwise\n").replace(
-    "JOIN alarm a", "JOIN alarm_stepwise a")
-assert stepwise_sql.count("alarm_stepwise") == 2
-stepwise = rows(con, stepwise_sql, hold)
 for e in events:   # 前后 7 天有没有坏数据
     e["bad_hours_near"] = con.execute(
         "SELECT COUNT(*) FROM hour_flag WHERE building_id = ? AND meter = ? AND flag <> 'ok' "
         "AND ts::DATE BETWEEN ?::DATE - 7 AND ?::DATE + 7",
         [e["building_id"], e["meter"], e["from_day"], e["to_day"]]).fetchone()[0]
 write_csv("alarm_events.csv", events)
-write_csv("alarm_events_stepwise.csv", stepwise)
 
 # 案例：第一件按设计稿第 9 节的规则挑；第二件是规则排第二的
 eligible = [e for e in events if e["span_days"] >= 5 and e["bad_hours_near"] == 0]
@@ -102,14 +97,14 @@ for e in eligible[:2]:
 write_json("cases.json", {"skipped_before_first": [
     {k: tidy(v) for k, v in e.items()} for e in events[: events.index(eligible[0])]], "cases": cases})
 
-# 网页用的数：分步上线那一版，留出期每天每块表的实际、预期、报没报
+# 网页用的数：留出期每天每块表的实际、预期、报没报
 days = [str(r[0]) for r in con.execute("SELECT DISTINCT d FROM daily WHERE d BETWEEN ? AND ? ORDER BY d",
                                        [config.HOLD_START, config.HOLD_END]).fetchall()]
 at = {d: i for i, d in enumerate(days)}
 page = {"days": days, "usd": {k: round(v, 5) for k, v in config.USD_PER_KWH.items()}, "buildings": []}
 line = {}
 for b, m, d, k, e, a in con.execute(
-        "SELECT building_id, meter, d, kwh, expected, is_alarm FROM alarm_stepwise WHERE d BETWEEN ? AND ? ORDER BY ALL",
+        "SELECT building_id, meter, d, kwh, expected, is_alarm FROM alarm WHERE d BETWEEN ? AND ? ORDER BY ALL",
         [config.HOLD_START, config.HOLD_END]).fetchall():
     s = line.setdefault((b, m), {"use": [None] * len(days), "exp": [None] * len(days), "alarm": []})
     i = at[str(d)]
@@ -151,7 +146,7 @@ def compare(meter, a, b, col="equal"):
 
 
 def recall_at(method, meter, size, col):
-    part = [int(r[f"{method}_{col}"]) for r in found if r["meter"] == meter and r["size"] == size]
+    part = [int(r[f"{method}_{col}"]) for r in found if r["meter"] == meter and size in (None, r["size"])]
     return float(np.mean(np.array(part) > 0))
 
 
@@ -167,7 +162,7 @@ def slow_change(r):
     jump = max((m for m in months if m["month"].year == 2017), key=lambda m: m["step"])
     before = months[months.index(jump) - 1]
     rang = [x[0] for x in con.execute("""
-        SELECT d FROM alarm_stepwise WHERE building_id = ? AND meter = 'electricity' AND is_alarm
+        SELECT d FROM alarm WHERE building_id = ? AND meter = 'electricity' AND is_alarm
           AND d BETWEEN ?::DATE - 31 AND ?::DATE + 30 ORDER BY d""", [r["building_id"], jump["month"], jump["month"]]).fetchall()]
     return {"building": r["building_id"], "usage": usage_cn[r["usage"]], "change": round(r["weather_adjusted_change"], 4),
             "extra_kwh": round(r["extra_kwh_vs_last_year"]), "extra_usd": round(r["extra_kwh_vs_last_year"] * config.USD_PER_KWH_ELEC),
@@ -182,8 +177,9 @@ total_use = {r["meter"]: r["kwh"] for r in rows(con, "SELECT meter, SUM(kwh_day)
 med = lambda key, m: float(np.median([r[key] for r in metrics if r["meter"] == m]))  # noqa: E731
 summary = {
     "tree_minus_rule1_by_meter": {m: compare(m, "boosting", "rule1") for m in config.METERS},
-    "stepwise_electricity": {
-        "recall": compare("electricity", "boosting", "rule1", "carried"),
+    "rule2_minus_rule1_by_meter": {m: compare(m, "rule2", "rule1") for m in config.METERS},
+    "electricity_rule1": {
+        "recall": recall_at("rule1", "electricity", None, "carried"),
         "by_size": {s: recall_at("rule1", "electricity", s, "carried") for s in ("0.1", "0.2", "0.4")}},
     "medians_2017": {m: {k: med(k, m) for k in ("kwh_per_sqm", "night_share", "weekend_ratio", "weather_adjusted_change")}
                      for m in config.METERS},
@@ -197,8 +193,7 @@ summary = {
                         sorted(elec, key=lambda r: -r["night_share"])[:5]],
     "slow_changes": [slow_change(r) for r in slow[:3]], "slow_change_count": len(slow),
     "use_2017_kwh": total_use,
-    "events": {"boosting": len(events), "stepwise": {m: sum(e["meter"] == m for e in stepwise) for m in config.METERS}},
-    "longest_electric_events": [{k: tidy(v) for k, v in e.items()} for e in stepwise if e["meter"] == "electricity"][:8],
+    "events": {m: sum(e["meter"] == m for e in events) for m in config.METERS},
 }
 write_json("summary.json", summary)
 con.close()

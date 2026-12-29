@@ -33,7 +33,7 @@ if hold:
     assert args.why or args.replay, "跑留出期要写原因"
     first_day, last_day, seed, draws = config.HOLD_START, config.HOLD_END, config.SEED_HOLD, 2
     warm_day, out_dir, prefix = date(2017, 7, 1), config.RESULTS, "holdout"
-    if args.replay:   # 重算核对：写到 data/，和 results/ 里存的逐字节比，不算又看了一次
+    if args.replay:   # 重算核对：写到 data/，和 results/ 里存的一个字一个字比，不算又看了一次
         out_dir = config.ROOT / "data"
     else:
         note(args.why)

@@ -1,2741 +1,20 @@
 {
  "skipped_before_first": [
   {
-   "building_id": "Bull_assembly_Beau",
+   "building_id": "Bull_education_Carl",
    "meter": "chilledwater",
-   "from_day": "2017-09-16",
-   "to_day": "2017-09-17",
-   "span_days": 2,
-   "alarm_days": 1,
-   "used_kwh": 351623.2014,
-   "expected_kwh": 192136.7405,
-   "extra_kwh": 159486.4609,
-   "extra_usd": 4250.3142,
-   "bad_hours_near": 0
+   "from_day": "2017-09-22",
+   "to_day": "2017-09-27",
+   "span_days": 6,
+   "alarm_days": 5,
+   "used_kwh": 864950.2993,
+   "expected_kwh": 528649.9823,
+   "extra_kwh": 336300.3171,
+   "extra_usd": 8962.4034,
+   "bad_hours_near": 1
   }
  ],
  "cases": [
-  {
-   "building": {
-    "building_id": "Bull_assembly_Beau",
-    "name": "Beau",
-    "usage": "Entertainment/public assembly",
-    "sub_usage": "Conference Center",
-    "sqm": 46789.1
-   },
-   "params": {
-    "building": "Bull_assembly_Beau",
-    "meter": "electricity",
-    "from": "2017-09-12",
-    "to": "2017-09-17",
-    "before_from": "2017-08-15",
-    "before_to": "2017-09-10"
-   },
-   "event": {
-    "building_id": "Bull_assembly_Beau",
-    "meter": "electricity",
-    "from_day": "2017-09-12",
-    "to_day": "2017-09-17",
-    "span_days": 6,
-    "alarm_days": 3,
-    "used_kwh": 109083.0,
-    "expected_kwh": 69907.82430539838,
-    "extra_kwh": 39175.175694601625,
-    "extra_usd": 4176.073729044533,
-    "bad_hours_near": 0
-   },
-   "which_meter": [
-    {
-     "meter": "chilledwater",
-     "used_kwh": 878830.1785000002,
-     "expected_kwh": 542280.2620556017,
-     "extra_kwh": 336549.9164443984,
-     "extra_share": 0.6206198897386588
-    },
-    {
-     "meter": "electricity",
-     "used_kwh": 109083.0,
-     "expected_kwh": 69907.82430539838,
-     "extra_kwh": 39175.175694601625,
-     "extra_share": 0.5603832773204538
-    },
-    {
-     "meter": "heat",
-     "used_kwh": 4240.0789,
-     "expected_kwh": 2936.9038641151883,
-     "extra_kwh": 1303.1750358848117,
-     "extra_share": 0.4437241040838169
-    }
-   ],
-   "weather": [
-    {
-     "meter": "electricity",
-     "days": 6,
-     "used_kwh": 109083.0,
-     "usual_kwh": 71417.19406109078,
-     "extra_kwh": 37665.80593890922,
-     "extra_share": 0.5274052899178541,
-     "fewest_past_days": 23
-    },
-    {
-     "meter": "chilledwater",
-     "days": 6,
-     "used_kwh": 878830.1784999999,
-     "usual_kwh": 599770.4655318662,
-     "extra_kwh": 279059.71296813386,
-     "extra_share": 0.46527751699255204,
-     "fewest_past_days": 25
-    },
-    {
-     "meter": "heat",
-     "days": 2,
-     "used_kwh": 4240.0789,
-     "usual_kwh": 3036.765182766798,
-     "extra_kwh": 1203.3137172332024,
-     "extra_share": 0.3962485226259289,
-     "fewest_past_days": 55
-    }
-   ],
-   "campus": [
-    {
-     "meter": "chilledwater",
-     "campus_times": 0.9597783364896157,
-     "campus_low": 0.673527044295337,
-     "campus_high": 1.104903033406953,
-     "this_building_times": 1.658799469715649,
-     "holidays": 0
-    },
-    {
-     "meter": "electricity",
-     "campus_times": 1.0471670856538813,
-     "campus_low": 1.0347076460049505,
-     "campus_high": 1.0726610395650207,
-     "this_building_times": 1.7449650472701679,
-     "holidays": 0
-    },
-    {
-     "meter": "heat",
-     "campus_times": 1.037495174468795,
-     "campus_low": 0.9584588676086822,
-     "campus_high": 1.2163273132294639,
-     "this_building_times": 1.690652748281343,
-     "holidays": 0
-    }
-   ],
-   "history": {
-    "level_day": 18148.0,
-    "level_night": 3653.5,
-    "past_days_as_high": 51,
-    "past_nights_as_high": 40,
-    "past_days": 606,
-    "highest_past_night": 5356.0
-   },
-   "first_last": {
-    "first_night": "2017-11-23",
-    "last_night": "2017-11-23",
-    "nights": 1,
-    "kwh_per_hour": 1015.6666666666666,
-    "usual_per_hour": 416.5833333333333
-   },
-   "hours": [
-    {
-     "hour_of_day": 0,
-     "off_day": false,
-     "before_kwh": 418.05555555555554,
-     "during_kwh": 624.75,
-     "more_kwh": 206.69444444444446
-    },
-    {
-     "hour_of_day": 1,
-     "off_day": false,
-     "before_kwh": 412.05555555555554,
-     "during_kwh": 611.75,
-     "more_kwh": 199.69444444444446
-    },
-    {
-     "hour_of_day": 2,
-     "off_day": false,
-     "before_kwh": 409.6666666666667,
-     "during_kwh": 600.25,
-     "more_kwh": 190.58333333333331
-    },
-    {
-     "hour_of_day": 3,
-     "off_day": false,
-     "before_kwh": 441.6111111111111,
-     "during_kwh": 581.5,
-     "more_kwh": 139.8888888888889
-    },
-    {
-     "hour_of_day": 4,
-     "off_day": false,
-     "before_kwh": 440.8888888888889,
-     "during_kwh": 583.5,
-     "more_kwh": 142.6111111111111
-    },
-    {
-     "hour_of_day": 5,
-     "off_day": false,
-     "before_kwh": 437.22222222222223,
-     "during_kwh": 584.0,
-     "more_kwh": 146.77777777777777
-    },
-    {
-     "hour_of_day": 6,
-     "off_day": false,
-     "before_kwh": 435.6111111111111,
-     "during_kwh": 579.5,
-     "more_kwh": 143.8888888888889
-    },
-    {
-     "hour_of_day": 7,
-     "off_day": false,
-     "before_kwh": 439.77777777777777,
-     "during_kwh": 629.0,
-     "more_kwh": 189.22222222222223
-    },
-    {
-     "hour_of_day": 8,
-     "off_day": false,
-     "before_kwh": 469.1666666666667,
-     "during_kwh": 681.5,
-     "more_kwh": 212.33333333333331
-    },
-    {
-     "hour_of_day": 9,
-     "off_day": false,
-     "before_kwh": 483.0,
-     "during_kwh": 697.25,
-     "more_kwh": 214.25
-    },
-    {
-     "hour_of_day": 10,
-     "off_day": false,
-     "before_kwh": 511.55555555555554,
-     "during_kwh": 728.5,
-     "more_kwh": 216.94444444444446
-    },
-    {
-     "hour_of_day": 11,
-     "off_day": false,
-     "before_kwh": 507.44444444444446,
-     "during_kwh": 731.5,
-     "more_kwh": 224.05555555555554
-    },
-    {
-     "hour_of_day": 12,
-     "off_day": false,
-     "before_kwh": 508.0,
-     "during_kwh": 783.0,
-     "more_kwh": 275.0
-    },
-    {
-     "hour_of_day": 13,
-     "off_day": false,
-     "before_kwh": 499.6666666666667,
-     "during_kwh": 819.5,
-     "more_kwh": 319.8333333333333
-    },
-    {
-     "hour_of_day": 14,
-     "off_day": false,
-     "before_kwh": 502.8888888888889,
-     "during_kwh": 803.25,
-     "more_kwh": 300.3611111111111
-    },
-    {
-     "hour_of_day": 15,
-     "off_day": false,
-     "before_kwh": 500.6666666666667,
-     "during_kwh": 853.75,
-     "more_kwh": 353.0833333333333
-    },
-    {
-     "hour_of_day": 16,
-     "off_day": false,
-     "before_kwh": 475.3888888888889,
-     "during_kwh": 815.5,
-     "more_kwh": 340.1111111111111
-    },
-    {
-     "hour_of_day": 17,
-     "off_day": false,
-     "before_kwh": 463.6666666666667,
-     "during_kwh": 799.0,
-     "more_kwh": 335.3333333333333
-    },
-    {
-     "hour_of_day": 18,
-     "off_day": false,
-     "before_kwh": 451.0,
-     "during_kwh": 755.5,
-     "more_kwh": 304.5
-    },
-    {
-     "hour_of_day": 19,
-     "off_day": false,
-     "before_kwh": 438.05555555555554,
-     "during_kwh": 705.0,
-     "more_kwh": 266.94444444444446
-    },
-    {
-     "hour_of_day": 20,
-     "off_day": false,
-     "before_kwh": 434.94444444444446,
-     "during_kwh": 658.5,
-     "more_kwh": 223.55555555555554
-    },
-    {
-     "hour_of_day": 21,
-     "off_day": false,
-     "before_kwh": 425.94444444444446,
-     "during_kwh": 641.5,
-     "more_kwh": 215.55555555555554
-    },
-    {
-     "hour_of_day": 22,
-     "off_day": false,
-     "before_kwh": 419.1666666666667,
-     "during_kwh": 632.0,
-     "more_kwh": 212.83333333333331
-    },
-    {
-     "hour_of_day": 23,
-     "off_day": false,
-     "before_kwh": 429.55555555555554,
-     "during_kwh": 634.75,
-     "more_kwh": 205.19444444444446
-    },
-    {
-     "hour_of_day": 0,
-     "off_day": true,
-     "before_kwh": 485.44444444444446,
-     "during_kwh": 760.5,
-     "more_kwh": 275.05555555555554
-    },
-    {
-     "hour_of_day": 1,
-     "off_day": true,
-     "before_kwh": 431.6666666666667,
-     "during_kwh": 754.5,
-     "more_kwh": 322.8333333333333
-    },
-    {
-     "hour_of_day": 2,
-     "off_day": true,
-     "before_kwh": 424.8888888888889,
-     "during_kwh": 752.0,
-     "more_kwh": 327.1111111111111
-    },
-    {
-     "hour_of_day": 3,
-     "off_day": true,
-     "before_kwh": 431.6666666666667,
-     "during_kwh": 752.0,
-     "more_kwh": 320.3333333333333
-    },
-    {
-     "hour_of_day": 4,
-     "off_day": true,
-     "before_kwh": 430.6666666666667,
-     "during_kwh": 749.5,
-     "more_kwh": 318.8333333333333
-    },
-    {
-     "hour_of_day": 5,
-     "off_day": true,
-     "before_kwh": 424.0,
-     "during_kwh": 741.0,
-     "more_kwh": 317.0
-    },
-    {
-     "hour_of_day": 6,
-     "off_day": true,
-     "before_kwh": 428.0,
-     "during_kwh": 743.0,
-     "more_kwh": 315.0
-    },
-    {
-     "hour_of_day": 7,
-     "off_day": true,
-     "before_kwh": 424.22222222222223,
-     "during_kwh": 772.5,
-     "more_kwh": 348.27777777777777
-    },
-    {
-     "hour_of_day": 8,
-     "off_day": true,
-     "before_kwh": 429.55555555555554,
-     "during_kwh": 821.5,
-     "more_kwh": 391.94444444444446
-    },
-    {
-     "hour_of_day": 9,
-     "off_day": true,
-     "before_kwh": 431.6666666666667,
-     "during_kwh": 836.5,
-     "more_kwh": 404.8333333333333
-    },
-    {
-     "hour_of_day": 10,
-     "off_day": true,
-     "before_kwh": 450.55555555555554,
-     "during_kwh": 943.5,
-     "more_kwh": 492.94444444444446
-    },
-    {
-     "hour_of_day": 11,
-     "off_day": true,
-     "before_kwh": 437.8888888888889,
-     "during_kwh": 975.5,
-     "more_kwh": 537.6111111111111
-    },
-    {
-     "hour_of_day": 12,
-     "off_day": true,
-     "before_kwh": 429.1111111111111,
-     "during_kwh": 1108.0,
-     "more_kwh": 678.8888888888889
-    },
-    {
-     "hour_of_day": 13,
-     "off_day": true,
-     "before_kwh": 467.44444444444446,
-     "during_kwh": 1102.5,
-     "more_kwh": 635.0555555555555
-    },
-    {
-     "hour_of_day": 14,
-     "off_day": true,
-     "before_kwh": 522.1111111111111,
-     "during_kwh": 1141.0,
-     "more_kwh": 618.8888888888889
-    },
-    {
-     "hour_of_day": 15,
-     "off_day": true,
-     "before_kwh": 562.5555555555555,
-     "during_kwh": 1063.5,
-     "more_kwh": 500.94444444444446
-    },
-    {
-     "hour_of_day": 16,
-     "off_day": true,
-     "before_kwh": 562.6666666666666,
-     "during_kwh": 1165.0,
-     "more_kwh": 602.3333333333334
-    },
-    {
-     "hour_of_day": 17,
-     "off_day": true,
-     "before_kwh": 555.5555555555555,
-     "during_kwh": 1114.5,
-     "more_kwh": 558.9444444444445
-    },
-    {
-     "hour_of_day": 18,
-     "off_day": true,
-     "before_kwh": 571.0,
-     "during_kwh": 881.0,
-     "more_kwh": 310.0
-    },
-    {
-     "hour_of_day": 19,
-     "off_day": true,
-     "before_kwh": 572.1111111111111,
-     "during_kwh": 878.5,
-     "more_kwh": 306.3888888888889
-    },
-    {
-     "hour_of_day": 20,
-     "off_day": true,
-     "before_kwh": 581.5555555555555,
-     "during_kwh": 833.0,
-     "more_kwh": 251.44444444444446
-    },
-    {
-     "hour_of_day": 21,
-     "off_day": true,
-     "before_kwh": 576.8888888888889,
-     "during_kwh": 915.0,
-     "more_kwh": 338.1111111111111
-    },
-    {
-     "hour_of_day": 22,
-     "off_day": true,
-     "before_kwh": 567.6666666666666,
-     "during_kwh": 869.0,
-     "more_kwh": 301.33333333333337
-    },
-    {
-     "hour_of_day": 23,
-     "off_day": true,
-     "before_kwh": 523.3333333333334,
-     "during_kwh": 800.0,
-     "more_kwh": 276.66666666666663
-    }
-   ],
-   "days": [
-    {
-     "d": "2017-08-13",
-     "temp_c": 31.375,
-     "kwh": 9770.0,
-     "expected": 10026.001959215313,
-     "night_per_hour": 406.0,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-08-14",
-     "temp_c": 30.841666666666665,
-     "kwh": 10678.0,
-     "expected": 11462.963225198646,
-     "night_per_hour": 424.0,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-08-15",
-     "temp_c": 30.674999999999997,
-     "kwh": 10013.0,
-     "expected": 11811.518362432218,
-     "night_per_hour": 449.0,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-08-16",
-     "temp_c": 31.245833333333334,
-     "kwh": 10574.0,
-     "expected": 11294.527083315867,
-     "night_per_hour": 379.5,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-08-17",
-     "temp_c": 31.804166666666664,
-     "kwh": 13507.0,
-     "expected": 12137.167417902472,
-     "night_per_hour": 499.1666666666667,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-08-18",
-     "temp_c": 31.370833333333334,
-     "kwh": 14459.0,
-     "expected": 12306.526794090845,
-     "night_per_hour": 581.0,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-08-19",
-     "temp_c": 31.74166666666667,
-     "kwh": 22171.0,
-     "expected": 10458.508079612937,
-     "night_per_hour": 593.1666666666666,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-08-20",
-     "temp_c": 31.433333333333337,
-     "kwh": 11577.0,
-     "expected": 9943.147620258389,
-     "night_per_hour": 638.5,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-08-21",
-     "temp_c": 30.654166666666665,
-     "kwh": 11464.0,
-     "expected": 11410.584333703708,
-     "night_per_hour": 425.1666666666667,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-08-22",
-     "temp_c": 31.037500000000005,
-     "kwh": 11870.0,
-     "expected": 12394.428307638764,
-     "night_per_hour": 478.8333333333333,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-08-23",
-     "temp_c": 29.004166666666666,
-     "kwh": 12239.0,
-     "expected": 11965.247354479448,
-     "night_per_hour": 459.8333333333333,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-08-24",
-     "temp_c": 28.00833333333333,
-     "kwh": 11637.0,
-     "expected": 12158.615872276469,
-     "night_per_hour": 452.8333333333333,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-08-25",
-     "temp_c": 27.383333333333336,
-     "kwh": 10543.0,
-     "expected": 12228.64148451579,
-     "night_per_hour": 446.0,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-08-26",
-     "temp_c": 23.237499999999997,
-     "kwh": 9972.0,
-     "expected": 10208.55907262837,
-     "night_per_hour": 420.1666666666667,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-08-27",
-     "temp_c": 22.347826086956516,
-     "kwh": 8703.0,
-     "expected": 10151.771351987572,
-     "night_per_hour": 399.6666666666667,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-08-28",
-     "temp_c": 24.312499999999996,
-     "kwh": 8766.0,
-     "expected": 11520.720151908916,
-     "night_per_hour": 331.6666666666667,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-08-29",
-     "temp_c": 26.487500000000008,
-     "kwh": 10185.0,
-     "expected": 12465.734640955518,
-     "night_per_hour": 367.1666666666667,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-08-30",
-     "temp_c": 27.27083333333333,
-     "kwh": 11148.0,
-     "expected": 12519.51443366076,
-     "night_per_hour": 426.6666666666667,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-08-31",
-     "temp_c": 26.66666666666667,
-     "kwh": 9464.0,
-     "expected": 12982.245335930847,
-     "night_per_hour": 413.0,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-01",
-     "temp_c": 27.504166666666666,
-     "kwh": 9728.0,
-     "expected": 12451.887615575997,
-     "night_per_hour": 394.8333333333333,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-02",
-     "temp_c": 27.629166666666666,
-     "kwh": 8986.0,
-     "expected": 10755.977252692343,
-     "night_per_hour": 391.1666666666667,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-03",
-     "temp_c": 27.437499999999996,
-     "kwh": 8524.0,
-     "expected": 10258.132070222811,
-     "night_per_hour": 350.3333333333333,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-04",
-     "temp_c": 27.183333333333334,
-     "kwh": 8367.0,
-     "expected": 11083.743891985141,
-     "night_per_hour": 353.5,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-05",
-     "temp_c": 28.324999999999992,
-     "kwh": 9984.0,
-     "expected": 12526.197561375264,
-     "night_per_hour": 352.3333333333333,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-06",
-     "temp_c": 25.570833333333336,
-     "kwh": 11008.0,
-     "expected": 12144.760826647449,
-     "night_per_hour": 401.3333333333333,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-07",
-     "temp_c": 22.86666666666667,
-     "kwh": 10528.0,
-     "expected": 12981.364043708845,
-     "night_per_hour": 421.1666666666667,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-08",
-     "temp_c": 23.05416666666666,
-     "kwh": 10073.0,
-     "expected": 12217.217125863921,
-     "night_per_hour": 399.0,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-09",
-     "temp_c": 24.183333333333334,
-     "kwh": 9639.0,
-     "expected": 10961.850086651219,
-     "night_per_hour": 401.5,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-10",
-     "temp_c": 24.241666666666664,
-     "kwh": 17561.0,
-     "expected": 10502.50221460488,
-     "night_per_hour": 394.5,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-11",
-     "temp_c": 23.549999999999997,
-     "kwh": 12187.0,
-     "expected": 11835.103766285909,
-     "night_per_hour": 523.0,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-12",
-     "temp_c": 24.925,
-     "kwh": 17187.0,
-     "expected": 12035.607610812433,
-     "night_per_hour": 454.0,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-13",
-     "temp_c": 25.300000000000008,
-     "kwh": 18506.0,
-     "expected": 11900.258026408646,
-     "night_per_hour": 748.8333333333334,
-     "is_alarm": true
-    },
-    {
-     "d": "2017-09-14",
-     "temp_c": 27.724999999999998,
-     "kwh": 17790.0,
-     "expected": 12257.428473754904,
-     "night_per_hour": 708.1666666666666,
-     "is_alarm": true
-    },
-    {
-     "d": "2017-09-15",
-     "temp_c": 27.220833333333335,
-     "kwh": 12654.0,
-     "expected": 11879.74789579206,
-     "night_per_hour": 479.5,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-16",
-     "temp_c": 28.254166666666663,
-     "kwh": 19704.0,
-     "expected": 11089.093462066068,
-     "night_per_hour": 509.6666666666667,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-17",
-     "temp_c": 27.412499999999998,
-     "kwh": 23242.0,
-     "expected": 10745.688836564259,
-     "night_per_hour": 993.5,
-     "is_alarm": true
-    },
-    {
-     "d": "2017-09-18",
-     "temp_c": 28.670833333333334,
-     "kwh": 9690.0,
-     "expected": 12132.52077977023,
-     "night_per_hour": 419.3333333333333,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-19",
-     "temp_c": 28.7375,
-     "kwh": 10642.0,
-     "expected": 12087.901534112096,
-     "night_per_hour": 367.6666666666667,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-20",
-     "temp_c": 29.3625,
-     "kwh": 13059.0,
-     "expected": 12052.12626746168,
-     "night_per_hour": 439.6666666666667,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-21",
-     "temp_c": 28.499999999999996,
-     "kwh": 15743.0,
-     "expected": 12232.067678884052,
-     "night_per_hour": 538.3333333333334,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-22",
-     "temp_c": 26.920833333333338,
-     "kwh": 22757.0,
-     "expected": 11767.179369619023,
-     "night_per_hour": 605.3333333333334,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-23",
-     "temp_c": 27.05833333333334,
-     "kwh": 12201.0,
-     "expected": 11314.999688141243,
-     "night_per_hour": 647.3333333333334,
-     "is_alarm": true
-    },
-    {
-     "d": "2017-09-24",
-     "temp_c": 26.59166666666667,
-     "kwh": 8741.0,
-     "expected": 10467.60307685647,
-     "night_per_hour": 343.8333333333333,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-25",
-     "temp_c": 26.270833333333343,
-     "kwh": 10082.0,
-     "expected": 12012.487546692173,
-     "night_per_hour": 347.3333333333333,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-26",
-     "temp_c": 24.02083333333334,
-     "kwh": 10998.0,
-     "expected": 11769.220413386947,
-     "night_per_hour": 417.3333333333333,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-27",
-     "temp_c": 24.933333333333326,
-     "kwh": 19528.0,
-     "expected": 11854.30225360434,
-     "night_per_hour": 455.6666666666667,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-28",
-     "temp_c": 24.812499999999996,
-     "kwh": 11550.0,
-     "expected": 12335.174893556868,
-     "night_per_hour": 478.6666666666667,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-29",
-     "temp_c": 22.61666666666666,
-     "kwh": 11095.0,
-     "expected": 12236.965384247958,
-     "night_per_hour": 426.8333333333333,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-09-30",
-     "temp_c": 23.795833333333334,
-     "kwh": 11411.0,
-     "expected": 10726.109766091537,
-     "night_per_hour": 423.0,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-10-01",
-     "temp_c": 23.920833333333334,
-     "kwh": 11233.0,
-     "expected": 10282.90100378484,
-     "night_per_hour": 456.8333333333333,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-10-02",
-     "temp_c": 25.97083333333333,
-     "kwh": 11887.0,
-     "expected": 11196.400592558215,
-     "night_per_hour": 340.5,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-10-03",
-     "temp_c": 25.254166666666663,
-     "kwh": 12057.0,
-     "expected": 11364.701405406706,
-     "night_per_hour": 443.5,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-10-04",
-     "temp_c": 26.704166666666676,
-     "kwh": 12453.0,
-     "expected": 11786.996380528884,
-     "night_per_hour": 373.8333333333333,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-10-05",
-     "temp_c": 26.1125,
-     "kwh": 12913.0,
-     "expected": 11495.146289750874,
-     "night_per_hour": 434.5,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-10-06",
-     "temp_c": 24.908333333333328,
-     "kwh": 12452.0,
-     "expected": 11439.418840623843,
-     "night_per_hour": 392.1666666666667,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-10-07",
-     "temp_c": 25.5125,
-     "kwh": 10202.0,
-     "expected": 11077.320162519696,
-     "night_per_hour": 413.1666666666667,
-     "is_alarm": false
-    },
-    {
-     "d": "2017-10-08",
-     "temp_c": 26.441666666666666,
-     "kwh": 10621.0,
-     "expected": 10757.762738356136,
-     "night_per_hour": 397.0,
-     "is_alarm": false
-    }
-   ],
-   "around_start": [
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 00:00:00",
-     "kwh": 3091.1926
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 01:00:00",
-     "kwh": 3014.5098
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 02:00:00",
-     "kwh": 3110.8582
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 03:00:00",
-     "kwh": 3210.9171
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 04:00:00",
-     "kwh": 3051.9854
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 05:00:00",
-     "kwh": 3069.672
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 06:00:00",
-     "kwh": 3067.6929999999998
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 07:00:00",
-     "kwh": 3099.7266
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 08:00:00",
-     "kwh": 3122.7317
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 09:00:00",
-     "kwh": 2855.2067
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 10:00:00",
-     "kwh": 2964.9131
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 11:00:00",
-     "kwh": 2813.5257
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 12:00:00",
-     "kwh": 2811.7944
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 13:00:00",
-     "kwh": 2843.0859
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 14:00:00",
-     "kwh": 2916.9243
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 15:00:00",
-     "kwh": 2925.0872
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 16:00:00",
-     "kwh": 2912.4716
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 17:00:00",
-     "kwh": 2938.5687
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 18:00:00",
-     "kwh": 2952.6685
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 19:00:00",
-     "kwh": 2879.4484
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 20:00:00",
-     "kwh": 2971.0971
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 21:00:00",
-     "kwh": 2966.3972
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 22:00:00",
-     "kwh": 3000.4097
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-09 23:00:00",
-     "kwh": 3007.7072
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 00:00:00",
-     "kwh": 3034.546
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 01:00:00",
-     "kwh": 3066.8272
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 02:00:00",
-     "kwh": 3077.0929
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 03:00:00",
-     "kwh": 3017.3543
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 04:00:00",
-     "kwh": 3011.2940000000003
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 05:00:00",
-     "kwh": 3011.5413
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 06:00:00",
-     "kwh": 3126.813
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 07:00:00",
-     "kwh": 2861.6383
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 08:00:00",
-     "kwh": 3074.7429
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 09:00:00",
-     "kwh": 3137.6973
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 10:00:00",
-     "kwh": 5442.6412
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 11:00:00",
-     "kwh": 5083.4678
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 12:00:00",
-     "kwh": 5124.9015
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 13:00:00",
-     "kwh": 5693.5927
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 14:00:00",
-     "kwh": 6491.3441
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 15:00:00",
-     "kwh": 8415.9648
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 16:00:00",
-     "kwh": 8147.5740000000005
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 17:00:00",
-     "kwh": 7570.9671
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 18:00:00",
-     "kwh": 8344.3526
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 19:00:00",
-     "kwh": 8073.8594
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 20:00:00",
-     "kwh": 8846.0084
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 21:00:00",
-     "kwh": 9000.3637
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 22:00:00",
-     "kwh": 8728.8811
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-10 23:00:00",
-     "kwh": 6733.143
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 00:00:00",
-     "kwh": 4142.9872
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 01:00:00",
-     "kwh": 3923.9458
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 02:00:00",
-     "kwh": 3921.9669
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 03:00:00",
-     "kwh": 3765.5089
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 04:00:00",
-     "kwh": 3858.7652
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 05:00:00",
-     "kwh": 3813.1267
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 06:00:00",
-     "kwh": 3629.953
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 07:00:00",
-     "kwh": 3548.1988
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 08:00:00",
-     "kwh": 3712.3253
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 09:00:00",
-     "kwh": 3671.3867
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 10:00:00",
-     "kwh": 3279.5607
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 11:00:00",
-     "kwh": 3221.5538
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 12:00:00",
-     "kwh": 3428.5982
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 13:00:00",
-     "kwh": 3507.8785
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 14:00:00",
-     "kwh": 3396.5642
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 15:00:00",
-     "kwh": 3312.4605
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 16:00:00",
-     "kwh": 3481.4104
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 17:00:00",
-     "kwh": 3376.0332
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 18:00:00",
-     "kwh": 3472.6291
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 19:00:00",
-     "kwh": 3458.1583
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 20:00:00",
-     "kwh": 3617.9559
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 21:00:00",
-     "kwh": 3523.4624
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 22:00:00",
-     "kwh": 3568.3592
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-11 23:00:00",
-     "kwh": 3401.8828
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 00:00:00",
-     "kwh": 3385.6803
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 01:00:00",
-     "kwh": 3391.4933
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 02:00:00",
-     "kwh": 3343.9993
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 03:00:00",
-     "kwh": 3350.1837
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 04:00:00",
-     "kwh": 3225.5117
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 05:00:00",
-     "kwh": 2796.3339
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 06:00:00",
-     "kwh": 3308.2551
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 07:00:00",
-     "kwh": 5595.0179
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 08:00:00",
-     "kwh": 5652.1593
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 09:00:00",
-     "kwh": 6221.5929
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 10:00:00",
-     "kwh": 5646.7173
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 11:00:00",
-     "kwh": 5735.6447
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 12:00:00",
-     "kwh": 6466.8548
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 13:00:00",
-     "kwh": 6558.1322
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 14:00:00",
-     "kwh": 6243.3608
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 15:00:00",
-     "kwh": 6728.9375
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 16:00:00",
-     "kwh": 6835.4281
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 17:00:00",
-     "kwh": 6541.6825
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 18:00:00",
-     "kwh": 6128.089
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 19:00:00",
-     "kwh": 6278.6101
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 20:00:00",
-     "kwh": 6077.6264
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 21:00:00",
-     "kwh": 6107.0628
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 22:00:00",
-     "kwh": 5793.2806
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-12 23:00:00",
-     "kwh": 5805.649
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 00:00:00",
-     "kwh": 5819.1305
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 01:00:00",
-     "kwh": 5705.8373
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 02:00:00",
-     "kwh": 5615.7965
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 03:00:00",
-     "kwh": 5530.0848
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 04:00:00",
-     "kwh": 5509.5535
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 05:00:00",
-     "kwh": 5309.559
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 06:00:00",
-     "kwh": 5466.8832
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 07:00:00",
-     "kwh": 5342.0878
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 08:00:00",
-     "kwh": 5386.9842
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 09:00:00",
-     "kwh": 5458.9675
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 10:00:00",
-     "kwh": 6362.7142
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 11:00:00",
-     "kwh": 6272.5499
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 12:00:00",
-     "kwh": 6044.727
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 13:00:00",
-     "kwh": 6582.3742
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 14:00:00",
-     "kwh": 6627.0234
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 15:00:00",
-     "kwh": 6462.7732
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 16:00:00",
-     "kwh": 6524.738
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 17:00:00",
-     "kwh": 6487.3862
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 18:00:00",
-     "kwh": 6410.9503
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 19:00:00",
-     "kwh": 5757.6602
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 20:00:00",
-     "kwh": 6172.3672
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 21:00:00",
-     "kwh": 6470.0706
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 22:00:00",
-     "kwh": 6128.5834
-    },
-    {
-     "meter": "chilledwater",
-     "ts": "2017-09-13 23:00:00",
-     "kwh": 5921.9105
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 00:00:00",
-     "kwh": 420.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 01:00:00",
-     "kwh": 407.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 02:00:00",
-     "kwh": 404.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 03:00:00",
-     "kwh": 405.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 04:00:00",
-     "kwh": 387.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 05:00:00",
-     "kwh": 386.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 06:00:00",
-     "kwh": 385.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 07:00:00",
-     "kwh": 387.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 08:00:00",
-     "kwh": 405.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 09:00:00",
-     "kwh": 408.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 10:00:00",
-     "kwh": 422.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 11:00:00",
-     "kwh": 424.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 12:00:00",
-     "kwh": 401.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 13:00:00",
-     "kwh": 400.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 14:00:00",
-     "kwh": 399.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 15:00:00",
-     "kwh": 399.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 16:00:00",
-     "kwh": 401.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 17:00:00",
-     "kwh": 397.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 18:00:00",
-     "kwh": 404.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 19:00:00",
-     "kwh": 396.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 20:00:00",
-     "kwh": 405.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 21:00:00",
-     "kwh": 397.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 22:00:00",
-     "kwh": 400.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-09 23:00:00",
-     "kwh": 400.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 00:00:00",
-     "kwh": 396.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 01:00:00",
-     "kwh": 396.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 02:00:00",
-     "kwh": 392.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 03:00:00",
-     "kwh": 392.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 04:00:00",
-     "kwh": 396.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 05:00:00",
-     "kwh": 395.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 06:00:00",
-     "kwh": 411.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 07:00:00",
-     "kwh": 419.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 08:00:00",
-     "kwh": 472.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 09:00:00",
-     "kwh": 546.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 10:00:00",
-     "kwh": 677.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 11:00:00",
-     "kwh": 653.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 12:00:00",
-     "kwh": 617.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 13:00:00",
-     "kwh": 700.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 14:00:00",
-     "kwh": 830.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 15:00:00",
-     "kwh": 1099.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 16:00:00",
-     "kwh": 1096.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 17:00:00",
-     "kwh": 1060.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 18:00:00",
-     "kwh": 1141.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 19:00:00",
-     "kwh": 1180.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 20:00:00",
-     "kwh": 1200.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 21:00:00",
-     "kwh": 1205.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 22:00:00",
-     "kwh": 1087.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-10 23:00:00",
-     "kwh": 801.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 00:00:00",
-     "kwh": 551.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 01:00:00",
-     "kwh": 524.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 02:00:00",
-     "kwh": 520.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 03:00:00",
-     "kwh": 511.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 04:00:00",
-     "kwh": 515.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 05:00:00",
-     "kwh": 517.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 06:00:00",
-     "kwh": 521.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 07:00:00",
-     "kwh": 523.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 08:00:00",
-     "kwh": 536.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 09:00:00",
-     "kwh": 507.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 10:00:00",
-     "kwh": 522.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 11:00:00",
-     "kwh": 521.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 12:00:00",
-     "kwh": 553.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 13:00:00",
-     "kwh": 601.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 14:00:00",
-     "kwh": 532.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 15:00:00",
-     "kwh": 506.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 16:00:00",
-     "kwh": 464.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 17:00:00",
-     "kwh": 463.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 18:00:00",
-     "kwh": 463.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 19:00:00",
-     "kwh": 485.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 20:00:00",
-     "kwh": 484.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 21:00:00",
-     "kwh": 445.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 22:00:00",
-     "kwh": 452.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-11 23:00:00",
-     "kwh": 471.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 00:00:00",
-     "kwh": 476.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 01:00:00",
-     "kwh": 449.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 02:00:00",
-     "kwh": 447.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 03:00:00",
-     "kwh": 453.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 04:00:00",
-     "kwh": 459.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 05:00:00",
-     "kwh": 440.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 06:00:00",
-     "kwh": 435.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 07:00:00",
-     "kwh": 627.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 08:00:00",
-     "kwh": 735.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 09:00:00",
-     "kwh": 744.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 10:00:00",
-     "kwh": 766.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 11:00:00",
-     "kwh": 790.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 12:00:00",
-     "kwh": 847.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 13:00:00",
-     "kwh": 955.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 14:00:00",
-     "kwh": 896.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 15:00:00",
-     "kwh": 909.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 16:00:00",
-     "kwh": 886.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 17:00:00",
-     "kwh": 861.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 18:00:00",
-     "kwh": 852.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 19:00:00",
-     "kwh": 828.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 20:00:00",
-     "kwh": 826.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 21:00:00",
-     "kwh": 825.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 22:00:00",
-     "kwh": 823.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-12 23:00:00",
-     "kwh": 858.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 00:00:00",
-     "kwh": 831.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 01:00:00",
-     "kwh": 820.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 02:00:00",
-     "kwh": 774.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 03:00:00",
-     "kwh": 691.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 04:00:00",
-     "kwh": 691.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 05:00:00",
-     "kwh": 686.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 06:00:00",
-     "kwh": 687.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 07:00:00",
-     "kwh": 693.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 08:00:00",
-     "kwh": 738.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 09:00:00",
-     "kwh": 769.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 10:00:00",
-     "kwh": 812.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 11:00:00",
-     "kwh": 798.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 12:00:00",
-     "kwh": 915.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 13:00:00",
-     "kwh": 923.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 14:00:00",
-     "kwh": 893.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 15:00:00",
-     "kwh": 886.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 16:00:00",
-     "kwh": 884.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 17:00:00",
-     "kwh": 857.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 18:00:00",
-     "kwh": 762.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 19:00:00",
-     "kwh": 680.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 20:00:00",
-     "kwh": 705.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 21:00:00",
-     "kwh": 677.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 22:00:00",
-     "kwh": 657.0
-    },
-    {
-     "meter": "electricity",
-     "ts": "2017-09-13 23:00:00",
-     "kwh": 677.0
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 00:00:00",
-     "kwh": 63.257
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 01:00:00",
-     "kwh": 29.768
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 02:00:00",
-     "kwh": 33.489000000000004
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 03:00:00",
-     "kwh": 37.21
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 04:00:00",
-     "kwh": 25.1167
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 05:00:00",
-     "kwh": 127.4442
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 06:00:00",
-     "kwh": 27.9075
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 07:00:00",
-     "kwh": 33.489000000000004
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 08:00:00",
-     "kwh": 62.3268
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 09:00:00",
-     "kwh": 29.768
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 10:00:00",
-     "kwh": 62.3268
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 11:00:00",
-     "kwh": 86.5132
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 12:00:00",
-     "kwh": 28.8378
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 13:00:00",
-     "kwh": 63.257
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 14:00:00",
-     "kwh": 64.1872
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 15:00:00",
-     "kwh": 34.4192
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 16:00:00",
-     "kwh": 61.3965
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 17:00:00",
-     "kwh": 85.583
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 18:00:00",
-     "kwh": 26.046999999999997
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 19:00:00",
-     "kwh": 71.6292
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 20:00:00",
-     "kwh": 28.8378
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 21:00:00",
-     "kwh": 33.489000000000004
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 22:00:00",
-     "kwh": 29.768
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-09 23:00:00",
-     "kwh": 34.4192
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 00:00:00",
-     "kwh": 117.2115
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 01:00:00",
-     "kwh": 27.9075
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 02:00:00",
-     "kwh": 34.4192
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 03:00:00",
-     "kwh": 37.21
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 04:00:00",
-     "kwh": 63.257
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 05:00:00",
-     "kwh": 26.046999999999997
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 06:00:00",
-     "kwh": 93.9553
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 07:00:00",
-     "kwh": 63.257
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 08:00:00",
-     "kwh": 33.489000000000004
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 09:00:00",
-     "kwh": 66.0478
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 10:00:00",
-     "kwh": 29.768
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 11:00:00",
-     "kwh": 125.5838
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 12:00:00",
-     "kwh": 26.046999999999997
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 13:00:00",
-     "kwh": 101.3972
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 14:00:00",
-     "kwh": 63.257
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 15:00:00",
-     "kwh": 149.7702
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 16:00:00",
-     "kwh": 225.1205
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 17:00:00",
-     "kwh": 140.4678
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 18:00:00",
-     "kwh": 71.6292
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 19:00:00",
-     "kwh": 138.6072
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 20:00:00",
-     "kwh": 167.445
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 21:00:00",
-     "kwh": 96.74600000000001
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 22:00:00",
-     "kwh": 101.3972
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-10 23:00:00",
-     "kwh": 126.514
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 00:00:00",
-     "kwh": 64.1872
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 01:00:00",
-     "kwh": 71.6292
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 02:00:00",
-     "kwh": 65.1175
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 03:00:00",
-     "kwh": 33.489000000000004
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 04:00:00",
-     "kwh": 118.1418
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 05:00:00",
-     "kwh": 72.5595
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 06:00:00",
-     "kwh": 63.257
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 07:00:00",
-     "kwh": 37.21
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 08:00:00",
-     "kwh": 65.1175
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 09:00:00",
-     "kwh": 120.0022
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 10:00:00",
-     "kwh": 24.1865
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 11:00:00",
-     "kwh": 101.3972
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 12:00:00",
-     "kwh": 91.1645
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 13:00:00",
-     "kwh": 29.768
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 14:00:00",
-     "kwh": 70.699
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 15:00:00",
-     "kwh": 25.1167
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 16:00:00",
-     "kwh": 28.8378
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 17:00:00",
-     "kwh": 120.9325
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 18:00:00",
-     "kwh": 25.1167
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 19:00:00",
-     "kwh": 29.768
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 20:00:00",
-     "kwh": 70.699
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 21:00:00",
-     "kwh": 26.046999999999997
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 22:00:00",
-     "kwh": 36.2798
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-11 23:00:00",
-     "kwh": 80.0015
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 00:00:00",
-     "kwh": 75.3502
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 01:00:00",
-     "kwh": 27.9075
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 02:00:00",
-     "kwh": 34.4192
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 03:00:00",
-     "kwh": 63.257
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 04:00:00",
-     "kwh": 38.1402
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 05:00:00",
-     "kwh": 24.1865
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 06:00:00",
-     "kwh": 118.1418
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 07:00:00",
-     "kwh": 65.1175
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 08:00:00",
-     "kwh": 109.7695
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 09:00:00",
-     "kwh": 128.3745
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 10:00:00",
-     "kwh": 63.257
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 11:00:00",
-     "kwh": 106.0485
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 12:00:00",
-     "kwh": 120.0022
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 13:00:00",
-     "kwh": 101.3972
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 14:00:00",
-     "kwh": 64.1872
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 15:00:00",
-     "kwh": 72.5595
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 16:00:00",
-     "kwh": 96.74600000000001
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 17:00:00",
-     "kwh": 120.0022
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 18:00:00",
-     "kwh": 73.4898
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 19:00:00",
-     "kwh": 101.3972
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 20:00:00",
-     "kwh": 63.257
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 21:00:00",
-     "kwh": 71.6292
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 22:00:00",
-     "kwh": 98.6065
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-12 23:00:00",
-     "kwh": 99.5368
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 00:00:00",
-     "kwh": 131.1653
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 01:00:00",
-     "kwh": 99.5368
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 02:00:00",
-     "kwh": 71.6292
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 03:00:00",
-     "kwh": 108.8392
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 04:00:00",
-     "kwh": 98.6065
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 05:00:00",
-     "kwh": 72.5595
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 06:00:00",
-     "kwh": 104.18799999999999
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 07:00:00",
-     "kwh": 164.6542
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 08:00:00",
-     "kwh": 102.3275
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 09:00:00",
-     "kwh": 98.6065
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 10:00:00",
-     "kwh": 109.7695
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 11:00:00",
-     "kwh": 98.6065
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 12:00:00",
-     "kwh": 62.3268
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 13:00:00",
-     "kwh": 159.0727
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 14:00:00",
-     "kwh": 72.5595
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 15:00:00",
-     "kwh": 64.1872
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 16:00:00",
-     "kwh": 96.74600000000001
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 17:00:00",
-     "kwh": 72.5595
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 18:00:00",
-     "kwh": 64.1872
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 19:00:00",
-     "kwh": 101.3972
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 20:00:00",
-     "kwh": 117.2115
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 21:00:00",
-     "kwh": 71.6292
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 22:00:00",
-     "kwh": 96.74600000000001
-    },
-    {
-     "meter": "heat",
-     "ts": "2017-09-13 23:00:00",
-     "kwh": 64.1872
-    }
-   ]
-  },
   {
    "building": {
     "building_id": "Bull_office_Efren",
@@ -2756,36 +35,36 @@
     "building_id": "Bull_office_Efren",
     "meter": "chilledwater",
     "from_day": "2017-09-16",
-    "to_day": "2017-09-28",
-    "span_days": 13,
-    "alarm_days": 12,
-    "used_kwh": 418109.8783,
-    "expected_kwh": 276010.1379446235,
-    "extra_kwh": 142099.74035537656,
-    "extra_usd": 3786.9580804707853,
+    "to_day": "2017-09-29",
+    "span_days": 14,
+    "alarm_days": 13,
+    "used_kwh": 443818.9838,
+    "expected_kwh": 221639.7426,
+    "extra_kwh": 222179.2412,
+    "extra_usd": 5921.076778,
     "bad_hours_near": 0
    },
    "which_meter": [
     {
      "meter": "heat",
-     "used_kwh": 22455.309299999994,
-     "expected_kwh": 7951.08658519858,
-     "extra_kwh": 14504.222714801417,
-     "extra_share": 1.8241812058495106
+     "used_kwh": 22455.3093,
+     "expected_kwh": 12635.12895,
+     "extra_kwh": 9820.18035,
+     "extra_share": 0.777213
     },
     {
      "meter": "chilledwater",
-     "used_kwh": 850971.2221000001,
-     "expected_kwh": 563152.9902298203,
-     "extra_kwh": 287818.2318701797,
-     "extra_share": 0.5110835543157155
+     "used_kwh": 850971.2221,
+     "expected_kwh": 692333.90995,
+     "extra_kwh": 158637.31215,
+     "extra_share": 0.229134
     },
     {
      "meter": "electricity",
      "used_kwh": 45085.0,
-     "expected_kwh": 37546.30596214957,
-     "extra_kwh": 7538.694037850424,
-     "extra_share": 0.2007839078883069
+     "expected_kwh": 38653.5,
+     "extra_kwh": 6431.5,
+     "extra_share": 0.166389
     }
    ],
    "weather": [
@@ -2793,53 +72,53 @@
      "meter": "heat",
      "days": 32,
      "used_kwh": 22455.3093,
-     "usual_kwh": 6950.919861041562,
-     "extra_kwh": 15504.389438958438,
-     "extra_share": 2.230552178547945,
+     "usual_kwh": 6950.919862,
+     "extra_kwh": 15504.389438,
+     "extra_share": 2.230552,
      "fewest_past_days": 24
     },
     {
      "meter": "chilledwater",
      "days": 32,
-     "used_kwh": 850971.2221000001,
-     "usual_kwh": 483848.95280096086,
-     "extra_kwh": 367122.2692990392,
-     "extra_share": 0.7587538779898135,
+     "used_kwh": 850971.2221,
+     "usual_kwh": 483848.952802,
+     "extra_kwh": 367122.269298,
+     "extra_share": 0.758754,
      "fewest_past_days": 24
     },
     {
      "meter": "electricity",
      "days": 32,
      "used_kwh": 45085.0,
-     "usual_kwh": 38780.16090999955,
-     "extra_kwh": 6304.839090000453,
-     "extra_share": 0.16257898219227696,
+     "usual_kwh": 38780.160911,
+     "extra_kwh": 6304.839089,
+     "extra_share": 0.162579,
      "fewest_past_days": 23
     }
    ],
    "campus": [
     {
      "meter": "chilledwater",
-     "campus_times": 0.9735532429869378,
-     "campus_low": 0.4484944282767066,
-     "campus_high": 1.3853671188873322,
-     "this_building_times": 1.2291341069245856,
+     "campus_times": 0.973553,
+     "campus_low": 0.448494,
+     "campus_high": 1.385367,
+     "this_building_times": 1.229134,
      "holidays": 1
     },
     {
      "meter": "electricity",
-     "campus_times": 1.0062046681548042,
-     "campus_low": 0.9733175076343273,
-     "campus_high": 1.078589366209853,
-     "this_building_times": 1.1663885547233757,
+     "campus_times": 1.006205,
+     "campus_low": 0.973318,
+     "campus_high": 1.078589,
+     "this_building_times": 1.166389,
      "holidays": 1
     },
     {
      "meter": "heat",
-     "campus_times": 1.0401735163451142,
-     "campus_low": 0.9292147223128607,
-     "campus_high": 1.373489544344258,
-     "this_building_times": 1.7772125151124796,
+     "campus_times": 1.040174,
+     "campus_low": 0.929215,
+     "campus_high": 1.37349,
+     "this_building_times": 1.777213,
      "holidays": 1
     }
    ],
@@ -2855,1010 +134,1010 @@
     "first_night": "2017-09-16",
     "last_night": "2017-10-17",
     "nights": 32,
-    "kwh_per_hour": 850.2484317708336,
-    "usual_per_hour": 213.8776833333333
+    "kwh_per_hour": 850.248432,
+    "usual_per_hour": 213.877683
    },
    "hours": [
     {
      "hour_of_day": 0,
      "off_day": false,
-     "before_kwh": 214.74689444444445,
-     "during_kwh": 841.8880047619049,
-     "more_kwh": 627.1411103174604
+     "before_kwh": 214.746894,
+     "during_kwh": 841.888005,
+     "more_kwh": 627.14111
     },
     {
      "hour_of_day": 1,
      "off_day": false,
-     "before_kwh": 212.9602888888889,
-     "during_kwh": 832.6000380952379,
-     "more_kwh": 619.639749206349
+     "before_kwh": 212.960289,
+     "during_kwh": 832.600038,
+     "more_kwh": 619.639749
     },
     {
      "hour_of_day": 2,
      "off_day": false,
-     "before_kwh": 210.50047222222221,
-     "during_kwh": 831.4986571428573,
-     "more_kwh": 620.998184920635
+     "before_kwh": 210.500472,
+     "during_kwh": 831.498657,
+     "more_kwh": 620.998185
     },
     {
      "hour_of_day": 3,
      "off_day": false,
-     "before_kwh": 208.30860555555554,
-     "during_kwh": 828.5891666666665,
-     "more_kwh": 620.280561111111
+     "before_kwh": 208.308606,
+     "during_kwh": 828.589167,
+     "more_kwh": 620.280561
     },
     {
      "hour_of_day": 4,
      "off_day": false,
-     "before_kwh": 206.21968333333334,
-     "during_kwh": 796.8440857142856,
-     "more_kwh": 590.6244023809522
+     "before_kwh": 206.219683,
+     "during_kwh": 796.844086,
+     "more_kwh": 590.624402
     },
     {
      "hour_of_day": 5,
      "off_day": false,
-     "before_kwh": 208.26046666666667,
-     "during_kwh": 821.3803380952382,
-     "more_kwh": 613.1198714285715
+     "before_kwh": 208.260467,
+     "during_kwh": 821.380338,
+     "more_kwh": 613.119871
     },
     {
      "hour_of_day": 6,
      "off_day": false,
-     "before_kwh": 683.5785888888889,
-     "during_kwh": 955.540280952381,
-     "more_kwh": 271.961692063492
+     "before_kwh": 683.578589,
+     "during_kwh": 955.540281,
+     "more_kwh": 271.961692
     },
     {
      "hour_of_day": 7,
      "off_day": false,
-     "before_kwh": 935.7118722222224,
-     "during_kwh": 1068.8922095238097,
-     "more_kwh": 133.18033730158731
+     "before_kwh": 935.711872,
+     "during_kwh": 1068.89221,
+     "more_kwh": 133.180337
     },
     {
      "hour_of_day": 8,
      "off_day": false,
-     "before_kwh": 830.9391666666667,
-     "during_kwh": 1061.9306857142856,
-     "more_kwh": 230.9915190476189
+     "before_kwh": 830.939167,
+     "during_kwh": 1061.930686,
+     "more_kwh": 230.991519
     },
     {
      "hour_of_day": 9,
      "off_day": false,
-     "before_kwh": 875.2312166666666,
-     "during_kwh": 1110.5849380952382,
-     "more_kwh": 235.3537214285716
+     "before_kwh": 875.231217,
+     "during_kwh": 1110.584938,
+     "more_kwh": 235.353721
     },
     {
      "hour_of_day": 10,
      "off_day": false,
-     "before_kwh": 942.8373555555556,
-     "during_kwh": 1187.7096761904763,
-     "more_kwh": 244.8723206349207
+     "before_kwh": 942.837356,
+     "during_kwh": 1187.709676,
+     "more_kwh": 244.872321
     },
     {
      "hour_of_day": 11,
      "off_day": false,
-     "before_kwh": 997.7797277777778,
-     "during_kwh": 1277.4618714285714,
-     "more_kwh": 279.6821436507936
+     "before_kwh": 997.779728,
+     "during_kwh": 1277.461871,
+     "more_kwh": 279.682144
     },
     {
      "hour_of_day": 12,
      "off_day": false,
-     "before_kwh": 1046.6205833333333,
-     "during_kwh": 1335.9106047619048,
-     "more_kwh": 289.29002142857144
+     "before_kwh": 1046.620583,
+     "during_kwh": 1335.910605,
+     "more_kwh": 289.290021
     },
     {
      "hour_of_day": 13,
      "off_day": false,
-     "before_kwh": 1068.1000444444444,
-     "during_kwh": 1372.915161904762,
-     "more_kwh": 304.81511746031765
+     "before_kwh": 1068.100044,
+     "during_kwh": 1372.915162,
+     "more_kwh": 304.815117
     },
     {
      "hour_of_day": 14,
      "off_day": false,
-     "before_kwh": 1090.9400777777778,
-     "during_kwh": 1410.1729952380952,
-     "more_kwh": 319.23291746031737
+     "before_kwh": 1090.940078,
+     "during_kwh": 1410.172995,
+     "more_kwh": 319.232917
     },
     {
      "hour_of_day": 15,
      "off_day": false,
-     "before_kwh": 1091.4347722222224,
-     "during_kwh": 1440.622442857143,
-     "more_kwh": 349.18767063492055
+     "before_kwh": 1091.434772,
+     "during_kwh": 1440.622443,
+     "more_kwh": 349.187671
     },
     {
      "hour_of_day": 16,
      "off_day": false,
-     "before_kwh": 1050.1729777777775,
-     "during_kwh": 1489.1647952380952,
-     "more_kwh": 438.99181746031763
+     "before_kwh": 1050.172978,
+     "during_kwh": 1489.164795,
+     "more_kwh": 438.991817
     },
     {
      "hour_of_day": 17,
      "off_day": false,
-     "before_kwh": 1065.5783166666665,
-     "during_kwh": 1480.8604523809522,
-     "more_kwh": 415.2821357142857
+     "before_kwh": 1065.578317,
+     "during_kwh": 1480.860452,
+     "more_kwh": 415.282136
     },
     {
      "hour_of_day": 18,
      "off_day": false,
-     "before_kwh": 1055.992961111111,
-     "during_kwh": 1480.1772190476192,
-     "more_kwh": 424.1842579365082
+     "before_kwh": 1055.992961,
+     "during_kwh": 1480.177219,
+     "more_kwh": 424.184258
     },
     {
      "hour_of_day": 19,
      "off_day": false,
-     "before_kwh": 1019.5135000000001,
-     "during_kwh": 1463.974838095238,
-     "more_kwh": 444.4613380952379
+     "before_kwh": 1019.5135,
+     "during_kwh": 1463.974838,
+     "more_kwh": 444.461338
     },
     {
      "hour_of_day": 20,
      "off_day": false,
      "before_kwh": 856.0467,
-     "during_kwh": 1356.4477761904764,
-     "more_kwh": 500.4010761904764
+     "during_kwh": 1356.447776,
+     "more_kwh": 500.401076
     },
     {
      "hour_of_day": 21,
      "off_day": false,
-     "before_kwh": 713.2622999999999,
-     "during_kwh": 1288.6757571428573,
-     "more_kwh": 575.4134571428574
+     "before_kwh": 713.2623,
+     "during_kwh": 1288.675757,
+     "more_kwh": 575.413457
     },
     {
      "hour_of_day": 22,
      "off_day": false,
-     "before_kwh": 691.1231722222223,
-     "during_kwh": 1249.851285714286,
-     "more_kwh": 558.7281134920637
+     "before_kwh": 691.123172,
+     "during_kwh": 1249.851286,
+     "more_kwh": 558.728113
     },
     {
      "hour_of_day": 23,
      "off_day": false,
-     "before_kwh": 244.40315555555557,
-     "during_kwh": 876.4307142857142,
-     "more_kwh": 632.0275587301586
+     "before_kwh": 244.403156,
+     "during_kwh": 876.430714,
+     "more_kwh": 632.027559
     },
     {
      "hour_of_day": 0,
      "off_day": true,
-     "before_kwh": 244.5887222222222,
-     "during_kwh": 864.7531363636361,
-     "more_kwh": 620.164414141414
+     "before_kwh": 244.588722,
+     "during_kwh": 864.753136,
+     "more_kwh": 620.164414
     },
     {
      "hour_of_day": 1,
      "off_day": true,
-     "before_kwh": 240.24611111111113,
-     "during_kwh": 892.6379454545454,
-     "more_kwh": 652.3918343434343
+     "before_kwh": 240.246111,
+     "during_kwh": 892.637945,
+     "more_kwh": 652.391834
     },
     {
      "hour_of_day": 2,
      "off_day": true,
-     "before_kwh": 239.65521111111107,
-     "during_kwh": 903.0160272727272,
-     "more_kwh": 663.3608161616162
+     "before_kwh": 239.655211,
+     "during_kwh": 903.016027,
+     "more_kwh": 663.360816
     },
     {
      "hour_of_day": 3,
      "off_day": true,
-     "before_kwh": 247.02114444444447,
-     "during_kwh": 903.5781727272727,
-     "more_kwh": 656.5570282828282
+     "before_kwh": 247.021144,
+     "during_kwh": 903.578173,
+     "more_kwh": 656.557028
     },
     {
      "hour_of_day": 4,
      "off_day": true,
-     "before_kwh": 236.2606888888889,
-     "during_kwh": 910.245790909091,
-     "more_kwh": 673.9851020202021
+     "before_kwh": 236.260689,
+     "during_kwh": 910.245791,
+     "more_kwh": 673.985102
     },
     {
      "hour_of_day": 5,
      "off_day": true,
-     "before_kwh": 239.61384444444445,
-     "during_kwh": 911.122818181818,
-     "more_kwh": 671.5089737373736
+     "before_kwh": 239.613844,
+     "during_kwh": 911.122818,
+     "more_kwh": 671.508974
     },
     {
      "hour_of_day": 6,
      "off_day": true,
-     "before_kwh": 302.2659222222222,
-     "during_kwh": 925.0876909090911,
-     "more_kwh": 622.8217686868688
+     "before_kwh": 302.265922,
+     "during_kwh": 925.087691,
+     "more_kwh": 622.821769
     },
     {
      "hour_of_day": 7,
      "off_day": true,
-     "before_kwh": 339.08197777777775,
-     "during_kwh": 938.8276545454547,
-     "more_kwh": 599.745676767677
+     "before_kwh": 339.081978,
+     "during_kwh": 938.827655,
+     "more_kwh": 599.745677
     },
     {
      "hour_of_day": 8,
      "off_day": true,
      "before_kwh": 317.2864,
-     "during_kwh": 939.9183545454547,
-     "more_kwh": 622.6319545454546
+     "during_kwh": 939.918355,
+     "more_kwh": 622.631955
     },
     {
      "hour_of_day": 9,
      "off_day": true,
-     "before_kwh": 316.32447777777776,
-     "during_kwh": 957.0651636363638,
-     "more_kwh": 640.740685858586
+     "before_kwh": 316.324478,
+     "during_kwh": 957.065164,
+     "more_kwh": 640.740686
     },
     {
      "hour_of_day": 10,
      "off_day": true,
-     "before_kwh": 1263.1264888888888,
-     "during_kwh": 1163.0974636363635,
-     "more_kwh": -100.02902525252534
+     "before_kwh": 1263.126489,
+     "during_kwh": 1163.097464,
+     "more_kwh": -100.029025
     },
     {
      "hour_of_day": 11,
      "off_day": true,
-     "before_kwh": 1076.6272777777776,
-     "during_kwh": 1142.8135363636366,
-     "more_kwh": 66.18625858585892
+     "before_kwh": 1076.627278,
+     "during_kwh": 1142.813536,
+     "more_kwh": 66.186259
     },
     {
      "hour_of_day": 12,
      "off_day": true,
-     "before_kwh": 1027.0444222222222,
-     "during_kwh": 1178.3441181818182,
-     "more_kwh": 151.29969595959597
+     "before_kwh": 1027.044422,
+     "during_kwh": 1178.344118,
+     "more_kwh": 151.299696
     },
     {
      "hour_of_day": 13,
      "off_day": true,
-     "before_kwh": 1046.7373444444445,
-     "during_kwh": 1227.2324272727274,
-     "more_kwh": 180.49508282828288
+     "before_kwh": 1046.737344,
+     "during_kwh": 1227.232427,
+     "more_kwh": 180.495083
     },
     {
      "hour_of_day": 14,
      "off_day": true,
-     "before_kwh": 1063.791788888889,
-     "during_kwh": 1278.9091272727273,
-     "more_kwh": 215.1173383838384
+     "before_kwh": 1063.791789,
+     "during_kwh": 1278.909127,
+     "more_kwh": 215.117338
     },
     {
      "hour_of_day": 15,
      "off_day": true,
-     "before_kwh": 1060.2324999999998,
-     "during_kwh": 1323.6371545454547,
-     "more_kwh": 263.40465454545483
+     "before_kwh": 1060.2325,
+     "during_kwh": 1323.637155,
+     "more_kwh": 263.404655
     },
     {
      "hour_of_day": 16,
      "off_day": true,
-     "before_kwh": 1066.2792333333334,
-     "during_kwh": 1356.435409090909,
-     "more_kwh": 290.1561757575755
+     "before_kwh": 1066.279233,
+     "during_kwh": 1356.435409,
+     "more_kwh": 290.156176
     },
     {
      "hour_of_day": 17,
      "off_day": true,
      "before_kwh": 369.4254,
-     "during_kwh": 999.1059363636364,
-     "more_kwh": 629.6805363636363
+     "during_kwh": 999.105936,
+     "more_kwh": 629.680536
     },
     {
      "hour_of_day": 18,
      "off_day": true,
-     "before_kwh": 347.4373888888889,
-     "during_kwh": 930.214881818182,
-     "more_kwh": 582.7774929292931
+     "before_kwh": 347.437389,
+     "during_kwh": 930.214882,
+     "more_kwh": 582.777493
     },
     {
      "hour_of_day": 19,
      "off_day": true,
-     "before_kwh": 343.5620888888889,
-     "during_kwh": 924.9640272727272,
-     "more_kwh": 581.4019383838383
+     "before_kwh": 343.562089,
+     "during_kwh": 924.964027,
+     "more_kwh": 581.401938
     },
     {
      "hour_of_day": 20,
      "off_day": true,
-     "before_kwh": 335.01426666666663,
-     "during_kwh": 895.4826090909092,
-     "more_kwh": 560.4683424242426
+     "before_kwh": 335.014267,
+     "during_kwh": 895.482609,
+     "more_kwh": 560.468342
     },
     {
      "hour_of_day": 21,
      "off_day": true,
-     "before_kwh": 323.0170444444445,
-     "during_kwh": 881.7876545454545,
-     "more_kwh": 558.7706101010101
+     "before_kwh": 323.017044,
+     "during_kwh": 881.787655,
+     "more_kwh": 558.77061
     },
     {
      "hour_of_day": 22,
      "off_day": true,
-     "before_kwh": 302.0735555555556,
-     "during_kwh": 882.9681909090908,
-     "more_kwh": 580.8946353535353
+     "before_kwh": 302.073556,
+     "during_kwh": 882.968191,
+     "more_kwh": 580.894635
     },
     {
      "hour_of_day": 23,
      "off_day": true,
      "before_kwh": 234.6529,
-     "during_kwh": 842.2654545454545,
-     "more_kwh": 607.6125545454545
+     "during_kwh": 842.265455,
+     "more_kwh": 607.612555
     }
    ],
    "days": [
     {
      "d": "2017-08-17",
-     "temp_c": 31.804166666666664,
-     "kwh": 26058.755899999996,
-     "expected": 26196.37747549996,
-     "night_per_hour": 299.59988333333337,
+     "temp_c": 31.8042,
+     "kwh": 26058.7559,
+     "expected": 25529.02375,
+     "night_per_hour": 299.599883,
      "is_alarm": false
     },
     {
      "d": "2017-08-18",
-     "temp_c": 31.370833333333334,
+     "temp_c": 31.3708,
      "kwh": 22226.4591,
-     "expected": 24546.176780169088,
-     "night_per_hour": 274.4099166666667,
+     "expected": 21771.2452,
+     "night_per_hour": 274.409917,
      "is_alarm": false
     },
     {
      "d": "2017-08-19",
-     "temp_c": 31.74166666666667,
-     "kwh": 14817.515599999999,
-     "expected": 16167.999393965367,
-     "night_per_hour": 279.8519333333333,
+     "temp_c": 31.7417,
+     "kwh": 14817.5156,
+     "expected": 15254.0516,
+     "night_per_hour": 279.851933,
      "is_alarm": false
     },
     {
      "d": "2017-08-20",
-     "temp_c": 31.433333333333337,
+     "temp_c": 31.4333,
      "kwh": 15441.9875,
-     "expected": 16379.00407140576,
-     "night_per_hour": 288.24174999999997,
+     "expected": 16513.7564,
+     "night_per_hour": 288.24175,
      "is_alarm": false
     },
     {
      "d": "2017-08-21",
-     "temp_c": 30.654166666666665,
+     "temp_c": 30.6542,
      "kwh": 26425.3498,
-     "expected": 25899.97955019773,
-     "night_per_hour": 293.6630666666667,
+     "expected": 24633.25495,
+     "night_per_hour": 293.663067,
      "is_alarm": false
     },
     {
      "d": "2017-08-22",
-     "temp_c": 31.037500000000005,
+     "temp_c": 31.0375,
      "kwh": 24357.0107,
-     "expected": 25373.711628178713,
-     "night_per_hour": 281.5628666666667,
+     "expected": 25352.2821,
+     "night_per_hour": 281.562867,
      "is_alarm": false
     },
     {
      "d": "2017-08-23",
-     "temp_c": 29.004166666666666,
+     "temp_c": 29.0042,
      "kwh": 22920.316,
-     "expected": 25026.44700106662,
-     "night_per_hour": 259.3412333333334,
+     "expected": 25596.55475,
+     "night_per_hour": 259.341233,
      "is_alarm": false
     },
     {
      "d": "2017-08-24",
-     "temp_c": 28.00833333333333,
+     "temp_c": 28.0083,
      "kwh": 23489.7498,
-     "expected": 23963.217917350994,
-     "night_per_hour": 247.17915000000002,
+     "expected": 25605.6454,
+     "night_per_hour": 247.17915,
      "is_alarm": false
     },
     {
      "d": "2017-08-25",
-     "temp_c": 27.383333333333336,
+     "temp_c": 27.3833,
      "kwh": 19904.0749,
-     "expected": 22039.49457972899,
-     "night_per_hour": 253.0746333333333,
+     "expected": 21771.2452,
+     "night_per_hour": 253.074633,
      "is_alarm": false
     },
     {
      "d": "2017-08-26",
-     "temp_c": 23.237499999999997,
-     "kwh": 12985.780599999998,
-     "expected": 12928.126520441072,
-     "night_per_hour": 297.08503333333334,
+     "temp_c": 23.2375,
+     "kwh": 12985.7806,
+     "expected": 15143.4182,
+     "night_per_hour": 297.085033,
      "is_alarm": false
     },
     {
      "d": "2017-08-27",
-     "temp_c": 22.347826086956516,
+     "temp_c": 22.3478,
      "kwh": 11299.3714,
-     "expected": 11597.857192028105,
-     "night_per_hour": 287.5408166666667,
-     "is_alarm": true
+     "expected": 16513.7564,
+     "night_per_hour": 287.540817,
+     "is_alarm": false
     },
     {
      "d": "2017-08-28",
-     "temp_c": 24.312499999999996,
-     "kwh": 16825.993499999997,
-     "expected": 17208.774756583953,
-     "night_per_hour": 199.76758333333336,
+     "temp_c": 24.3125,
+     "kwh": 16825.9935,
+     "expected": 24775.18035,
+     "night_per_hour": 199.767583,
      "is_alarm": false
     },
     {
      "d": "2017-08-29",
-     "temp_c": 26.487500000000008,
+     "temp_c": 26.4875,
      "kwh": 17117.2635,
-     "expected": 18352.281775068215,
-     "night_per_hour": 184.3278333333333,
+     "expected": 24198.0785,
+     "night_per_hour": 184.327833,
      "is_alarm": false
     },
     {
      "d": "2017-08-30",
-     "temp_c": 27.27083333333333,
+     "temp_c": 27.2708,
      "kwh": 17128.8914,
-     "expected": 18685.916798022994,
-     "night_per_hour": 192.4910166666667,
+     "expected": 24419.532,
+     "night_per_hour": 192.491017,
      "is_alarm": false
     },
     {
      "d": "2017-08-31",
-     "temp_c": 26.66666666666667,
+     "temp_c": 26.6667,
      "kwh": 16778.2513,
-     "expected": 18865.584966388542,
-     "night_per_hour": 192.51161666666667,
+     "expected": 25313.56975,
+     "night_per_hour": 192.511617,
      "is_alarm": false
     },
     {
      "d": "2017-09-01",
-     "temp_c": 27.504166666666666,
+     "temp_c": 27.5042,
      "kwh": 15822.0634,
-     "expected": 18209.189684939967,
-     "night_per_hour": 204.13773333333333,
+     "expected": 21771.2452,
+     "night_per_hour": 204.137733,
      "is_alarm": false
     },
     {
      "d": "2017-09-02",
-     "temp_c": 27.629166666666666,
+     "temp_c": 27.6292,
      "kwh": 11333.1359,
-     "expected": 13402.20328702212,
-     "night_per_hour": 224.73079999999996,
+     "expected": 15143.4182,
+     "night_per_hour": 224.7308,
      "is_alarm": false
     },
     {
      "d": "2017-09-03",
-     "temp_c": 27.437499999999996,
-     "kwh": 12118.520099999998,
-     "expected": 13785.93358943165,
-     "night_per_hour": 228.1526666666667,
+     "temp_c": 27.4375,
+     "kwh": 12118.5201,
+     "expected": 16049.0203,
+     "night_per_hour": 228.152667,
      "is_alarm": false
     },
     {
      "d": "2017-09-04",
-     "temp_c": 27.183333333333334,
+     "temp_c": 27.1833,
      "kwh": 19461.2927,
-     "expected": 21414.856752749874,
+     "expected": 24761.266,
      "night_per_hour": 245.2415,
      "is_alarm": false
     },
     {
      "d": "2017-09-05",
-     "temp_c": 28.324999999999992,
+     "temp_c": 28.325,
      "kwh": 22802.3234,
-     "expected": 23774.90697421608,
-     "night_per_hour": 242.52044999999998,
+     "expected": 24198.0785,
+     "night_per_hour": 242.52045,
      "is_alarm": false
     },
     {
      "d": "2017-09-06",
-     "temp_c": 25.570833333333336,
-     "kwh": 13532.703400000002,
-     "expected": 16021.89447383246,
-     "night_per_hour": 205.51886666666664,
+     "temp_c": 25.5708,
+     "kwh": 13532.7034,
+     "expected": 23101.8819,
+     "night_per_hour": 205.518867,
      "is_alarm": false
     },
     {
      "d": "2017-09-07",
-     "temp_c": 22.86666666666667,
+     "temp_c": 22.8667,
      "kwh": 11886.4909,
-     "expected": 12547.456098792776,
-     "night_per_hour": 159.07616666666664,
+     "expected": 24774.25285,
+     "night_per_hour": 159.076167,
      "is_alarm": false
     },
     {
      "d": "2017-09-08",
-     "temp_c": 23.05416666666666,
+     "temp_c": 23.0542,
      "kwh": 11067.0956,
-     "expected": 12103.1325631686,
-     "night_per_hour": 156.37568333333334,
+     "expected": 20890.37945,
+     "night_per_hour": 156.375683,
      "is_alarm": false
     },
     {
      "d": "2017-09-09",
-     "temp_c": 24.183333333333334,
+     "temp_c": 24.1833,
      "kwh": 7855.9311,
-     "expected": 9789.122046285593,
+     "expected": 13901.6481,
      "night_per_hour": 158.45765,
      "is_alarm": false
     },
     {
      "d": "2017-09-10",
-     "temp_c": 24.241666666666664,
-     "kwh": 7918.760900000001,
-     "expected": 9559.097153233275,
-     "night_per_hour": 161.77643333333333,
+     "temp_c": 24.2417,
+     "kwh": 7918.7609,
+     "expected": 13780.2538,
+     "night_per_hour": 161.776433,
      "is_alarm": false
     },
     {
      "d": "2017-09-11",
-     "temp_c": 23.549999999999997,
+     "temp_c": 23.55,
      "kwh": 12823.2621,
-     "expected": 14850.112930687881,
-     "night_per_hour": 168.04311666666663,
+     "expected": 22943.32125,
+     "night_per_hour": 168.043117,
      "is_alarm": false
     },
     {
      "d": "2017-09-12",
      "temp_c": 24.925,
-     "kwh": 12833.773399999998,
-     "expected": 15702.971366301188,
+     "kwh": 12833.7734,
+     "expected": 23579.66705,
      "night_per_hour": 152.93315,
      "is_alarm": false
     },
     {
      "d": "2017-09-13",
-     "temp_c": 25.300000000000008,
+     "temp_c": 25.3,
      "kwh": 16117.1692,
-     "expected": 17891.242096661394,
-     "night_per_hour": 168.22856666666667,
+     "expected": 20024.6037,
+     "night_per_hour": 168.228567,
      "is_alarm": false
     },
     {
      "d": "2017-09-14",
-     "temp_c": 27.724999999999998,
+     "temp_c": 27.725,
      "kwh": 13532.9499,
-     "expected": 22332.49869062648,
+     "expected": 20134.00055,
      "night_per_hour": 222.2365,
      "is_alarm": false
     },
     {
      "d": "2017-09-15",
-     "temp_c": 27.220833333333335,
-     "kwh": 18316.736299999997,
-     "expected": 21177.37469278592,
-     "night_per_hour": 51.63738333333333,
+     "temp_c": 27.2208,
+     "kwh": 18316.7363,
+     "expected": 17863.06915,
+     "night_per_hour": 51.637383,
      "is_alarm": false
     },
     {
      "d": "2017-09-16",
-     "temp_c": 28.254166666666663,
-     "kwh": 29641.956700000002,
-     "expected": 15412.227863641927,
-     "night_per_hour": 1241.7706666666666,
+     "temp_c": 28.2542,
+     "kwh": 29641.9567,
+     "expected": 12159.45825,
+     "night_per_hour": 1241.770667,
      "is_alarm": false
     },
     {
      "d": "2017-09-17",
-     "temp_c": 27.412499999999998,
+     "temp_c": 27.4125,
      "kwh": 27628.4084,
-     "expected": 14495.501762482318,
+     "expected": 11708.94575,
      "night_per_hour": 1166.1802,
      "is_alarm": true
     },
     {
      "d": "2017-09-18",
-     "temp_c": 28.670833333333334,
-     "kwh": 33134.869900000005,
-     "expected": 25716.261470076675,
-     "night_per_hour": 911.3946166666668,
+     "temp_c": 28.6708,
+     "kwh": 33134.8699,
+     "expected": 18143.6431,
+     "night_per_hour": 911.394617,
      "is_alarm": true
     },
     {
      "d": "2017-09-19",
      "temp_c": 28.7375,
-     "kwh": 34279.92050000001,
-     "expected": 25823.7613509421,
-     "night_per_hour": 1010.5877666666667,
+     "kwh": 34279.9205,
+     "expected": 19959.79345,
+     "night_per_hour": 1010.587767,
      "is_alarm": true
     },
     {
      "d": "2017-09-20",
      "temp_c": 29.3625,
      "kwh": 37597.3283,
-     "expected": 26119.047516737435,
-     "night_per_hour": 1191.3495333333333,
+     "expected": 16623.0303,
+     "night_per_hour": 1191.349533,
      "is_alarm": true
     },
     {
      "d": "2017-09-21",
-     "temp_c": 28.499999999999996,
+     "temp_c": 28.5,
      "kwh": 37133.0245,
-     "expected": 26617.948144780094,
+     "expected": 15155.6006,
      "night_per_hour": 1244.5535,
      "is_alarm": true
     },
     {
      "d": "2017-09-22",
-     "temp_c": 26.920833333333338,
+     "temp_c": 26.9208,
      "kwh": 33442.8383,
-     "expected": 21926.7702269999,
-     "night_per_hour": 1085.9927833333334,
+     "expected": 17069.39985,
+     "night_per_hour": 1085.992783,
      "is_alarm": true
     },
     {
      "d": "2017-09-23",
-     "temp_c": 27.05833333333334,
-     "kwh": 27856.973300000005,
-     "expected": 14796.687355709964,
+     "temp_c": 27.0583,
+     "kwh": 27856.9733,
+     "expected": 12159.45825,
      "night_per_hour": 1023.78065,
      "is_alarm": true
     },
     {
      "d": "2017-09-24",
-     "temp_c": 26.59166666666667,
-     "kwh": 27272.327400000002,
-     "expected": 14978.746629976937,
+     "temp_c": 26.5917,
+     "kwh": 27272.3274,
+     "expected": 11708.94575,
      "night_per_hour": 946.14925,
      "is_alarm": true
     },
     {
      "d": "2017-09-25",
-     "temp_c": 26.270833333333343,
+     "temp_c": 26.2708,
      "kwh": 33532.8794,
-     "expected": 24104.437859883226,
+     "expected": 18143.6431,
      "night_per_hour": 1027.67655,
      "is_alarm": true
     },
     {
      "d": "2017-09-26",
-     "temp_c": 24.02083333333334,
-     "kwh": 33010.939900000005,
-     "expected": 22238.084713877754,
-     "night_per_hour": 965.4849833333334,
+     "temp_c": 24.0208,
+     "kwh": 33010.9399,
+     "expected": 19959.79345,
+     "night_per_hour": 965.484983,
      "is_alarm": true
     },
     {
      "d": "2017-09-27",
-     "temp_c": 24.933333333333326,
+     "temp_c": 24.9333,
      "kwh": 32096.432,
-     "expected": 22059.118925053506,
-     "night_per_hour": 805.7698166666665,
+     "expected": 16623.0303,
+     "night_per_hour": 805.769817,
      "is_alarm": true
     },
     {
      "d": "2017-09-28",
-     "temp_c": 24.812499999999996,
-     "kwh": 31481.979699999996,
-     "expected": 21721.544124461627,
-     "night_per_hour": 830.6711833333333,
+     "temp_c": 24.8125,
+     "kwh": 31481.9797,
+     "expected": 15155.6006,
+     "night_per_hour": 830.671183,
      "is_alarm": true
     },
     {
      "d": "2017-09-29",
-     "temp_c": 22.61666666666666,
-     "kwh": 25709.105499999998,
-     "expected": 16607.222073156154,
-     "night_per_hour": 764.7072666666667,
-     "is_alarm": false
+     "temp_c": 22.6167,
+     "kwh": 25709.1055,
+     "expected": 17069.39985,
+     "night_per_hour": 764.707267,
+     "is_alarm": true
     },
     {
      "d": "2017-09-30",
-     "temp_c": 23.795833333333334,
+     "temp_c": 23.7958,
      "kwh": 17966.0962,
-     "expected": 10482.189287358136,
-     "night_per_hour": 760.7081833333333,
+     "expected": 19595.0546,
+     "night_per_hour": 760.708183,
      "is_alarm": false
     },
     {
      "d": "2017-10-01",
-     "temp_c": 23.920833333333334,
-     "kwh": 17154.245600000002,
-     "expected": 10809.078012723852,
-     "night_per_hour": 579.3280500000001,
+     "temp_c": 23.9208,
+     "kwh": 17154.2456,
+     "expected": 19695.42375,
+     "night_per_hour": 579.32805,
      "is_alarm": false
     },
     {
      "d": "2017-10-02",
-     "temp_c": 25.97083333333333,
+     "temp_c": 25.9708,
      "kwh": 29288.7197,
-     "expected": 20155.303808385088,
-     "night_per_hour": 777.3641000000001,
+     "expected": 26298.0813,
+     "night_per_hour": 777.3641,
      "is_alarm": false
     },
     {
      "d": "2017-10-03",
-     "temp_c": 25.254166666666663,
+     "temp_c": 25.2542,
      "kwh": 31848.3254,
-     "expected": 22776.58676113267,
-     "night_per_hour": 798.2251833333333,
+     "expected": 27906.63165,
+     "night_per_hour": 798.225183,
      "is_alarm": false
     },
     {
      "d": "2017-10-04",
-     "temp_c": 26.704166666666676,
+     "temp_c": 26.7042,
      "kwh": 30567.3473,
-     "expected": 23545.055168701747,
+     "expected": 24106.8006,
      "night_per_hour": 817.23105,
      "is_alarm": false
     },
     {
      "d": "2017-10-05",
      "temp_c": 26.1125,
-     "kwh": 28612.920100000003,
-     "expected": 20375.617377136623,
-     "night_per_hour": 735.8068499999999,
+     "kwh": 28612.9201,
+     "expected": 22507.4648,
+     "night_per_hour": 735.80685,
      "is_alarm": false
     },
     {
      "d": "2017-10-06",
-     "temp_c": 24.908333333333328,
+     "temp_c": 24.9083,
      "kwh": 24145.7603,
-     "expected": 17763.044312091566,
+     "expected": 22012.9209,
      "night_per_hour": 726.55125,
      "is_alarm": false
     },
     {
      "d": "2017-10-07",
      "temp_c": 25.5125,
-     "kwh": 20862.984600000003,
-     "expected": 13083.730903279058,
-     "night_per_hour": 657.9076333333334,
+     "kwh": 20862.9846,
+     "expected": 22911.53475,
+     "night_per_hour": 657.907633,
      "is_alarm": false
     },
     {
      "d": "2017-10-08",
-     "temp_c": 26.441666666666666,
-     "kwh": 20402.762799999997,
-     "expected": 13108.646336399534,
-     "night_per_hour": 835.7833666666667,
+     "temp_c": 26.4417,
+     "kwh": 20402.7628,
+     "expected": 22213.2865,
+     "night_per_hour": 835.783367,
      "is_alarm": false
     },
     {
      "d": "2017-10-09",
-     "temp_c": 27.379166666666666,
-     "kwh": 32608.353900000002,
-     "expected": 24137.4248713704,
-     "night_per_hour": 896.1609666666667,
+     "temp_c": 27.3792,
+     "kwh": 32608.3539,
+     "expected": 31211.7948,
+     "night_per_hour": 896.160967,
      "is_alarm": false
     },
     {
      "d": "2017-10-10",
-     "temp_c": 20.054166666666664,
+     "temp_c": 20.0542,
      "kwh": 15020.6014,
-     "expected": 10806.35574276253,
-     "night_per_hour": 724.2219166666667,
+     "expected": 32429.63265,
+     "night_per_hour": 724.221917,
      "is_alarm": false
     },
     {
      "d": "2017-10-11",
-     "temp_c": 19.791666666666668,
-     "kwh": 15975.058400000002,
-     "expected": 9415.720420965195,
-     "night_per_hour": 529.4016333333334,
+     "temp_c": 19.7917,
+     "kwh": 15975.0584,
+     "expected": 31331.88965,
+     "night_per_hour": 529.401633,
      "is_alarm": false
     },
     {
      "d": "2017-10-12",
-     "temp_c": 23.32083333333333,
+     "temp_c": 23.3208,
      "kwh": 24029.3756,
-     "expected": 13558.997069668267,
-     "night_per_hour": 659.5978666666666,
+     "expected": 30047.4499,
+     "night_per_hour": 659.597867,
      "is_alarm": false
     },
     {
      "d": "2017-10-13",
-     "temp_c": 26.070833333333336,
-     "kwh": 28311.629299999993,
-     "expected": 19753.902206828967,
-     "night_per_hour": 798.6992833333334,
+     "temp_c": 26.0708,
+     "kwh": 28311.6293,
+     "expected": 24927.4329,
+     "night_per_hour": 798.699283,
      "is_alarm": false
     },
     {
      "d": "2017-10-14",
-     "temp_c": 27.037499999999998,
+     "temp_c": 27.0375,
      "kwh": 24453.7291,
-     "expected": 15180.615792799374,
-     "night_per_hour": 817.5814999999999,
+     "expected": 24359.97895,
+     "night_per_hour": 817.5815,
      "is_alarm": false
     },
     {
      "d": "2017-10-15",
-     "temp_c": 23.029166666666665,
+     "temp_c": 23.0292,
      "kwh": 20060.7802,
-     "expected": 10097.739494405836,
-     "night_per_hour": 947.7983333333333,
+     "expected": 23837.5451,
+     "night_per_hour": 947.798333,
      "is_alarm": false
     },
     {
      "d": "2017-10-16",
-     "temp_c": 18.104166666666664,
-     "kwh": 14185.003400000001,
-     "expected": 8011.800793443097,
-     "night_per_hour": 498.66651666666667,
+     "temp_c": 18.1042,
+     "kwh": 14185.0034,
+     "expected": 32871.6119,
+     "night_per_hour": 498.666517,
      "is_alarm": false
     },
     {
      "d": "2017-10-17",
-     "temp_c": 17.204166666666666,
-     "kwh": 11658.544999999998,
-     "expected": 7473.821852588754,
-     "night_per_hour": 430.8473666666667,
+     "temp_c": 17.2042,
+     "kwh": 11658.545,
+     "expected": 32429.63265,
+     "night_per_hour": 430.847367,
      "is_alarm": false
     },
     {
      "d": "2017-10-18",
      "temp_c": 18.3375,
-     "kwh": 11660.152600000001,
-     "expected": 7221.3894090644435,
-     "night_per_hour": 29.663116666666667,
+     "kwh": 11660.1526,
+     "expected": 31331.88965,
+     "night_per_hour": 29.663117,
      "is_alarm": false
     },
     {
      "d": "2017-10-19",
-     "temp_c": 21.458333333333332,
-     "kwh": 15803.510999999999,
-     "expected": 11763.699194661163,
-     "night_per_hour": 49.411016666666676,
+     "temp_c": 21.4583,
+     "kwh": 15803.511,
+     "expected": 30047.4499,
+     "night_per_hour": 49.411017,
      "is_alarm": false
     },
     {
      "d": "2017-10-20",
-     "temp_c": 22.712499999999995,
-     "kwh": 16353.897399999998,
-     "expected": 16220.221782604907,
-     "night_per_hour": 78.06411666666666,
+     "temp_c": 22.7125,
+     "kwh": 16353.8974,
+     "expected": 27010.3674,
+     "night_per_hour": 78.064117,
      "is_alarm": false
     },
     {
      "d": "2017-10-21",
-     "temp_c": 26.216666666666672,
+     "temp_c": 26.2167,
      "kwh": 10850.899,
-     "expected": 15673.618920819381,
-     "night_per_hour": 87.19608333333333,
+     "expected": 22658.35685,
+     "night_per_hour": 87.196083,
      "is_alarm": false
     },
     {
      "d": "2017-10-22",
-     "temp_c": 21.750000000000004,
+     "temp_c": 21.75,
      "kwh": 7816.2289,
-     "expected": 9308.446728246947,
+     "expected": 20231.7715,
      "night_per_hour": 112.1592,
      "is_alarm": false
     },
     {
      "d": "2017-10-23",
-     "temp_c": 18.420833333333334,
-     "kwh": 12129.525699999998,
-     "expected": 8457.159231245336,
+     "temp_c": 18.4208,
+     "kwh": 12129.5257,
+     "expected": 30948.5368,
      "night_per_hour": 37.084,
      "is_alarm": false
     },
     {
      "d": "2017-10-24",
-     "temp_c": 19.562500000000004,
+     "temp_c": 19.5625,
      "kwh": 10981.1371,
-     "expected": 8249.871858487155,
-     "night_per_hour": 46.89626666666667,
+     "expected": 23434.4634,
+     "night_per_hour": 46.896267,
      "is_alarm": false
     },
     {
      "d": "2017-10-25",
-     "temp_c": 17.704166666666666,
-     "kwh": 10323.517600000003,
-     "expected": 6888.488419658235,
-     "night_per_hour": 27.56056666666667,
+     "temp_c": 17.7042,
+     "kwh": 10323.5176,
+     "expected": 23271.20285,
+     "night_per_hour": 27.560567,
      "is_alarm": false
     },
     {
      "d": "2017-10-26",
-     "temp_c": 19.441666666666666,
-     "kwh": 11850.747299999999,
-     "expected": 8794.840773557813,
-     "night_per_hour": 41.94896666666667,
+     "temp_c": 19.4417,
+     "kwh": 11850.7473,
+     "expected": 26321.14785,
+     "night_per_hour": 41.948967,
      "is_alarm": false
     },
     {
      "d": "2017-10-27",
-     "temp_c": 14.070833333333333,
-     "kwh": 4058.635799999999,
-     "expected": 4552.822525180864,
-     "night_per_hour": 47.06113333333334,
+     "temp_c": 14.0708,
+     "kwh": 4058.6358,
+     "expected": 24927.4329,
+     "night_per_hour": 47.061133,
      "is_alarm": false
     },
     {
      "d": "2017-10-28",
-     "temp_c": 10.037499999999998,
+     "temp_c": 10.0375,
      "kwh": 1498.5355,
-     "expected": 1114.3951658082851,
+     "expected": 19414.5404,
      "night_per_hour": 0.0,
      "is_alarm": false
     },
     {
      "d": "2017-10-29",
-     "temp_c": 13.591666666666669,
-     "kwh": 3574.5433000000003,
-     "expected": 2355.9226397546804,
-     "night_per_hour": 0.8864166666666667,
+     "temp_c": 13.5917,
+     "kwh": 3574.5433,
+     "expected": 18607.5129,
+     "night_per_hour": 0.886417,
      "is_alarm": false
     },
     {
      "d": "2017-10-30",
      "temp_c": 17.3,
      "kwh": 10401.3128,
-     "expected": 7374.062067272835,
-     "night_per_hour": 17.562866666666665,
+     "expected": 21736.86155,
+     "night_per_hour": 17.562867,
      "is_alarm": false
     },
     {
      "d": "2017-10-31",
-     "temp_c": 13.582608695652173,
+     "temp_c": 13.5826,
      "kwh": 4375.5092,
-     "expected": 2810.866841387958,
-     "night_per_hour": 38.217800000000004,
+     "expected": 13339.5732,
+     "night_per_hour": 38.2178,
      "is_alarm": false
     },
     {
      "d": "2017-11-01",
-     "temp_c": 16.912499999999998,
-     "kwh": 11721.128499999999,
-     "expected": 7802.967145947974,
-     "night_per_hour": 15.563383333333334,
+     "temp_c": 16.9125,
+     "kwh": 11721.1285,
+     "expected": 13817.6055,
+     "night_per_hour": 15.563383,
      "is_alarm": false
     },
     {
      "d": "2017-11-02",
-     "temp_c": 24.037499999999994,
-     "kwh": 20500.595699999998,
-     "expected": 18457.204952053977,
-     "night_per_hour": 76.04401666666666,
+     "temp_c": 24.0375,
+     "kwh": 20500.5957,
+     "expected": 19916.4433,
+     "night_per_hour": 76.044017,
      "is_alarm": false
     },
     {
      "d": "2017-11-03",
-     "temp_c": 26.037500000000005,
-     "kwh": 18959.018600000003,
-     "expected": 21638.54396904858,
-     "night_per_hour": 95.81259999999999,
+     "temp_c": 26.0375,
+     "kwh": 18959.0186,
+     "expected": 20249.82885,
+     "night_per_hour": 95.8126,
      "is_alarm": false
     },
     {
      "d": "2017-11-04",
-     "temp_c": 24.45416666666667,
+     "temp_c": 24.4542,
      "kwh": 10185.3644,
-     "expected": 17668.42427540291,
-     "night_per_hour": 102.36776666666667,
+     "expected": 15856.9418,
+     "night_per_hour": 102.367767,
      "is_alarm": false
     },
     {
      "d": "2017-11-05",
-     "temp_c": 24.816666666666666,
+     "temp_c": 24.8167,
      "kwh": 10187.344,
-     "expected": 17564.054144661808,
+     "expected": 13938.50455,
      "night_per_hour": 89.8553,
      "is_alarm": false
     },
     {
      "d": "2017-11-06",
      "temp_c": 25.0125,
-     "kwh": 21268.545182608697,
-     "expected": 21497.54894343973,
-     "night_per_hour": 92.68764,
+     "kwh": 21268.5452,
+     "expected": 13157.26455,
+     "night_per_hour": 92.687633,
      "is_alarm": false
     },
     {
      "d": "2017-11-07",
-     "temp_c": 21.07083333333334,
+     "temp_c": 21.0708,
      "kwh": 14491.7359,
-     "expected": 12417.38924297545,
-     "night_per_hour": 91.23631666666667,
+     "expected": 11319.84105,
+     "night_per_hour": 91.236317,
      "is_alarm": false
     }
    ],
@@ -3891,7 +1170,7 @@
     {
      "meter": "chilledwater",
      "ts": "2017-09-13 05:00:00",
-     "kwh": 184.16299999999998
+     "kwh": 184.163
     },
     {
      "meter": "chilledwater",
@@ -5546,7 +2825,7 @@
     {
      "meter": "heat",
      "ts": "2017-09-17 00:00:00",
-     "kwh": 26.046999999999997
+     "kwh": 26.047
     },
     {
      "meter": "heat",
@@ -5596,7 +2875,7 @@
     {
      "meter": "heat",
      "ts": "2017-09-17 10:00:00",
-     "kwh": 33.489000000000004
+     "kwh": 33.489
     },
     {
      "meter": "heat",
@@ -5662,6 +2941,2727 @@
      "meter": "heat",
      "ts": "2017-09-17 23:00:00",
      "kwh": 6.5118
+    }
+   ]
+  },
+  {
+   "building": {
+    "building_id": "Bull_assembly_Beau",
+    "name": "Beau",
+    "usage": "Entertainment/public assembly",
+    "sub_usage": "Conference Center",
+    "sqm": 46789.1
+   },
+   "params": {
+    "building": "Bull_assembly_Beau",
+    "meter": "electricity",
+    "from": "2017-09-12",
+    "to": "2017-09-17",
+    "before_from": "2017-08-15",
+    "before_to": "2017-09-10"
+   },
+   "event": {
+    "building_id": "Bull_assembly_Beau",
+    "meter": "electricity",
+    "from_day": "2017-09-12",
+    "to_day": "2017-09-17",
+    "span_days": 6,
+    "alarm_days": 3,
+    "used_kwh": 109083.0,
+    "expected_kwh": 62513.0,
+    "extra_kwh": 46570.0,
+    "extra_usd": 4964.362,
+    "bad_hours_near": 0
+   },
+   "which_meter": [
+    {
+     "meter": "electricity",
+     "used_kwh": 109083.0,
+     "expected_kwh": 62513.0,
+     "extra_kwh": 46570.0,
+     "extra_share": 0.744965
+    },
+    {
+     "meter": "heat",
+     "used_kwh": 4240.0789,
+     "expected_kwh": 2507.95375,
+     "extra_kwh": 1732.12515,
+     "extra_share": 0.690653
+    },
+    {
+     "meter": "chilledwater",
+     "used_kwh": 878830.1785,
+     "expected_kwh": 529798.9266,
+     "extra_kwh": 349031.2519,
+     "extra_share": 0.658799
+    }
+   ],
+   "weather": [
+    {
+     "meter": "electricity",
+     "days": 6,
+     "used_kwh": 109083.0,
+     "usual_kwh": 71417.194062,
+     "extra_kwh": 37665.805938,
+     "extra_share": 0.527405,
+     "fewest_past_days": 23
+    },
+    {
+     "meter": "chilledwater",
+     "days": 6,
+     "used_kwh": 878830.1785,
+     "usual_kwh": 599770.465532,
+     "extra_kwh": 279059.712968,
+     "extra_share": 0.465278,
+     "fewest_past_days": 25
+    },
+    {
+     "meter": "heat",
+     "days": 2,
+     "used_kwh": 4240.0789,
+     "usual_kwh": 3036.765182,
+     "extra_kwh": 1203.313718,
+     "extra_share": 0.396249,
+     "fewest_past_days": 55
+    }
+   ],
+   "campus": [
+    {
+     "meter": "chilledwater",
+     "campus_times": 0.959778,
+     "campus_low": 0.673527,
+     "campus_high": 1.104903,
+     "this_building_times": 1.658799,
+     "holidays": 0
+    },
+    {
+     "meter": "electricity",
+     "campus_times": 1.047167,
+     "campus_low": 1.034708,
+     "campus_high": 1.072661,
+     "this_building_times": 1.744965,
+     "holidays": 0
+    },
+    {
+     "meter": "heat",
+     "campus_times": 1.037495,
+     "campus_low": 0.958459,
+     "campus_high": 1.216327,
+     "this_building_times": 1.690653,
+     "holidays": 0
+    }
+   ],
+   "history": {
+    "level_day": 18148.0,
+    "level_night": 3653.5,
+    "past_days_as_high": 51,
+    "past_nights_as_high": 40,
+    "past_days": 606,
+    "highest_past_night": 5356.0
+   },
+   "first_last": {
+    "first_night": "2017-11-23",
+    "last_night": "2017-11-23",
+    "nights": 1,
+    "kwh_per_hour": 1015.666667,
+    "usual_per_hour": 416.583333
+   },
+   "hours": [
+    {
+     "hour_of_day": 0,
+     "off_day": false,
+     "before_kwh": 418.055556,
+     "during_kwh": 624.75,
+     "more_kwh": 206.694444
+    },
+    {
+     "hour_of_day": 1,
+     "off_day": false,
+     "before_kwh": 412.055556,
+     "during_kwh": 611.75,
+     "more_kwh": 199.694444
+    },
+    {
+     "hour_of_day": 2,
+     "off_day": false,
+     "before_kwh": 409.666667,
+     "during_kwh": 600.25,
+     "more_kwh": 190.583333
+    },
+    {
+     "hour_of_day": 3,
+     "off_day": false,
+     "before_kwh": 441.611111,
+     "during_kwh": 581.5,
+     "more_kwh": 139.888889
+    },
+    {
+     "hour_of_day": 4,
+     "off_day": false,
+     "before_kwh": 440.888889,
+     "during_kwh": 583.5,
+     "more_kwh": 142.611111
+    },
+    {
+     "hour_of_day": 5,
+     "off_day": false,
+     "before_kwh": 437.222222,
+     "during_kwh": 584.0,
+     "more_kwh": 146.777778
+    },
+    {
+     "hour_of_day": 6,
+     "off_day": false,
+     "before_kwh": 435.611111,
+     "during_kwh": 579.5,
+     "more_kwh": 143.888889
+    },
+    {
+     "hour_of_day": 7,
+     "off_day": false,
+     "before_kwh": 439.777778,
+     "during_kwh": 629.0,
+     "more_kwh": 189.222222
+    },
+    {
+     "hour_of_day": 8,
+     "off_day": false,
+     "before_kwh": 469.166667,
+     "during_kwh": 681.5,
+     "more_kwh": 212.333333
+    },
+    {
+     "hour_of_day": 9,
+     "off_day": false,
+     "before_kwh": 483.0,
+     "during_kwh": 697.25,
+     "more_kwh": 214.25
+    },
+    {
+     "hour_of_day": 10,
+     "off_day": false,
+     "before_kwh": 511.555556,
+     "during_kwh": 728.5,
+     "more_kwh": 216.944444
+    },
+    {
+     "hour_of_day": 11,
+     "off_day": false,
+     "before_kwh": 507.444444,
+     "during_kwh": 731.5,
+     "more_kwh": 224.055556
+    },
+    {
+     "hour_of_day": 12,
+     "off_day": false,
+     "before_kwh": 508.0,
+     "during_kwh": 783.0,
+     "more_kwh": 275.0
+    },
+    {
+     "hour_of_day": 13,
+     "off_day": false,
+     "before_kwh": 499.666667,
+     "during_kwh": 819.5,
+     "more_kwh": 319.833333
+    },
+    {
+     "hour_of_day": 14,
+     "off_day": false,
+     "before_kwh": 502.888889,
+     "during_kwh": 803.25,
+     "more_kwh": 300.361111
+    },
+    {
+     "hour_of_day": 15,
+     "off_day": false,
+     "before_kwh": 500.666667,
+     "during_kwh": 853.75,
+     "more_kwh": 353.083333
+    },
+    {
+     "hour_of_day": 16,
+     "off_day": false,
+     "before_kwh": 475.388889,
+     "during_kwh": 815.5,
+     "more_kwh": 340.111111
+    },
+    {
+     "hour_of_day": 17,
+     "off_day": false,
+     "before_kwh": 463.666667,
+     "during_kwh": 799.0,
+     "more_kwh": 335.333333
+    },
+    {
+     "hour_of_day": 18,
+     "off_day": false,
+     "before_kwh": 451.0,
+     "during_kwh": 755.5,
+     "more_kwh": 304.5
+    },
+    {
+     "hour_of_day": 19,
+     "off_day": false,
+     "before_kwh": 438.055556,
+     "during_kwh": 705.0,
+     "more_kwh": 266.944444
+    },
+    {
+     "hour_of_day": 20,
+     "off_day": false,
+     "before_kwh": 434.944444,
+     "during_kwh": 658.5,
+     "more_kwh": 223.555556
+    },
+    {
+     "hour_of_day": 21,
+     "off_day": false,
+     "before_kwh": 425.944444,
+     "during_kwh": 641.5,
+     "more_kwh": 215.555556
+    },
+    {
+     "hour_of_day": 22,
+     "off_day": false,
+     "before_kwh": 419.166667,
+     "during_kwh": 632.0,
+     "more_kwh": 212.833333
+    },
+    {
+     "hour_of_day": 23,
+     "off_day": false,
+     "before_kwh": 429.555556,
+     "during_kwh": 634.75,
+     "more_kwh": 205.194444
+    },
+    {
+     "hour_of_day": 0,
+     "off_day": true,
+     "before_kwh": 485.444444,
+     "during_kwh": 760.5,
+     "more_kwh": 275.055556
+    },
+    {
+     "hour_of_day": 1,
+     "off_day": true,
+     "before_kwh": 431.666667,
+     "during_kwh": 754.5,
+     "more_kwh": 322.833333
+    },
+    {
+     "hour_of_day": 2,
+     "off_day": true,
+     "before_kwh": 424.888889,
+     "during_kwh": 752.0,
+     "more_kwh": 327.111111
+    },
+    {
+     "hour_of_day": 3,
+     "off_day": true,
+     "before_kwh": 431.666667,
+     "during_kwh": 752.0,
+     "more_kwh": 320.333333
+    },
+    {
+     "hour_of_day": 4,
+     "off_day": true,
+     "before_kwh": 430.666667,
+     "during_kwh": 749.5,
+     "more_kwh": 318.833333
+    },
+    {
+     "hour_of_day": 5,
+     "off_day": true,
+     "before_kwh": 424.0,
+     "during_kwh": 741.0,
+     "more_kwh": 317.0
+    },
+    {
+     "hour_of_day": 6,
+     "off_day": true,
+     "before_kwh": 428.0,
+     "during_kwh": 743.0,
+     "more_kwh": 315.0
+    },
+    {
+     "hour_of_day": 7,
+     "off_day": true,
+     "before_kwh": 424.222222,
+     "during_kwh": 772.5,
+     "more_kwh": 348.277778
+    },
+    {
+     "hour_of_day": 8,
+     "off_day": true,
+     "before_kwh": 429.555556,
+     "during_kwh": 821.5,
+     "more_kwh": 391.944444
+    },
+    {
+     "hour_of_day": 9,
+     "off_day": true,
+     "before_kwh": 431.666667,
+     "during_kwh": 836.5,
+     "more_kwh": 404.833333
+    },
+    {
+     "hour_of_day": 10,
+     "off_day": true,
+     "before_kwh": 450.555556,
+     "during_kwh": 943.5,
+     "more_kwh": 492.944444
+    },
+    {
+     "hour_of_day": 11,
+     "off_day": true,
+     "before_kwh": 437.888889,
+     "during_kwh": 975.5,
+     "more_kwh": 537.611111
+    },
+    {
+     "hour_of_day": 12,
+     "off_day": true,
+     "before_kwh": 429.111111,
+     "during_kwh": 1108.0,
+     "more_kwh": 678.888889
+    },
+    {
+     "hour_of_day": 13,
+     "off_day": true,
+     "before_kwh": 467.444444,
+     "during_kwh": 1102.5,
+     "more_kwh": 635.055556
+    },
+    {
+     "hour_of_day": 14,
+     "off_day": true,
+     "before_kwh": 522.111111,
+     "during_kwh": 1141.0,
+     "more_kwh": 618.888889
+    },
+    {
+     "hour_of_day": 15,
+     "off_day": true,
+     "before_kwh": 562.555556,
+     "during_kwh": 1063.5,
+     "more_kwh": 500.944444
+    },
+    {
+     "hour_of_day": 16,
+     "off_day": true,
+     "before_kwh": 562.666667,
+     "during_kwh": 1165.0,
+     "more_kwh": 602.333333
+    },
+    {
+     "hour_of_day": 17,
+     "off_day": true,
+     "before_kwh": 555.555556,
+     "during_kwh": 1114.5,
+     "more_kwh": 558.944444
+    },
+    {
+     "hour_of_day": 18,
+     "off_day": true,
+     "before_kwh": 571.0,
+     "during_kwh": 881.0,
+     "more_kwh": 310.0
+    },
+    {
+     "hour_of_day": 19,
+     "off_day": true,
+     "before_kwh": 572.111111,
+     "during_kwh": 878.5,
+     "more_kwh": 306.388889
+    },
+    {
+     "hour_of_day": 20,
+     "off_day": true,
+     "before_kwh": 581.555556,
+     "during_kwh": 833.0,
+     "more_kwh": 251.444444
+    },
+    {
+     "hour_of_day": 21,
+     "off_day": true,
+     "before_kwh": 576.888889,
+     "during_kwh": 915.0,
+     "more_kwh": 338.111111
+    },
+    {
+     "hour_of_day": 22,
+     "off_day": true,
+     "before_kwh": 567.666667,
+     "during_kwh": 869.0,
+     "more_kwh": 301.333333
+    },
+    {
+     "hour_of_day": 23,
+     "off_day": true,
+     "before_kwh": 523.333333,
+     "during_kwh": 800.0,
+     "more_kwh": 276.666667
+    }
+   ],
+   "days": [
+    {
+     "d": "2017-08-13",
+     "temp_c": 31.375,
+     "kwh": 9770.0,
+     "expected": 10662.5,
+     "night_per_hour": 406.0,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-08-14",
+     "temp_c": 30.8417,
+     "kwh": 10678.0,
+     "expected": 11762.5,
+     "night_per_hour": 424.0,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-08-15",
+     "temp_c": 30.675,
+     "kwh": 10013.0,
+     "expected": 13266.0,
+     "night_per_hour": 449.0,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-08-16",
+     "temp_c": 31.2458,
+     "kwh": 10574.0,
+     "expected": 12016.0,
+     "night_per_hour": 379.5,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-08-17",
+     "temp_c": 31.8042,
+     "kwh": 13507.0,
+     "expected": 12686.5,
+     "night_per_hour": 499.166667,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-08-18",
+     "temp_c": 31.3708,
+     "kwh": 14459.0,
+     "expected": 11982.0,
+     "night_per_hour": 581.0,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-08-19",
+     "temp_c": 31.7417,
+     "kwh": 22171.0,
+     "expected": 10534.0,
+     "night_per_hour": 593.166667,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-08-20",
+     "temp_c": 31.4333,
+     "kwh": 11577.0,
+     "expected": 9746.5,
+     "night_per_hour": 638.5,
+     "is_alarm": true
+    },
+    {
+     "d": "2017-08-21",
+     "temp_c": 30.6542,
+     "kwh": 11464.0,
+     "expected": 11211.5,
+     "night_per_hour": 425.166667,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-08-22",
+     "temp_c": 31.0375,
+     "kwh": 11870.0,
+     "expected": 12076.2,
+     "night_per_hour": 478.833333,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-08-23",
+     "temp_c": 29.0042,
+     "kwh": 12239.0,
+     "expected": 11428.5,
+     "night_per_hour": 459.833333,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-08-24",
+     "temp_c": 28.0083,
+     "kwh": 11637.0,
+     "expected": 12686.5,
+     "night_per_hour": 452.833333,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-08-25",
+     "temp_c": 27.3833,
+     "kwh": 10543.0,
+     "expected": 12508.5,
+     "night_per_hour": 446.0,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-08-26",
+     "temp_c": 23.2375,
+     "kwh": 9972.0,
+     "expected": 10534.0,
+     "night_per_hour": 420.166667,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-08-27",
+     "temp_c": 22.3478,
+     "kwh": 8703.0,
+     "expected": 9746.5,
+     "night_per_hour": 399.666667,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-08-28",
+     "temp_c": 24.3125,
+     "kwh": 8766.0,
+     "expected": 11211.5,
+     "night_per_hour": 331.666667,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-08-29",
+     "temp_c": 26.4875,
+     "kwh": 10185.0,
+     "expected": 11450.2,
+     "night_per_hour": 367.166667,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-08-30",
+     "temp_c": 27.2708,
+     "kwh": 11148.0,
+     "expected": 11428.5,
+     "night_per_hour": 426.666667,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-08-31",
+     "temp_c": 26.6667,
+     "kwh": 9464.0,
+     "expected": 11788.5,
+     "night_per_hour": 413.0,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-01",
+     "temp_c": 27.5042,
+     "kwh": 9728.0,
+     "expected": 11725.5,
+     "night_per_hour": 394.833333,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-02",
+     "temp_c": 27.6292,
+     "kwh": 8986.0,
+     "expected": 10534.0,
+     "night_per_hour": 391.166667,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-03",
+     "temp_c": 27.4375,
+     "kwh": 8524.0,
+     "expected": 9474.5,
+     "night_per_hour": 350.333333,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-04",
+     "temp_c": 27.1833,
+     "kwh": 8367.0,
+     "expected": 10894.5,
+     "night_per_hour": 353.5,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-05",
+     "temp_c": 28.325,
+     "kwh": 9984.0,
+     "expected": 10607.7,
+     "night_per_hour": 352.333333,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-06",
+     "temp_c": 25.5708,
+     "kwh": 11008.0,
+     "expected": 11344.5,
+     "night_per_hour": 401.333333,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-07",
+     "temp_c": 22.8667,
+     "kwh": 10528.0,
+     "expected": 11552.5,
+     "night_per_hour": 421.166667,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-08",
+     "temp_c": 23.0542,
+     "kwh": 10073.0,
+     "expected": 11151.5,
+     "night_per_hour": 399.0,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-09",
+     "temp_c": 24.1833,
+     "kwh": 9639.0,
+     "expected": 10298.0,
+     "night_per_hour": 401.5,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-10",
+     "temp_c": 24.2417,
+     "kwh": 17561.0,
+     "expected": 9236.5,
+     "night_per_hour": 394.5,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-11",
+     "temp_c": 23.55,
+     "kwh": 12187.0,
+     "expected": 9722.0,
+     "night_per_hour": 523.0,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-12",
+     "temp_c": 24.925,
+     "kwh": 17187.0,
+     "expected": 10099.0,
+     "night_per_hour": 454.0,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-13",
+     "temp_c": 25.3,
+     "kwh": 18506.0,
+     "expected": 11078.0,
+     "night_per_hour": 748.833333,
+     "is_alarm": true
+    },
+    {
+     "d": "2017-09-14",
+     "temp_c": 27.725,
+     "kwh": 17790.0,
+     "expected": 11082.5,
+     "night_per_hour": 708.166667,
+     "is_alarm": true
+    },
+    {
+     "d": "2017-09-15",
+     "temp_c": 27.2208,
+     "kwh": 12654.0,
+     "expected": 10308.0,
+     "night_per_hour": 479.5,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-16",
+     "temp_c": 28.2542,
+     "kwh": 19704.0,
+     "expected": 9805.5,
+     "night_per_hour": 509.666667,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-17",
+     "temp_c": 27.4125,
+     "kwh": 23242.0,
+     "expected": 10140.0,
+     "night_per_hour": 993.5,
+     "is_alarm": true
+    },
+    {
+     "d": "2017-09-18",
+     "temp_c": 28.6708,
+     "kwh": 9690.0,
+     "expected": 10115.0,
+     "night_per_hour": 419.333333,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-19",
+     "temp_c": 28.7375,
+     "kwh": 10642.0,
+     "expected": 11027.5,
+     "night_per_hour": 367.666667,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-20",
+     "temp_c": 29.3625,
+     "kwh": 13059.0,
+     "expected": 11693.5,
+     "night_per_hour": 439.666667,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-21",
+     "temp_c": 28.5,
+     "kwh": 15743.0,
+     "expected": 11082.5,
+     "night_per_hour": 538.333333,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-22",
+     "temp_c": 26.9208,
+     "kwh": 22757.0,
+     "expected": 10308.0,
+     "night_per_hour": 605.333333,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-23",
+     "temp_c": 27.0583,
+     "kwh": 12201.0,
+     "expected": 9805.5,
+     "night_per_hour": 647.333333,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-24",
+     "temp_c": 26.5917,
+     "kwh": 8741.0,
+     "expected": 13132.0,
+     "night_per_hour": 343.833333,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-25",
+     "temp_c": 26.2708,
+     "kwh": 10082.0,
+     "expected": 9228.0,
+     "night_per_hour": 347.333333,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-26",
+     "temp_c": 24.0208,
+     "kwh": 10998.0,
+     "expected": 10413.5,
+     "night_per_hour": 417.333333,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-27",
+     "temp_c": 24.9333,
+     "kwh": 19528.0,
+     "expected": 12103.5,
+     "night_per_hour": 455.666667,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-28",
+     "temp_c": 24.8125,
+     "kwh": 11550.0,
+     "expected": 13135.5,
+     "night_per_hour": 478.666667,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-29",
+     "temp_c": 22.6167,
+     "kwh": 11095.0,
+     "expected": 11363.5,
+     "night_per_hour": 426.833333,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-09-30",
+     "temp_c": 23.7958,
+     "kwh": 11411.0,
+     "expected": 10920.0,
+     "night_per_hour": 423.0,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-10-01",
+     "temp_c": 23.9208,
+     "kwh": 11233.0,
+     "expected": 13151.0,
+     "night_per_hour": 456.833333,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-10-02",
+     "temp_c": 25.9708,
+     "kwh": 11887.0,
+     "expected": 9886.0,
+     "night_per_hour": 340.5,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-10-03",
+     "temp_c": 25.2542,
+     "kwh": 12057.0,
+     "expected": 10820.0,
+     "night_per_hour": 443.5,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-10-04",
+     "temp_c": 26.7042,
+     "kwh": 12453.0,
+     "expected": 15782.5,
+     "night_per_hour": 373.833333,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-10-05",
+     "temp_c": 26.1125,
+     "kwh": 12913.0,
+     "expected": 13646.5,
+     "night_per_hour": 434.5,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-10-06",
+     "temp_c": 24.9083,
+     "kwh": 12452.0,
+     "expected": 11874.5,
+     "night_per_hour": 392.166667,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-10-07",
+     "temp_c": 25.5125,
+     "kwh": 10202.0,
+     "expected": 11806.0,
+     "night_per_hour": 413.166667,
+     "is_alarm": false
+    },
+    {
+     "d": "2017-10-08",
+     "temp_c": 26.4417,
+     "kwh": 10621.0,
+     "expected": 14397.0,
+     "night_per_hour": 397.0,
+     "is_alarm": false
+    }
+   ],
+   "around_start": [
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 00:00:00",
+     "kwh": 3091.1926
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 01:00:00",
+     "kwh": 3014.5098
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 02:00:00",
+     "kwh": 3110.8582
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 03:00:00",
+     "kwh": 3210.9171
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 04:00:00",
+     "kwh": 3051.9854
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 05:00:00",
+     "kwh": 3069.672
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 06:00:00",
+     "kwh": 3067.693
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 07:00:00",
+     "kwh": 3099.7266
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 08:00:00",
+     "kwh": 3122.7317
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 09:00:00",
+     "kwh": 2855.2067
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 10:00:00",
+     "kwh": 2964.9131
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 11:00:00",
+     "kwh": 2813.5257
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 12:00:00",
+     "kwh": 2811.7944
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 13:00:00",
+     "kwh": 2843.0859
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 14:00:00",
+     "kwh": 2916.9243
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 15:00:00",
+     "kwh": 2925.0872
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 16:00:00",
+     "kwh": 2912.4716
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 17:00:00",
+     "kwh": 2938.5687
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 18:00:00",
+     "kwh": 2952.6685
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 19:00:00",
+     "kwh": 2879.4484
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 20:00:00",
+     "kwh": 2971.0971
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 21:00:00",
+     "kwh": 2966.3972
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 22:00:00",
+     "kwh": 3000.4097
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-09 23:00:00",
+     "kwh": 3007.7072
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 00:00:00",
+     "kwh": 3034.546
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 01:00:00",
+     "kwh": 3066.8272
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 02:00:00",
+     "kwh": 3077.0929
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 03:00:00",
+     "kwh": 3017.3543
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 04:00:00",
+     "kwh": 3011.294
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 05:00:00",
+     "kwh": 3011.5413
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 06:00:00",
+     "kwh": 3126.813
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 07:00:00",
+     "kwh": 2861.6383
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 08:00:00",
+     "kwh": 3074.7429
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 09:00:00",
+     "kwh": 3137.6973
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 10:00:00",
+     "kwh": 5442.6412
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 11:00:00",
+     "kwh": 5083.4678
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 12:00:00",
+     "kwh": 5124.9015
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 13:00:00",
+     "kwh": 5693.5927
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 14:00:00",
+     "kwh": 6491.3441
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 15:00:00",
+     "kwh": 8415.9648
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 16:00:00",
+     "kwh": 8147.574
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 17:00:00",
+     "kwh": 7570.9671
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 18:00:00",
+     "kwh": 8344.3526
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 19:00:00",
+     "kwh": 8073.8594
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 20:00:00",
+     "kwh": 8846.0084
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 21:00:00",
+     "kwh": 9000.3637
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 22:00:00",
+     "kwh": 8728.8811
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-10 23:00:00",
+     "kwh": 6733.143
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 00:00:00",
+     "kwh": 4142.9872
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 01:00:00",
+     "kwh": 3923.9458
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 02:00:00",
+     "kwh": 3921.9669
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 03:00:00",
+     "kwh": 3765.5089
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 04:00:00",
+     "kwh": 3858.7652
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 05:00:00",
+     "kwh": 3813.1267
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 06:00:00",
+     "kwh": 3629.953
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 07:00:00",
+     "kwh": 3548.1988
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 08:00:00",
+     "kwh": 3712.3253
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 09:00:00",
+     "kwh": 3671.3867
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 10:00:00",
+     "kwh": 3279.5607
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 11:00:00",
+     "kwh": 3221.5538
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 12:00:00",
+     "kwh": 3428.5982
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 13:00:00",
+     "kwh": 3507.8785
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 14:00:00",
+     "kwh": 3396.5642
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 15:00:00",
+     "kwh": 3312.4605
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 16:00:00",
+     "kwh": 3481.4104
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 17:00:00",
+     "kwh": 3376.0332
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 18:00:00",
+     "kwh": 3472.6291
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 19:00:00",
+     "kwh": 3458.1583
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 20:00:00",
+     "kwh": 3617.9559
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 21:00:00",
+     "kwh": 3523.4624
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 22:00:00",
+     "kwh": 3568.3592
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-11 23:00:00",
+     "kwh": 3401.8828
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 00:00:00",
+     "kwh": 3385.6803
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 01:00:00",
+     "kwh": 3391.4933
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 02:00:00",
+     "kwh": 3343.9993
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 03:00:00",
+     "kwh": 3350.1837
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 04:00:00",
+     "kwh": 3225.5117
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 05:00:00",
+     "kwh": 2796.3339
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 06:00:00",
+     "kwh": 3308.2551
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 07:00:00",
+     "kwh": 5595.0179
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 08:00:00",
+     "kwh": 5652.1593
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 09:00:00",
+     "kwh": 6221.5929
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 10:00:00",
+     "kwh": 5646.7173
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 11:00:00",
+     "kwh": 5735.6447
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 12:00:00",
+     "kwh": 6466.8548
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 13:00:00",
+     "kwh": 6558.1322
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 14:00:00",
+     "kwh": 6243.3608
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 15:00:00",
+     "kwh": 6728.9375
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 16:00:00",
+     "kwh": 6835.4281
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 17:00:00",
+     "kwh": 6541.6825
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 18:00:00",
+     "kwh": 6128.089
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 19:00:00",
+     "kwh": 6278.6101
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 20:00:00",
+     "kwh": 6077.6264
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 21:00:00",
+     "kwh": 6107.0628
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 22:00:00",
+     "kwh": 5793.2806
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-12 23:00:00",
+     "kwh": 5805.649
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 00:00:00",
+     "kwh": 5819.1305
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 01:00:00",
+     "kwh": 5705.8373
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 02:00:00",
+     "kwh": 5615.7965
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 03:00:00",
+     "kwh": 5530.0848
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 04:00:00",
+     "kwh": 5509.5535
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 05:00:00",
+     "kwh": 5309.559
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 06:00:00",
+     "kwh": 5466.8832
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 07:00:00",
+     "kwh": 5342.0878
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 08:00:00",
+     "kwh": 5386.9842
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 09:00:00",
+     "kwh": 5458.9675
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 10:00:00",
+     "kwh": 6362.7142
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 11:00:00",
+     "kwh": 6272.5499
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 12:00:00",
+     "kwh": 6044.727
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 13:00:00",
+     "kwh": 6582.3742
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 14:00:00",
+     "kwh": 6627.0234
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 15:00:00",
+     "kwh": 6462.7732
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 16:00:00",
+     "kwh": 6524.738
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 17:00:00",
+     "kwh": 6487.3862
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 18:00:00",
+     "kwh": 6410.9503
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 19:00:00",
+     "kwh": 5757.6602
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 20:00:00",
+     "kwh": 6172.3672
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 21:00:00",
+     "kwh": 6470.0706
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 22:00:00",
+     "kwh": 6128.5834
+    },
+    {
+     "meter": "chilledwater",
+     "ts": "2017-09-13 23:00:00",
+     "kwh": 5921.9105
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 00:00:00",
+     "kwh": 420.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 01:00:00",
+     "kwh": 407.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 02:00:00",
+     "kwh": 404.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 03:00:00",
+     "kwh": 405.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 04:00:00",
+     "kwh": 387.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 05:00:00",
+     "kwh": 386.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 06:00:00",
+     "kwh": 385.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 07:00:00",
+     "kwh": 387.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 08:00:00",
+     "kwh": 405.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 09:00:00",
+     "kwh": 408.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 10:00:00",
+     "kwh": 422.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 11:00:00",
+     "kwh": 424.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 12:00:00",
+     "kwh": 401.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 13:00:00",
+     "kwh": 400.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 14:00:00",
+     "kwh": 399.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 15:00:00",
+     "kwh": 399.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 16:00:00",
+     "kwh": 401.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 17:00:00",
+     "kwh": 397.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 18:00:00",
+     "kwh": 404.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 19:00:00",
+     "kwh": 396.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 20:00:00",
+     "kwh": 405.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 21:00:00",
+     "kwh": 397.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 22:00:00",
+     "kwh": 400.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-09 23:00:00",
+     "kwh": 400.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 00:00:00",
+     "kwh": 396.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 01:00:00",
+     "kwh": 396.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 02:00:00",
+     "kwh": 392.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 03:00:00",
+     "kwh": 392.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 04:00:00",
+     "kwh": 396.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 05:00:00",
+     "kwh": 395.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 06:00:00",
+     "kwh": 411.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 07:00:00",
+     "kwh": 419.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 08:00:00",
+     "kwh": 472.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 09:00:00",
+     "kwh": 546.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 10:00:00",
+     "kwh": 677.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 11:00:00",
+     "kwh": 653.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 12:00:00",
+     "kwh": 617.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 13:00:00",
+     "kwh": 700.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 14:00:00",
+     "kwh": 830.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 15:00:00",
+     "kwh": 1099.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 16:00:00",
+     "kwh": 1096.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 17:00:00",
+     "kwh": 1060.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 18:00:00",
+     "kwh": 1141.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 19:00:00",
+     "kwh": 1180.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 20:00:00",
+     "kwh": 1200.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 21:00:00",
+     "kwh": 1205.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 22:00:00",
+     "kwh": 1087.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-10 23:00:00",
+     "kwh": 801.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 00:00:00",
+     "kwh": 551.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 01:00:00",
+     "kwh": 524.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 02:00:00",
+     "kwh": 520.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 03:00:00",
+     "kwh": 511.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 04:00:00",
+     "kwh": 515.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 05:00:00",
+     "kwh": 517.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 06:00:00",
+     "kwh": 521.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 07:00:00",
+     "kwh": 523.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 08:00:00",
+     "kwh": 536.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 09:00:00",
+     "kwh": 507.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 10:00:00",
+     "kwh": 522.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 11:00:00",
+     "kwh": 521.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 12:00:00",
+     "kwh": 553.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 13:00:00",
+     "kwh": 601.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 14:00:00",
+     "kwh": 532.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 15:00:00",
+     "kwh": 506.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 16:00:00",
+     "kwh": 464.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 17:00:00",
+     "kwh": 463.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 18:00:00",
+     "kwh": 463.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 19:00:00",
+     "kwh": 485.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 20:00:00",
+     "kwh": 484.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 21:00:00",
+     "kwh": 445.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 22:00:00",
+     "kwh": 452.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-11 23:00:00",
+     "kwh": 471.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 00:00:00",
+     "kwh": 476.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 01:00:00",
+     "kwh": 449.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 02:00:00",
+     "kwh": 447.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 03:00:00",
+     "kwh": 453.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 04:00:00",
+     "kwh": 459.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 05:00:00",
+     "kwh": 440.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 06:00:00",
+     "kwh": 435.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 07:00:00",
+     "kwh": 627.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 08:00:00",
+     "kwh": 735.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 09:00:00",
+     "kwh": 744.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 10:00:00",
+     "kwh": 766.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 11:00:00",
+     "kwh": 790.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 12:00:00",
+     "kwh": 847.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 13:00:00",
+     "kwh": 955.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 14:00:00",
+     "kwh": 896.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 15:00:00",
+     "kwh": 909.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 16:00:00",
+     "kwh": 886.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 17:00:00",
+     "kwh": 861.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 18:00:00",
+     "kwh": 852.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 19:00:00",
+     "kwh": 828.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 20:00:00",
+     "kwh": 826.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 21:00:00",
+     "kwh": 825.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 22:00:00",
+     "kwh": 823.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-12 23:00:00",
+     "kwh": 858.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 00:00:00",
+     "kwh": 831.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 01:00:00",
+     "kwh": 820.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 02:00:00",
+     "kwh": 774.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 03:00:00",
+     "kwh": 691.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 04:00:00",
+     "kwh": 691.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 05:00:00",
+     "kwh": 686.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 06:00:00",
+     "kwh": 687.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 07:00:00",
+     "kwh": 693.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 08:00:00",
+     "kwh": 738.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 09:00:00",
+     "kwh": 769.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 10:00:00",
+     "kwh": 812.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 11:00:00",
+     "kwh": 798.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 12:00:00",
+     "kwh": 915.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 13:00:00",
+     "kwh": 923.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 14:00:00",
+     "kwh": 893.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 15:00:00",
+     "kwh": 886.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 16:00:00",
+     "kwh": 884.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 17:00:00",
+     "kwh": 857.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 18:00:00",
+     "kwh": 762.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 19:00:00",
+     "kwh": 680.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 20:00:00",
+     "kwh": 705.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 21:00:00",
+     "kwh": 677.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 22:00:00",
+     "kwh": 657.0
+    },
+    {
+     "meter": "electricity",
+     "ts": "2017-09-13 23:00:00",
+     "kwh": 677.0
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 00:00:00",
+     "kwh": 63.257
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 01:00:00",
+     "kwh": 29.768
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 02:00:00",
+     "kwh": 33.489
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 03:00:00",
+     "kwh": 37.21
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 04:00:00",
+     "kwh": 25.1167
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 05:00:00",
+     "kwh": 127.4442
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 06:00:00",
+     "kwh": 27.9075
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 07:00:00",
+     "kwh": 33.489
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 08:00:00",
+     "kwh": 62.3268
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 09:00:00",
+     "kwh": 29.768
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 10:00:00",
+     "kwh": 62.3268
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 11:00:00",
+     "kwh": 86.5132
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 12:00:00",
+     "kwh": 28.8378
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 13:00:00",
+     "kwh": 63.257
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 14:00:00",
+     "kwh": 64.1872
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 15:00:00",
+     "kwh": 34.4192
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 16:00:00",
+     "kwh": 61.3965
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 17:00:00",
+     "kwh": 85.583
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 18:00:00",
+     "kwh": 26.047
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 19:00:00",
+     "kwh": 71.6292
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 20:00:00",
+     "kwh": 28.8378
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 21:00:00",
+     "kwh": 33.489
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 22:00:00",
+     "kwh": 29.768
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-09 23:00:00",
+     "kwh": 34.4192
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 00:00:00",
+     "kwh": 117.2115
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 01:00:00",
+     "kwh": 27.9075
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 02:00:00",
+     "kwh": 34.4192
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 03:00:00",
+     "kwh": 37.21
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 04:00:00",
+     "kwh": 63.257
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 05:00:00",
+     "kwh": 26.047
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 06:00:00",
+     "kwh": 93.9553
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 07:00:00",
+     "kwh": 63.257
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 08:00:00",
+     "kwh": 33.489
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 09:00:00",
+     "kwh": 66.0478
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 10:00:00",
+     "kwh": 29.768
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 11:00:00",
+     "kwh": 125.5838
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 12:00:00",
+     "kwh": 26.047
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 13:00:00",
+     "kwh": 101.3972
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 14:00:00",
+     "kwh": 63.257
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 15:00:00",
+     "kwh": 149.7702
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 16:00:00",
+     "kwh": 225.1205
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 17:00:00",
+     "kwh": 140.4678
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 18:00:00",
+     "kwh": 71.6292
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 19:00:00",
+     "kwh": 138.6072
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 20:00:00",
+     "kwh": 167.445
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 21:00:00",
+     "kwh": 96.746
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 22:00:00",
+     "kwh": 101.3972
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-10 23:00:00",
+     "kwh": 126.514
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 00:00:00",
+     "kwh": 64.1872
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 01:00:00",
+     "kwh": 71.6292
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 02:00:00",
+     "kwh": 65.1175
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 03:00:00",
+     "kwh": 33.489
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 04:00:00",
+     "kwh": 118.1418
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 05:00:00",
+     "kwh": 72.5595
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 06:00:00",
+     "kwh": 63.257
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 07:00:00",
+     "kwh": 37.21
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 08:00:00",
+     "kwh": 65.1175
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 09:00:00",
+     "kwh": 120.0022
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 10:00:00",
+     "kwh": 24.1865
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 11:00:00",
+     "kwh": 101.3972
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 12:00:00",
+     "kwh": 91.1645
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 13:00:00",
+     "kwh": 29.768
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 14:00:00",
+     "kwh": 70.699
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 15:00:00",
+     "kwh": 25.1167
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 16:00:00",
+     "kwh": 28.8378
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 17:00:00",
+     "kwh": 120.9325
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 18:00:00",
+     "kwh": 25.1167
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 19:00:00",
+     "kwh": 29.768
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 20:00:00",
+     "kwh": 70.699
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 21:00:00",
+     "kwh": 26.047
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 22:00:00",
+     "kwh": 36.2798
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-11 23:00:00",
+     "kwh": 80.0015
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 00:00:00",
+     "kwh": 75.3502
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 01:00:00",
+     "kwh": 27.9075
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 02:00:00",
+     "kwh": 34.4192
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 03:00:00",
+     "kwh": 63.257
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 04:00:00",
+     "kwh": 38.1402
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 05:00:00",
+     "kwh": 24.1865
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 06:00:00",
+     "kwh": 118.1418
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 07:00:00",
+     "kwh": 65.1175
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 08:00:00",
+     "kwh": 109.7695
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 09:00:00",
+     "kwh": 128.3745
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 10:00:00",
+     "kwh": 63.257
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 11:00:00",
+     "kwh": 106.0485
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 12:00:00",
+     "kwh": 120.0022
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 13:00:00",
+     "kwh": 101.3972
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 14:00:00",
+     "kwh": 64.1872
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 15:00:00",
+     "kwh": 72.5595
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 16:00:00",
+     "kwh": 96.746
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 17:00:00",
+     "kwh": 120.0022
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 18:00:00",
+     "kwh": 73.4898
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 19:00:00",
+     "kwh": 101.3972
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 20:00:00",
+     "kwh": 63.257
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 21:00:00",
+     "kwh": 71.6292
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 22:00:00",
+     "kwh": 98.6065
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-12 23:00:00",
+     "kwh": 99.5368
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 00:00:00",
+     "kwh": 131.1653
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 01:00:00",
+     "kwh": 99.5368
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 02:00:00",
+     "kwh": 71.6292
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 03:00:00",
+     "kwh": 108.8392
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 04:00:00",
+     "kwh": 98.6065
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 05:00:00",
+     "kwh": 72.5595
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 06:00:00",
+     "kwh": 104.188
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 07:00:00",
+     "kwh": 164.6542
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 08:00:00",
+     "kwh": 102.3275
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 09:00:00",
+     "kwh": 98.6065
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 10:00:00",
+     "kwh": 109.7695
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 11:00:00",
+     "kwh": 98.6065
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 12:00:00",
+     "kwh": 62.3268
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 13:00:00",
+     "kwh": 159.0727
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 14:00:00",
+     "kwh": 72.5595
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 15:00:00",
+     "kwh": 64.1872
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 16:00:00",
+     "kwh": 96.746
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 17:00:00",
+     "kwh": 72.5595
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 18:00:00",
+     "kwh": 64.1872
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 19:00:00",
+     "kwh": 101.3972
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 20:00:00",
+     "kwh": 117.2115
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 21:00:00",
+     "kwh": 71.6292
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 22:00:00",
+     "kwh": 96.746
+    },
+    {
+     "meter": "heat",
+     "ts": "2017-09-13 23:00:00",
+     "kwh": 64.1872
     }
    ]
   }

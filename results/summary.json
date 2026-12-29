@@ -1,73 +1,90 @@
 {
  "tree_minus_rule1_by_meter": {
   "electricity": {
-   "boosting": 0.5586622807017544,
-   "rule1": 0.549890350877193,
-   "gap": 0.008771929824561403,
-   "low": -0.010416666666666666,
-   "high": 0.026877741228070164
+   "boosting": 0.581689,
+   "rule1": 0.54989,
+   "gap": 0.031798,
+   "low": 0.007113,
+   "high": 0.058662
   },
   "chilledwater": {
-   "boosting": 0.37225877192982454,
-   "rule1": 0.1299342105263158,
-   "gap": 0.24232456140350878,
-   "low": 0.21271929824561403,
-   "high": 0.2730263157894737
+   "boosting": 0.345395,
+   "rule1": 0.129934,
+   "gap": 0.215461,
+   "low": 0.179263,
+   "high": 0.249465
   },
   "heat": {
-   "boosting": 0.022222222222222223,
-   "rule1": 0.013333333333333334,
-   "gap": 0.008888888888888889,
-   "low": -0.0011111111111111111,
-   "high": 0.020555555555555556
+   "boosting": 0.014444,
+   "rule1": 0.013333,
+   "gap": 0.001111,
+   "low": -0.009444,
+   "high": 0.012778
   }
  },
- "stepwise_electricity": {
-  "recall": {
-   "boosting": 0.6085526315789473,
-   "rule1": 0.5466008771929824,
-   "gap": 0.06195175438596491,
-   "low": 0.04276315789473684,
-   "high": 0.08168859649122807
+ "rule2_minus_rule1_by_meter": {
+  "electricity": {
+   "rule2": 0.514254,
+   "rule1": 0.54989,
+   "gap": -0.035636,
+   "low": -0.046615,
+   "high": -0.024657
   },
+  "chilledwater": {
+   "rule2": 0.270833,
+   "rule1": 0.129934,
+   "gap": 0.140899,
+   "low": 0.104139,
+   "high": 0.175452
+  },
+  "heat": {
+   "rule2": 0.012222,
+   "rule1": 0.013333,
+   "gap": -0.001111,
+   "low": -0.010556,
+   "high": 0.008333
+  }
+ },
+ "electricity_rule1": {
+  "recall": 0.546601,
   "by_size": {
-   "0.1": 0.23026315789473684,
-   "0.2": 0.600328947368421,
-   "0.4": 0.8092105263157895
+   "0.1": 0.230263,
+   "0.2": 0.600329,
+   "0.4": 0.809211
   }
  },
  "medians_2017": {
   "electricity": {
-   "kwh_per_sqm": 88.14952353398049,
-   "night_share": 0.8265530366372924,
-   "weekend_ratio": 0.863422601448082,
-   "weather_adjusted_change": -0.0006991298378159483
+   "kwh_per_sqm": 88.149524,
+   "night_share": 0.826553,
+   "weekend_ratio": 0.863423,
+   "weather_adjusted_change": -0.000699
   },
   "chilledwater": {
-   "kwh_per_sqm": 811.291679541345,
-   "night_share": 0.8580181701232996,
-   "weekend_ratio": 0.9389995457735101,
-   "weather_adjusted_change": -0.027653328937926602
+   "kwh_per_sqm": 811.29168,
+   "night_share": 0.858018,
+   "weekend_ratio": 0.939,
+   "weather_adjusted_change": -0.027653
   },
   "heat": {
-   "kwh_per_sqm": 19.534939348262178,
-   "night_share": 1.0042992315731585,
-   "weekend_ratio": 1.0169189408422237,
-   "weather_adjusted_change": -0.02488994367289904
+   "kwh_per_sqm": 19.534939,
+   "night_share": 1.004299,
+   "weekend_ratio": 1.016919,
+   "weather_adjusted_change": -0.02489
   }
  },
  "campus_change": {
   "electricity": {
-   "plain": -0.0036037927103715105,
-   "weather_adjusted_total": -0.0230548746288769
+   "plain": -0.003604,
+   "weather_adjusted_total": -0.023055
   },
   "chilledwater": {
-   "plain": -0.011476918307504103,
-   "weather_adjusted_total": -0.04715044609670483
+   "plain": -0.011477,
+   "weather_adjusted_total": -0.04715
   },
   "heat": {
-   "plain": -0.03024661178880071,
-   "weather_adjusted_total": -0.019851390501198996
+   "plain": -0.030247,
+   "weather_adjusted_total": -0.019851
   }
  },
  "odd_area_or_unit": [
@@ -438,114 +455,13 @@
  ],
  "slow_change_count": 7,
  "use_2017_kwh": {
-  "heat": 29002869.096286193,
-  "electricity": 138412613.79695135,
-  "chilledwater": 1128885365.3297021
+  "electricity": 138412613.7974,
+  "chilledwater": 1128885365.330293,
+  "heat": 29002869.0954
  },
  "events": {
-  "boosting": 181,
-  "stepwise": {
-   "electricity": 48,
-   "chilledwater": 62,
-   "heat": 68
-  }
- },
- "longest_electric_events": [
-  {
-   "building_id": "Bull_assembly_Beau",
-   "meter": "electricity",
-   "from_day": "2017-09-12",
-   "to_day": "2017-09-17",
-   "span_days": 6,
-   "alarm_days": 3,
-   "used_kwh": 109083.0,
-   "expected_kwh": 62513.0,
-   "extra_kwh": 46570.0,
-   "extra_usd": 4964.362
-  },
-  {
-   "building_id": "Bull_lodging_Travis",
-   "meter": "electricity",
-   "from_day": "2017-08-31",
-   "to_day": "2017-09-04",
-   "span_days": 5,
-   "alarm_days": 4,
-   "used_kwh": 110222.0,
-   "expected_kwh": 87730.0,
-   "extra_kwh": 22492.0,
-   "extra_usd": 2397.6472
-  },
-  {
-   "building_id": "Bull_assembly_Beau",
-   "meter": "electricity",
-   "from_day": "2017-11-22",
-   "to_day": "2017-11-23",
-   "span_days": 2,
-   "alarm_days": 1,
-   "used_kwh": 41043.6522,
-   "expected_kwh": 22953.0,
-   "extra_kwh": 18090.6522,
-   "extra_usd": 1928.4635
-  },
-  {
-   "building_id": "Bull_assembly_Amalia",
-   "meter": "electricity",
-   "from_day": "2017-11-16",
-   "to_day": "2017-11-23",
-   "span_days": 8,
-   "alarm_days": 5,
-   "used_kwh": 121011.913,
-   "expected_kwh": 107627.2391,
-   "extra_kwh": 13384.6739,
-   "extra_usd": 1426.8062
-  },
-  {
-   "building_id": "Bull_assembly_Amalia",
-   "meter": "electricity",
-   "from_day": "2017-11-10",
-   "to_day": "2017-11-11",
-   "span_days": 2,
-   "alarm_days": 1,
-   "used_kwh": 37889.0,
-   "expected_kwh": 24533.5,
-   "extra_kwh": 13355.5,
-   "extra_usd": 1423.6963
-  },
-  {
-   "building_id": "Bull_assembly_Amalia",
-   "meter": "electricity",
-   "from_day": "2017-10-07",
-   "to_day": "2017-10-08",
-   "span_days": 2,
-   "alarm_days": 1,
-   "used_kwh": 31870.0,
-   "expected_kwh": 21667.5,
-   "extra_kwh": 10202.5,
-   "extra_usd": 1087.5865
-  },
-  {
-   "building_id": "Bull_assembly_Beau",
-   "meter": "electricity",
-   "from_day": "2017-10-21",
-   "to_day": "2017-10-22",
-   "span_days": 2,
-   "alarm_days": 1,
-   "used_kwh": 27061.0,
-   "expected_kwh": 20494.5,
-   "extra_kwh": 6566.5,
-   "extra_usd": 699.9889
-  },
-  {
-   "building_id": "Bull_lodging_Caren",
-   "meter": "electricity",
-   "from_day": "2017-08-31",
-   "to_day": "2017-09-04",
-   "span_days": 5,
-   "alarm_days": 4,
-   "used_kwh": 16423.0,
-   "expected_kwh": 11370.0,
-   "extra_kwh": 5053.0,
-   "extra_usd": 538.6498
-  }
- ]
+  "electricity": 48,
+  "chilledwater": 93,
+  "heat": 126
+ }
 }

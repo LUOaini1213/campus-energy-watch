@@ -1,0 +1,66 @@
+{
+ "commit": "c38d3d6",
+ "chosen": "boosting",
+ "methods": {
+  "rule1": {
+   "options": {
+    "weeks": 4,
+    "width": 28,
+    "smooth": 1,
+    "hold": 2
+   },
+   "equal_recall": 0.232,
+   "carried_recall": 0.2832,
+   "carried_false_alarms": 0.4771
+  },
+  "rule2": {
+   "options": {
+    "weeks": 4,
+    "width": 28,
+    "smooth": 1,
+    "hold": 2
+   },
+   "equal_recall": 0.2669,
+   "carried_recall": 0.3354,
+   "carried_false_alarms": 0.373
+  },
+  "regression": {
+   "options": {
+    "width": 56,
+    "smooth": 1,
+    "hold": 2
+   },
+   "equal_recall": 0.2821,
+   "carried_recall": 0.3706,
+   "carried_false_alarms": 0.4243
+  },
+  "boosting": {
+   "options": {
+    "width": 28,
+    "smooth": 1,
+    "hold": 2
+   },
+   "equal_recall": 0.319,
+   "carried_recall": 0.3603,
+   "carried_false_alarms": 0.2907
+  }
+ },
+ "boosting_tried": [
+  {
+   "options": {
+    "width": 28,
+    "smooth": 1,
+    "hold": 2
+   },
+   "recall": 0.3856
+  },
+  {
+   "options": {
+    "width": 56,
+    "smooth": 1,
+    "hold": 2
+   },
+   "recall": 0.3801
+  }
+ ]
+}

@@ -31,9 +31,10 @@ def share(row, meter):
 
 
 def values():
-    hold, rank, first = load("holdout.json"), load("holdout_ranking.json"), load("first_step_ranking.json")
+    hold, rank, run1 = load("holdout.json"), load("holdout_ranking.json"), load("holdout_first_run.json")
+    first = rank["electricity_only"]
     tune, tune0, health, summary = load("tuning.json"), load("tuning_first_try.json"), load("data_health.json"), load("summary.json")
-    beau, efren = load("cases.json")["cases"]
+    efren, beau = load("cases.json")["cases"]
     q = str(config.BUDGET)
     M = hold["methods"]
     eq = {m: M[m]["equal"][q]["recall"] for m in M}
@@ -48,11 +49,18 @@ def values():
         "double_budget": 2 * config.BUDGET, "n_cases": num(hold["cases"]),
         "tree_recall": pct(eq["boosting"]["all"]["recall"]), "rule1_recall": pct(eq["rule1"]["all"]["recall"]),
         "tree_elec": pct(elec["boosting"]), "rule1_elec": pct(elec["rule1"]),
-        "tree_heat": pct(eq["boosting"]["by_meter"]["heat"]["recall"]),
+        "heat_best": pct(max(e["by_meter"]["heat"]["recall"] for e in eq.values())),
         "gap_tree": pp(gap["boosting"]["gap"]), "gap_tree_low": f"{gap['boosting']['low'] * 100:.1f}",
         "gap_tree_high": f"{gap['boosting']['high'] * 100:.1f}",
         "gap_rule2": pp(gap["rule2"]["gap"]), "gap_reg": pp(gap["regression"]["gap"]),
-        "reg_fa": f"{gap['regression']['realised_false_alarms']:.2f}",
+        "reg_fa": f"{gap['regression']['realised_false_alarms']:.2f}", "tree_fa": f"{gap['boosting']['realised_false_alarms']:.2f}",
+        "tree_fa_times": f"{gap['boosting']['realised_false_alarms'] / config.BUDGET:.1f}",
+        "r1_fa": f"{used['rule1']['false_alarms']['total']:.2f}", "quota": f"{config.BUDGET / 3:.2f}",
+        "r1_cool_times": f"{used['rule1']['false_alarms']['chilledwater'] / (config.BUDGET / 3):.1f}",
+        "gap_cool": pp(summary["tree_minus_rule1_by_meter"]["chilledwater"]["gap"]),
+        "run1_tree": pct(run1["methods"]["boosting"]["equal_recall"]),
+        "run1_tree_fa": f"{run1['methods']['boosting']['carried_false_alarms']:.2f}",
+        "tie_first": pp(abs(run1["boosting_tried"][0]["recall"] - run1["boosting_tried"][1]["recall"])),
         "gap_elec": pp(elec["gap"]), "gap_elec_low": f"{elec['low'] * 100:.1f}", "gap_elec_high": f"{elec['high'] * 100:.1f}",
         "first_rule1": pct(max(t["recall"] for t in tune0["methods"]["rule1"]["tried"])),
         "first_tree": pct(max(t["recall"] for t in tune0["methods"]["boosting"]["tried"])),
@@ -61,12 +69,15 @@ def values():
         "om_tree": pct(M["boosting"]["recall_when_window_in_one_month"]),
         "om_rule1": pct(M["rule1"]["recall_when_window_in_one_month"]),
         "fs_waste": pct(first["at5"]["waste"]), "fs_usage": pct(first["at5"]["usage"]), "rank_rounds": first["rounds"],
-        "fs_10": pct(summary["stepwise_electricity"]["by_size"]["0.1"], 0),
-        "fs_20": pct(summary["stepwise_electricity"]["by_size"]["0.2"], 0),
-        "fs_40": pct(summary["stepwise_electricity"]["by_size"]["0.4"], 0),
+        "fs_10": pct(summary["electricity_rule1"]["by_size"]["0.1"], 0),
+        "fs_20": pct(summary["electricity_rule1"]["by_size"]["0.2"], 0),
+        "fs_40": pct(summary["electricity_rule1"]["by_size"]["0.4"], 0),
         "r1_elec_fa": f"{used['rule1']['false_alarms']['electricity']:.2f}",
         "r1_heat_fa": f"{used['rule1']['false_alarms']['heat']:.2f}",
-        "events_per_week": f"{summary['events']['stepwise']['electricity'] / 122 * 7:.0f}",
+        "r1_elec_used": pct(used["rule1"]["recall"]["by_meter"]["electricity"]["recall"]),
+        "loose_fa": f"{M['rule1']['carried']['0.5']['false_alarms']['electricity']:.2f}",
+        "loose_recall": pct(M["rule1"]["carried"]["0.5"]["recall"]["by_meter"]["electricity"]["recall"]),
+        "events_per_week": f"{summary['events']['electricity'] / 122 * 7:.0f}",
         "down_days": len(health["days_all_electric_meters_down"]),
         "elec_med": f"{med['electricity']['kwh_per_sqm']:.0f}", "cool_med": f"{med['chilledwater']['kwh_per_sqm']:.0f}",
         "heat_med": f"{med['heat']['kwh_per_sqm']:.0f}",
@@ -75,6 +86,11 @@ def values():
         "change_med": pct(med["electricity"]["weather_adjusted_change"]),
         "holdout_runs": len(load("holdout_log.json")), "skipped": len(load("cases.json")["skipped_before_first"]),
     }
+    units = load("unit_check.json")
+    steam = [x["median_kwh_per_sqm"] for s, x in units["steam"].items() if s != "Bull"]
+    v.update({"steam_low": num(min(steam)), "steam_high": num(max(steam)),
+              "eagle_cool": f"{units['chilledwater']['Eagle']['median_kwh_per_sqm'] / 1e4:.1f}",
+              "best_20": pct(max(e["by_size"]["20%"]["recall"] for e in eq.values()))})
     w_all = [rank["money"]] + list(rank["price_checks"].values())
     for name, key in (("rank", "waste"), ("usage", "usage")):
         got = [x["at5"][key] for x in w_all]
@@ -95,7 +111,7 @@ def values():
     hour = lambda c, h: next(x for x in c["hours"] if x["hour_of_day"] == h and not x["off_day"])  # noqa: E731
     b_w, b_x = beau["which_meter"], beau["weather"]
     v.update({
-        "be_extra": num(beau["event"]["extra_kwh"]), "be_past": beau["history"]["past_days"],
+        "be_extra": num(beau["event"]["extra_kwh"]), "be_extra_w": num(share(b_x, "electricity")["extra_kwh"]), "be_past": beau["history"]["past_days"],
         "be_same": beau["history"]["past_days_as_high"],
         "be_every": round(beau["history"]["past_days"] / beau["history"]["past_days_as_high"]),
         "be_s1_e": pct(share(b_w, "electricity")["extra_share"], 0), "be_s1_c": pct(share(b_w, "chilledwater")["extra_share"], 0),
@@ -112,6 +128,7 @@ def values():
         "ef_nights": efren["first_last"]["nights"], "ef_usual": num(efren["first_last"]["usual_per_hour"]),
         "ef_high": num(efren["first_last"]["kwh_per_hour"]), "ef_rank": ef_eui["peer_rank"], "ef_peers": ef_eui["peers"],
         "ef_alarm_span": efren["event"]["span_days"],
+        "ef_alarm_to": " {} 月 {} 日".format(*map(int, efren["event"]["to_day"].split("-")[1:])),
         "ef_cool_share": pct(share(e_x, "chilledwater")["extra_share"], 0), "ef_cool_kwh": num(share(e_x, "chilledwater")["extra_kwh"]),
         "ef_cool_usd": num(share(e_x, "chilledwater")["extra_kwh"] * config.USD_PER_KWH["chilledwater"]),
         "ef_heat_times": f"{1 + share(e_x, 'heat')['extra_share']:.1f}",
@@ -137,20 +154,16 @@ def values():
                         for d in beau["days"]]},
         "ly": summary["slow_changes"][0]["monthly"],
         "recall": [{"name": config.METER_CN[k], "rows": [
-            [SHORT[m], round(eq[m]["by_meter"][k]["recall"], 4), m == {"electricity": "rule1", "chilledwater": "boosting"}.get(k)]
+            [SHORT[m], round(eq[m]["by_meter"][k]["recall"], 4), m == hold["chosen"]]
             for m in M]} for k in config.METERS],
         "cover": {k: first["curve"][k] for k in ("oracle", "waste", "usage", "random")},
     }
     compact = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))  # noqa: E731
     v["PAGE"] = compact(load("page_data.json"))
     v["EXTRA"] = compact(page_cases)
-    for name, key in (("mutation_check.json", "mut"), ("test_count.json", "tests")):
-        path = config.RESULTS / name
-        got = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-        if key == "mut":
-            v["mut_total"], v["mut_caught"] = got.get("total", "?"), got.get("caught", "?")
-        else:
-            v["n_tests"] = got.get("tests", "?")
+    path = config.RESULTS / "mutation_check.json"
+    got = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    v["mut_total"], v["mut_caught"], v["n_tests"] = (got.get(k, 0) for k in ("total", "caught", "tests"))
     return v
 
 
