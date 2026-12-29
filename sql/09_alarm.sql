@@ -1,5 +1,6 @@
 -- 9. 打分和报警。分数 =（今天的偏差 − 近 28 天偏差的中位数）÷ 离差；全天和夜间取大的。
 -- 连续两天都超过报警线才报，所以拿今天和昨天里小的那个去比。
+-- expected_use 是一个视图，指向规则一、规则二或树模型的预期值；换算法只换它，这条查询不动。
 CREATE OR REPLACE TABLE alarm AS
 WITH near AS (
     SELECT *, kwh - expected AS err,
@@ -7,7 +8,7 @@ WITH near AS (
            MAD(kwh - expected)    OVER last28 AS spread,
            MEDIAN(kwh)            OVER last28 AS usual,
            COUNT(kwh - expected)  OVER last28 AS n
-    FROM rule2
+    FROM expected_use
     WINDOW last28 AS (PARTITION BY building_id, meter, part
                       ORDER BY d ROWS BETWEEN 28 PRECEDING AND 1 PRECEDING)
 ),

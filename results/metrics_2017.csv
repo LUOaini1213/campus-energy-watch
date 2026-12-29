@@ -1,0 +1,229 @@
+building_id,usage,meter,sqm,kwh_per_sqm,peer_median,peer_rank,peers,night_share,weekend_ratio,plain_change,weather_adjusted_change,extra_kwh_vs_last_year,matched_days
+Bull_assembly_Amalia,Entertainment/public assembly,chilledwater,52377.0,493.1809,912.3809,11,11,0.8118,0.8964,-0.2188,-0.238,-7985246.98,354
+Bull_assembly_Amalia,Entertainment/public assembly,electricity,52377.0,86.0997,97.922,7,11,0.8649,0.8633,-0.1594,-0.1556,-793384.8425,350
+Bull_assembly_Amalia,Entertainment/public assembly,heat,52377.0,19.0638,19.4162,7,11,0.8445,0.9322,-0.097,-0.0826,-85213.437,354
+Bull_assembly_Beau,Entertainment/public assembly,chilledwater,46789.1,596.6068,912.3809,10,11,0.8674,1.0346,0.0182,-0.0027,-74461.1198,354
+Bull_assembly_Beau,Entertainment/public assembly,electricity,46789.1,97.922,97.922,6,11,0.8436,1.0242,-0.0052,-0.0004,-1545.5318,350
+Bull_assembly_Beau,Entertainment/public assembly,heat,46789.1,14.4129,19.4162,9,11,0.9495,1.1117,-0.0438,-0.0338,-20716.4639,337
+Bull_assembly_Brandon,Entertainment/public assembly,chilledwater,4140.1,1197.9081,912.3809,4,11,0.5374,0.974,-0.0774,-0.109,-602418.0592,354
+Bull_assembly_Brandon,Entertainment/public assembly,electricity,4140.1,150.9681,97.922,2,11,0.9023,0.9775,-0.1368,-0.1442,-100676.7529,349
+Bull_assembly_Brandon,Entertainment/public assembly,heat,4140.1,17.4622,19.4162,8,11,0.7024,1.0047,-0.0364,-0.0289,-1934.4967,354
+Bull_assembly_Dorethea,Entertainment/public assembly,chilledwater,3234.8,606.2293,912.3809,9,11,0.9154,0.9693,0.0541,0.0143,27288.1513,354
+Bull_assembly_Dorethea,Entertainment/public assembly,electricity,3234.8,49.4116,97.922,10,11,0.9353,0.8978,-0.1254,-0.1293,-22798.9532,350
+Bull_assembly_Dorethea,Entertainment/public assembly,heat,3234.8,11.214,19.4162,11,11,1.0457,1.029,-0.2166,-0.1996,-8657.1375,354
+Bull_assembly_Freddie,Entertainment/public assembly,chilledwater,21815.4,614.4545,912.3809,8,11,0.6656,0.8348,-0.3052,-0.3259,-6421676.4301,354
+Bull_assembly_Freddie,Entertainment/public assembly,electricity,21815.4,84.0544,97.922,8,11,0.8074,0.838,-0.1244,-0.1158,-231645.2344,350
+Bull_assembly_Freddie,Entertainment/public assembly,heat,21815.4,19.4162,19.4162,6,11,0.9606,1.0035,-0.1849,-0.1166,-52260.1374,354
+Bull_assembly_Gerri,Entertainment/public assembly,chilledwater,11079.8,769.1362,912.3809,7,11,0.7836,0.8579,-0.1438,-0.1519,-1512307.9021,354
+Bull_assembly_Gerri,Entertainment/public assembly,electricity,11079.8,111.4966,97.922,4,11,0.5953,0.8327,-0.1113,-0.1088,-145404.8351,350
+Bull_assembly_Gerri,Entertainment/public assembly,heat,11079.8,12.1946,19.4162,10,11,1.0622,1.0595,-0.5538,-0.5402,-146576.471,354
+Bull_assembly_Goldie,Entertainment/public assembly,chilledwater,4864.1,1213.336,912.3809,2,11,0.9385,0.9346,0.1147,0.0966,513476.5745,354
+Bull_assembly_Goldie,Entertainment/public assembly,electricity,4864.1,115.8616,97.922,3,11,0.8129,0.7602,0.2311,0.2285,101160.613,350
+Bull_assembly_Goldie,Entertainment/public assembly,heat,4864.1,45.3764,19.4162,2,11,1.0587,1.0237,0.0522,0.0858,16630.0981,354
+Bull_assembly_Lance,Entertainment/public assembly,chilledwater,24355.6,1316.2762,912.3809,1,11,0.8666,0.9405,-0.0179,-0.0362,-1190180.0883,354
+Bull_assembly_Lance,Entertainment/public assembly,electricity,24355.6,159.6638,97.922,1,11,0.9086,0.9406,-0.0011,-0.0003,-975.1627,350
+Bull_assembly_Lance,Entertainment/public assembly,heat,24355.6,36.2364,19.4162,4,11,1.0212,0.9504,0.1231,0.1548,113947.6985,354
+Bull_assembly_Lesa,Entertainment/public assembly,chilledwater,1892.6,912.3809,912.3809,6,11,0.3225,0.9944,-0.0013,-0.0297,-52323.0715,354
+Bull_assembly_Lesa,Entertainment/public assembly,electricity,1892.6,48.5819,97.922,11,11,0.6653,0.8855,-0.0393,-0.0475,-4418.7311,349
+Bull_assembly_Lesa,Entertainment/public assembly,heat,1892.6,21.6993,19.4162,5,11,0.95,0.9931,-0.0197,-0.0121,-479.7404,354
+Bull_assembly_Nathanial,Entertainment/public assembly,chilledwater,23436.5,964.4833,912.3809,5,11,0.8581,0.9713,-0.0686,-0.0794,-1922947.777,354
+Bull_assembly_Nathanial,Entertainment/public assembly,electricity,23436.5,82.0438,97.922,9,11,0.8128,0.8955,0.0285,0.0221,38928.886,341
+Bull_assembly_Nathanial,Entertainment/public assembly,heat,23436.5,39.3908,19.4162,3,11,1.0026,1.017,-0.0655,-0.0279,-25239.2289,354
+Bull_assembly_Vanessa,Entertainment/public assembly,chilledwater,12776.2,1207.0558,912.3809,3,11,0.9881,0.9895,0.0268,0.0108,162599.9925,354
+Bull_assembly_Vanessa,Entertainment/public assembly,electricity,12776.2,98.429,97.922,5,11,0.8284,0.9126,0.1313,0.1441,152242.1584,350
+Bull_assembly_Vanessa,Entertainment/public assembly,heat,12776.2,52.5416,19.4162,1,11,1.1254,1.0775,-0.0687,-0.0352,-22705.9368,354
+Bull_education_Arthur,Education,chilledwater,22083.2,520.9462,811.2917,42,48,0.5854,0.9717,-0.0005,-0.0226,-261536.6822,354
+Bull_education_Arthur,Education,electricity,22083.2,160.0874,91.7882,10,48,0.8692,0.9427,-0.0102,-0.0075,-25816.6661,350
+Bull_education_Arthur,Education,heat,22083.2,18.6135,18.8468,26,48,0.5814,1.0969,-0.1259,-0.1218,-53754.0055,354
+Bull_education_Barry,Education,chilledwater,18440.1,1791.4355,811.2917,4,48,0.9251,0.9655,-0.0892,-0.1231,-4613407.7919,354
+Bull_education_Barry,Education,electricity,18440.1,479.7422,91.7882,1,48,0.9614,0.9654,0.0279,0.032,260346.0403,347
+Bull_education_Barry,Education,heat,18440.1,41.8891,18.8468,7,48,1.0915,1.0825,-0.0567,-0.0416,-30927.445,354
+Bull_education_Brain,Education,chilledwater,21365.2,1130.7606,811.2917,13,48,0.9257,0.9489,-0.1099,-0.1338,-3690341.8719,354
+Bull_education_Brain,Education,electricity,21365.2,145.2498,91.7882,13,48,0.9204,0.8941,-0.1054,-0.1053,-349530.6936,349
+Bull_education_Brain,Education,heat,21365.2,19.6754,18.8468,22,48,1.1079,1.0498,0.0958,0.1492,50150.6314,354
+Bull_education_Brenda,Education,chilledwater,14652.9,929.7572,811.2917,15,48,0.9072,0.9237,0.1004,0.0812,1010866.5943,354
+Bull_education_Brenda,Education,electricity,14652.9,86.4598,91.7882,27,48,0.8857,0.8706,-0.0294,-0.0275,-34377.2683,349
+Bull_education_Brenda,Education,heat,14652.9,20.6289,18.8468,20,48,1.0094,0.9815,-0.0409,0.0084,2322.0399,354
+Bull_education_Bryon,Education,chilledwater,4723.7,497.7585,811.2917,45,48,0.7345,0.8718,-0.0313,-0.0609,-151708.6224,354
+Bull_education_Bryon,Education,electricity,4723.7,64.8304,91.7882,46,48,0.7439,0.7679,-0.0238,-0.0228,-6855.0469,350
+Bull_education_Bryon,Education,heat,4723.7,0.5915,18.8468,48,48,0.7917,0.7735,0.4684,0.5136,928.1861,353
+Bull_education_Carl,Education,chilledwater,25622.0,1337.4872,811.2917,9,48,0.9253,0.9764,-0.109,-0.1261,-4879984.4477,354
+Bull_education_Carl,Education,electricity,25622.0,218.1305,91.7882,5,48,0.9497,0.9382,0.0305,0.0296,154315.8599,350
+Bull_education_Carl,Education,heat,25622.0,38.3735,18.8468,10,48,1.1308,1.0983,-0.1727,-0.1622,-167913.3176,354
+Bull_education_Dan,Education,chilledwater,11941.4,1286.5442,811.2917,10,48,0.9514,0.9581,-0.0918,-0.1096,-1864151.7707,354
+Bull_education_Dan,Education,electricity,11941.4,128.5071,91.7882,16,48,0.9179,0.8967,-0.0178,-0.0181,-27170.4753,350
+Bull_education_Dan,Education,heat,11941.4,51.8554,18.8468,4,48,1.0325,1.0456,-0.0741,-0.0983,-63680.0248,352
+Bull_education_Dania,Education,chilledwater,5215.3,802.904,811.2917,26,48,0.9159,0.9596,0.0771,0.0554,218182.3943,354
+Bull_education_Dania,Education,electricity,5215.3,65.4587,91.7882,45,48,0.8581,0.8307,-0.098,-0.0971,-35334.5311,350
+Bull_education_Dania,Education,heat,5215.3,18.6599,18.8468,25,48,1.1078,1.115,0.1958,0.3967,25173.4007,354
+Bull_education_Dora,Education,chilledwater,15672.4,506.0294,811.2917,43,48,0.609,0.8167,0.0316,0.0034,26743.993,354
+Bull_education_Dora,Education,electricity,15672.4,66.7285,91.7882,43,48,0.6394,0.7904,0.0906,0.0925,84955.2367,348
+Bull_education_Dora,Education,heat,15672.4,9.6792,18.8468,39,48,0.696,1.0592,-0.1576,-0.1192,-19246.4938,354
+Bull_education_Dottie,Education,chilledwater,39822.6,2628.1051,811.2917,1,48,0.9472,0.9793,-0.0279,-0.0546,-5991746.1412,354
+Bull_education_Dottie,Education,electricity,39822.6,273.0716,91.7882,3,48,0.9408,0.9619,-0.113,-0.1127,-1285910.0886,339
+Bull_education_Dottie,Education,heat,39822.6,64.0298,18.8468,3,48,1.0376,1.0033,-0.0395,0.0003,816.1287,354
+Bull_education_Elva,Education,chilledwater,5631.9,831.2065,811.2917,20,48,0.8352,0.9639,0.0056,-0.0184,-86846.4065,354
+Bull_education_Elva,Education,electricity,5631.9,90.1473,91.7882,25,48,0.8861,0.8829,-0.0358,-0.038,-19284.2552,350
+Bull_education_Elva,Education,heat,5631.9,20.6899,18.8468,19,48,0.8317,1.0952,0.0135,0.0579,5836.7326,354
+Bull_education_Fabiola,Education,chilledwater,10370.1,855.6462,811.2917,19,48,0.5056,0.8285,-0.0717,-0.0959,-932889.0548,354
+Bull_education_Fabiola,Education,electricity,10370.1,157.4493,91.7882,11,48,0.7255,0.7796,0.0056,0.0083,12943.3903,350
+Bull_education_Fabiola,Education,heat,10370.1,9.3209,18.8468,40,48,0.7651,0.9488,-0.0385,0.0831,6366.4969,354
+Bull_education_Genie,Education,chilledwater,13675.8,819.9944,811.2917,23,48,0.7305,0.9112,-0.016,-0.0434,-506299.9671,354
+Bull_education_Genie,Education,electricity,13675.8,79.3694,91.7882,32,48,0.7542,0.7964,-0.0148,-0.0131,-13824.6378,350
+Bull_education_Genie,Education,heat,13675.8,6.9071,18.8468,43,48,1.0767,1.2545,-0.2545,-0.2211,-23051.345,354
+Bull_education_Gregory,Education,chilledwater,17333.1,342.7069,811.2917,47,48,0.9088,0.9375,0.0393,0.018,103786.4199,354
+Bull_education_Gregory,Education,electricity,17333.1,36.5578,91.7882,47,48,0.8101,0.6873,-0.0123,-0.0148,-9176.9434,349
+Bull_education_Gregory,Education,heat,17333.1,4.738,18.8468,45,48,1.0749,1.0483,-0.7322,-0.7423,-210623.9985,354
+Bull_education_Hayley,Education,chilledwater,17997.4,635.9627,811.2917,35,48,0.8387,0.9643,0.0538,0.0185,206602.7347,354
+Bull_education_Hayley,Education,electricity,17997.4,83.3124,91.7882,29,48,0.9149,0.906,0.022,0.0247,34732.0291,350
+Bull_education_Hayley,Education,heat,17997.4,10.3798,18.8468,38,48,0.9674,1.0521,-0.1112,-0.0715,-12732.3734,354
+Bull_education_Jae,Education,chilledwater,16463.9,1508.7521,811.2917,7,48,0.9321,0.9771,0.0333,-0.0044,-109593.9812,354
+Bull_education_Jae,Education,electricity,16463.9,277.2132,91.7882,2,48,0.9521,0.9379,-0.0383,-0.0379,-172668.937,350
+Bull_education_Jae,Education,heat,16463.9,21.1142,18.8468,17,48,1.0623,1.0769,-0.0212,-0.036,-12148.5928,354
+Bull_education_Joseph,Education,chilledwater,15519.9,792.0657,811.2917,27,48,0.781,0.9359,0.1135,0.1183,1282997.2086,354
+Bull_education_Joseph,Education,electricity,15519.9,66.938,91.7882,42,48,0.7227,0.7861,-0.0293,-0.0234,-23995.0854,350
+Bull_education_Joseph,Education,heat,15519.9,17.9419,18.8468,27,48,0.9952,1.0452,-0.1046,-0.0785,-22288.7326,354
+Bull_education_Juan,Education,chilledwater,26212.8,904.8371,811.2917,16,48,0.7525,0.9484,0.203,0.1753,3501364.0958,354
+Bull_education_Juan,Education,electricity,26212.8,75.7926,91.7882,36,48,0.7546,0.7898,0.081,0.0842,148048.3617,349
+Bull_education_Juan,Education,heat,26212.8,12.8188,18.8468,35,48,0.948,1.0708,-0.2115,-0.117,-42014.3274,354
+Bull_education_Kendra,Education,chilledwater,16640.3,2073.2937,811.2917,3,48,0.866,0.923,0.0166,0.0049,167267.9705,354
+Bull_education_Kendra,Education,electricity,16640.3,247.5603,91.7882,4,48,0.7738,0.8145,0.0137,0.0186,72284.2048,350
+Bull_education_Kendra,Education,heat,16640.3,39.7721,18.8468,8,48,0.7099,0.9164,0.2847,0.3091,147667.8984,354
+Bull_education_Krista,Education,chilledwater,22263.1,883.0663,811.2917,17,48,0.616,0.947,-0.0393,-0.0595,-1224369.7178,354
+Bull_education_Krista,Education,electricity,22263.1,105.6196,91.7882,19,48,0.6952,0.8611,-0.1211,-0.1223,-315016.5946,350
+Bull_education_Krista,Education,heat,22263.1,19.0338,18.8468,24,48,0.8753,1.1103,-0.1862,-0.1657,-75878.0979,354
+Bull_education_Kristal,Education,chilledwater,18853.5,1645.9327,811.2917,6,48,0.8695,0.9777,-0.0754,-0.1076,-3711811.2966,354
+Bull_education_Kristal,Education,electricity,18853.5,187.6597,91.7882,7,48,0.9167,0.9192,-0.0183,-0.0172,-59548.2366,350
+Bull_education_Kristal,Education,heat,18853.5,42.9215,18.8468,6,48,0.8135,1.0823,-0.1389,-0.1328,-115301.4514,354
+Bull_education_Lenny,Education,chilledwater,4294.9,660.521,811.2917,33,48,0.6053,0.8825,0.1024,0.0713,186990.2978,354
+Bull_education_Lenny,Education,electricity,4294.9,71.8899,91.7882,38,48,0.8713,0.8692,-0.0245,-0.025,-7609.5615,350
+Bull_education_Lenny,Education,heat,4294.9,30.9265,18.8468,12,48,0.9404,0.9638,0.3362,0.416,36616.6435,354
+Bull_education_Linnie,Education,chilledwater,14307.0,1131.899,811.2917,12,48,0.6942,0.7538,0.0072,-0.0205,-335735.1973,354
+Bull_education_Linnie,Education,electricity,14307.0,116.8219,91.7882,18,48,0.7233,0.683,-0.0399,-0.0374,-62781.7272,350
+Bull_education_Linnie,Education,heat,14307.0,16.584,18.8468,29,48,0.8036,0.9071,-0.0476,-0.0463,-11044.749,354
+Bull_education_Luke,Education,chilledwater,15458.6,1485.3362,811.2917,8,48,0.9415,0.9602,0.0145,-0.0049,-110985.413,354
+Bull_education_Luke,Education,electricity,15458.6,165.5522,91.7882,9,48,0.82,0.8061,-0.0504,-0.0454,-117190.74,350
+Bull_education_Luke,Education,heat,15458.6,48.711,18.8468,5,48,1.0361,1.0121,0.059,0.0696,46835.1201,354
+Bull_education_Lydia,Education,chilledwater,11712.9,667.8627,811.2917,32,48,0.8579,0.9118,-0.104,-0.1176,-1028894.7918,354
+Bull_education_Lydia,Education,electricity,11712.9,89.8393,91.7882,26,48,0.8699,0.8635,0.3469,0.3483,245837.8889,330
+Bull_education_Lydia,Education,heat,11712.9,13.4244,18.8468,34,48,0.617,1.0306,-0.1638,-0.1312,-22525.7547,354
+Bull_education_Lyn,Education,chilledwater,2418.5,504.0379,811.2917,44,48,0.1629,0.8459,0.0237,-0.0139,-17012.3147,354
+Bull_education_Lyn,Education,electricity,2418.5,93.4291,91.7882,24,48,0.7234,0.8541,0.03,0.0319,6708.3902,349
+Bull_education_Lyn,Education,heat,2418.5,12.7609,18.8468,36,48,0.9558,1.0704,-0.0775,-0.0132,-367.9191,354
+Bull_education_Magaret,Education,chilledwater,7954.6,824.5051,811.2917,21,48,0.7622,0.9003,-0.0696,-0.0861,-615059.6659,354
+Bull_education_Magaret,Education,electricity,7954.6,81.4518,91.7882,30,48,0.7287,0.7445,0.0694,0.0713,41671.9693,350
+Bull_education_Magaret,Education,heat,7954.6,15.5823,18.8468,31,48,1.0245,1.0277,-0.3014,-0.2802,-44599.3769,354
+Bull_education_Mario,Education,chilledwater,8477.8,674.1632,811.2917,31,48,0.6559,0.7867,-0.1507,-0.1782,-1232819.3602,354
+Bull_education_Mario,Education,electricity,8477.8,105.5132,91.7882,20,48,0.6817,0.7162,-0.0284,-0.0264,-23332.0591,350
+Bull_education_Mario,Education,heat,8477.8,22.7465,18.8468,15,48,1.0331,0.9965,-0.1946,-0.1319,-25738.1591,354
+Bull_education_Mervin,Education,chilledwater,20255.1,610.079,811.2917,39,48,0.9038,0.9709,-0.1555,-0.1652,-2414700.7553,354
+Bull_education_Mervin,Education,electricity,20255.1,79.16,91.7882,33,48,0.854,0.9148,-0.0374,-0.0344,-54874.4271,350
+Bull_education_Mervin,Education,heat,20255.1,39.3819,18.8468,9,48,1.0742,1.0183,0.0792,0.1148,75989.5439,354
+Bull_education_Miquel,Education,chilledwater,22820.4,719.0776,811.2917,30,48,0.6847,0.9333,0.0272,-0.0084,-134595.9089,347
+Bull_education_Miquel,Education,electricity,22820.4,97.2881,91.7882,22,48,0.7232,0.8267,-0.0315,-0.0263,-57666.2283,350
+Bull_education_Miquel,Education,heat,22820.4,12.67,18.8468,37,48,1.0405,1.0935,0.3572,0.4545,83538.6186,354
+Bull_education_Miranda,Education,chilledwater,10008.4,223.6942,811.2917,48,48,0.8752,0.9029,-0.1905,-0.212,-595245.3779,354
+Bull_education_Miranda,Education,electricity,10008.4,141.6668,91.7882,14,48,0.9051,0.9097,-0.0601,-0.0609,-88350.0363,350
+Bull_education_Miranda,Education,heat,10008.4,64.0798,18.8468,2,48,1.0349,0.9924,0.2384,0.2502,123570.1295,354
+Bull_education_Myra,Education,chilledwater,5527.5,759.4903,811.2917,28,48,0.6976,0.9188,-0.1851,-0.2106,-1112338.7485,354
+Bull_education_Myra,Education,electricity,5527.5,76.0896,91.7882,34,48,0.7033,0.7945,-0.0012,0.0084,3371.7672,350
+Bull_education_Myra,Education,heat,5527.5,2.4738,18.8468,46,48,0.8825,0.9356,-0.1632,-0.1386,-2118.3371,354
+Bull_education_Nichole,Education,chilledwater,19058.2,636.8828,811.2917,34,48,0.7684,0.8308,-0.0663,-0.0908,-1201015.9652,354
+Bull_education_Nichole,Education,electricity,19058.2,93.4841,91.7882,23,48,0.8286,0.7727,0.0374,0.0385,63598.0411,350
+Bull_education_Nichole,Education,heat,19058.2,7.7249,18.8468,42,48,1.006,1.0569,-0.2672,-0.245,-41537.4913,354
+Bull_education_Nina,Education,chilledwater,12131.0,1762.6206,811.2917,5,48,0.9379,0.9618,-0.0348,-0.0603,-1364459.361,354
+Bull_education_Nina,Education,electricity,12131.0,183.4807,91.7882,8,48,0.9168,0.8854,0.0308,0.0351,72529.008,350
+Bull_education_Nina,Education,heat,12131.0,32.5501,18.8468,11,48,1.0434,1.0192,-0.0119,0.0254,9149.5467,354
+Bull_education_Olive,Education,chilledwater,5370.8,725.9451,811.2917,29,48,0.6284,0.8393,0.007,-0.0205,-80872.2831,354
+Bull_education_Olive,Education,electricity,5370.8,122.381,91.7882,17,48,0.6642,0.7283,0.2593,0.2545,127720.8734,350
+Bull_education_Olive,Education,heat,5370.8,13.515,18.8468,33,48,1.0772,1.1374,-0.2985,-0.2966,-26050.0507,354
+Bull_education_Pablo,Education,chilledwater,4810.3,625.7113,811.2917,37,48,0.7189,0.8442,0.0228,0.0018,5250.1053,354
+Bull_education_Pablo,Education,electricity,4810.3,72.0795,91.7882,37,48,0.6821,0.7382,0.0751,0.0812,25046.2875,350
+Bull_education_Pablo,Education,heat,4810.3,15.0486,18.8468,32,48,0.134,0.8015,-0.0365,-0.0003,-21.1745,354
+Bull_education_Pamela,Education,chilledwater,20904.5,631.6271,811.2917,36,48,0.5697,0.8566,0.0968,0.074,897065.0776,354
+Bull_education_Pamela,Education,electricity,20904.5,75.8637,91.7882,35,48,0.7642,0.8425,0.0374,0.0402,58967.966,350
+Bull_education_Pamela,Education,heat,20904.5,16.1161,18.8468,30,48,0.6287,0.9715,0.1709,0.2269,57093.7303,354
+Bull_education_Patrina,Education,chilledwater,5054.4,550.5081,811.2917,40,48,0.6467,0.8959,0.0063,-0.0333,-95060.953,354
+Bull_education_Patrina,Education,electricity,5054.4,32.4545,91.7882,48,48,0.7357,0.8645,0.0456,0.0486,7324.286,350
+Bull_education_Patrina,Education,heat,5054.4,21.3946,18.8468,16,48,0.8534,0.971,-0.1092,-0.1127,-12997.8614,354
+Bull_education_Racheal,Education,chilledwater,36560.1,974.5176,811.2917,14,48,0.8749,0.9463,0.003,-0.0256,-925467.768,354
+Bull_education_Racheal,Education,electricity,36560.1,138.2407,91.7882,15,48,0.8655,0.8443,-0.0222,-0.0233,-115990.5288,350
+Bull_education_Racheal,Education,heat,36560.1,20.4646,18.8468,21,48,1.0852,1.0721,0.0895,0.1708,98853.1523,354
+Bull_education_Reina,Education,chilledwater,9434.8,869.9498,811.2917,18,48,0.7789,0.8923,-0.0572,-0.0644,-555187.965,354
+Bull_education_Reina,Education,electricity,9434.8,79.4245,91.7882,31,48,0.7904,0.823,0.1473,0.154,96406.0571,350
+Bull_education_Reina,Education,heat,9434.8,26.4291,18.8468,13,48,1.0278,1.101,-0.1589,-0.1395,-37611.8704,354
+Bull_education_Reynaldo,Education,chilledwater,4384.2,621.2312,811.2917,38,48,0.9704,0.9864,0.0045,-0.0236,-64892.6036,354
+Bull_education_Reynaldo,Education,electricity,4384.2,68.2037,91.7882,40,48,0.8166,0.8414,0.1165,0.1382,34718.6194,350
+Bull_education_Reynaldo,Education,heat,4384.2,1.9908,18.8468,47,48,1.0198,1.0241,0.0555,0.0409,316.0445,354
+Bull_education_Roland,Education,chilledwater,20071.7,816.9184,811.2917,24,48,0.7191,0.964,-0.0206,-0.0584,-1010689.2236,354
+Bull_education_Roland,Education,electricity,20071.7,102.9435,91.7882,21,48,0.6876,0.8761,0.0228,0.0237,46028.2321,350
+Bull_education_Roland,Education,heat,20071.7,8.8946,18.8468,41,48,1.0274,1.1529,-0.0579,0.0067,1014.8968,354
+Bull_education_Roseann,Education,chilledwater,10241.2,2126.3912,811.2917,2,48,0.9449,0.9898,-0.1193,-0.1553,-3977822.0821,354
+Bull_education_Roseann,Education,electricity,10241.2,215.3723,91.7882,6,48,0.9385,0.9519,0.0044,0.0092,19196.9552,348
+Bull_education_Roseann,Education,heat,10241.2,90.6532,18.8468,1,48,0.9532,0.8916,-0.0417,-0.0447,-40755.648,354
+Bull_education_Sebastian,Education,chilledwater,5117.7,805.665,811.2917,25,48,0.7637,0.8739,-0.0716,-0.0847,-375588.8423,354
+Bull_education_Sebastian,Education,electricity,5117.7,65.8177,91.7882,44,48,0.7035,0.7428,0.0016,0.0036,1154.2731,350
+Bull_education_Sebastian,Education,heat,5117.7,19.0476,18.8468,23,48,0.9197,0.9904,0.1468,0.154,12161.2293,354
+Bull_education_Stewart,Education,chilledwater,7212.2,1276.4429,811.2917,11,48,0.9158,0.961,0.156,0.1163,950683.8957,354
+Bull_education_Stewart,Education,electricity,7212.2,146.7965,91.7882,12,48,0.9096,0.8992,-0.0744,-0.0747,-82382.9954,350
+Bull_education_Stewart,Education,heat,7212.2,16.598,18.8468,28,48,1.1234,0.9859,0.1721,0.3218,27578.0062,354
+Bull_education_Tracey,Education,chilledwater,24014.6,539.5963,811.2917,41,48,0.7395,0.882,0.11,0.0897,1053679.4239,354
+Bull_education_Tracey,Education,electricity,24014.6,68.7859,91.7882,39,48,0.7749,0.7529,-0.0047,-0.0043,-6801.5965,350
+Bull_education_Tracey,Education,heat,24014.6,23.8891,18.8468,14,48,0.8592,0.8835,-0.2835,-0.2304,-160425.3547,354
+Bull_education_Venita,Education,chilledwater,4882.9,495.5782,811.2917,46,48,0.6857,0.9306,0.0206,-0.0113,-27562.1501,354
+Bull_education_Venita,Education,electricity,4882.9,68.0474,91.7882,41,48,0.8317,0.8364,-0.0129,-0.0097,-3135.9926,350
+Bull_education_Venita,Education,heat,4882.9,4.9127,18.8468,44,48,0.6775,1.0132,-0.2407,-0.2588,-7673.4219,354
+Bull_education_Violeta,Education,chilledwater,10330.3,823.1875,811.2917,22,48,0.7249,0.7536,0.1807,0.1674,1206312.8752,354
+Bull_education_Violeta,Education,electricity,10330.3,85.7761,91.7882,28,48,0.7342,0.6299,-0.4099,-0.3812,-518796.9679,347
+Bull_education_Violeta,Education,heat,10330.3,20.9219,18.8468,18,48,1.0351,0.9786,0.018,0.0859,14675.8303,354
+Bull_lodging_Caren,Lodging/residential,chilledwater,16509.6,651.741,852.912,8,9,0.9821,0.9763,-0.1107,-0.1271,-1551112.5084,354
+Bull_lodging_Caren,Lodging/residential,electricity,16509.6,67.2402,81.6749,9,9,0.968,1.0012,-0.1944,-0.1892,-248983.3468,349
+Bull_lodging_Caren,Lodging/residential,heat,16509.6,19.6075,24.1211,8,9,0.9839,0.9786,-0.016,0.0038,1178.5596,354
+Bull_lodging_Carie,Lodging/residential,chilledwater,3683.5,1060.5474,852.912,3,9,0.9464,0.9792,-0.0284,-0.0597,-246760.769,354
+Bull_lodging_Carie,Lodging/residential,electricity,3683.5,131.624,81.6749,2,9,0.99,1.0158,0.0054,0.0125,5782.4867,350
+Bull_lodging_Carie,Lodging/residential,heat,3683.5,27.024,24.1211,3,9,1.0496,0.9754,-0.3252,-0.3293,-46259.1511,354
+Bull_lodging_Dave,Lodging/residential,chilledwater,21733.4,1511.1189,852.912,1,9,0.9233,0.9776,0.0992,0.0754,2280297.8087,354
+Bull_lodging_Dave,Lodging/residential,electricity,21733.4,131.7617,81.6749,1,9,0.875,0.9337,-0.0024,0.0072,19836.8823,350
+Bull_lodging_Dave,Lodging/residential,heat,21733.4,33.1116,24.1211,2,9,0.9735,0.9654,0.4812,0.5295,231699.9689,354
+Bull_lodging_Hugo,Lodging/residential,chilledwater,8062.7,852.912,852.912,5,9,0.9645,0.9927,0.0676,0.0472,307232.8433,354
+Bull_lodging_Hugo,Lodging/residential,electricity,8062.7,77.6766,81.6749,7,9,0.98,1.0156,-0.0063,-0.001,-632.5064,350
+Bull_lodging_Hugo,Lodging/residential,heat,8062.7,26.5595,24.1211,4,9,1.0139,0.9926,0.1241,0.1685,29354.9187,354
+Bull_lodging_Jeremiah,Lodging/residential,chilledwater,5326.5,1465.7681,852.912,2,9,0.8897,0.8801,0.0272,0.0096,73021.5452,354
+Bull_lodging_Jeremiah,Lodging/residential,electricity,5326.5,98.9918,81.6749,4,9,0.7899,0.7821,0.0383,0.0538,25965.8122,350
+Bull_lodging_Jeremiah,Lodging/residential,heat,5326.5,53.6661,24.1211,1,9,0.9834,0.9721,-0.1057,-0.1125,-34521.0755,352
+Bull_lodging_Lettie,Lodging/residential,chilledwater,3683.4,622.9893,852.912,9,9,0.9883,0.9905,0.0128,-0.0138,-31967.7267,354
+Bull_lodging_Lettie,Lodging/residential,electricity,3683.4,81.6749,81.6749,5,9,1.0242,0.9712,-0.0028,0.0087,2499.2179,350
+Bull_lodging_Lettie,Lodging/residential,heat,3683.4,23.6675,24.1211,6,9,1.0075,1.0005,-0.0332,-0.0219,-1848.5405,354
+Bull_lodging_Melissa,Lodging/residential,chilledwater,27992.3,754.0772,852.912,6,9,0.955,0.9633,0.0131,-0.0161,-342344.9672,354
+Bull_lodging_Melissa,Lodging/residential,electricity,27992.3,80.3777,81.6749,6,9,0.9206,0.9602,0.0421,0.0486,100600.0829,350
+Bull_lodging_Melissa,Lodging/residential,heat,27992.3,18.8917,24.1211,9,9,1.0011,0.9775,0.0565,0.0839,38417.4931,354
+Bull_lodging_Perry,Lodging/residential,chilledwater,6480.4,681.8876,852.912,7,9,0.9508,0.9851,-0.0166,-0.0456,-209393.206,354
+Bull_lodging_Perry,Lodging/residential,electricity,6480.4,71.2793,81.6749,8,9,0.9898,1.0189,-0.0069,0.004,1771.4017,350
+Bull_lodging_Perry,Lodging/residential,heat,6480.4,20.6697,24.1211,7,9,1.0888,1.0261,-0.0293,0.0027,332.6079,354
+Bull_lodging_Travis,Lodging/residential,chilledwater,69275.1,1008.8262,852.912,4,9,0.9954,0.9872,0.0765,0.0699,4486581.5099,354
+Bull_lodging_Travis,Lodging/residential,electricity,69275.1,102.82,81.6749,3,9,0.9811,0.994,-0.0603,-0.0551,-397613.0879,348
+Bull_lodging_Travis,Lodging/residential,heat,69275.1,24.1211,24.1211,5,9,1.012,1.0091,-0.1658,-0.1426,-257514.6626,354
+Bull_office_Chantel,Office,chilledwater,9654.9,1082.5853,776.0527,2,6,0.9283,0.9447,0.045,0.0255,256488.2481,354
+Bull_office_Chantel,Office,electricity,9654.9,143.2057,78.0979,1,6,0.8751,0.9126,0.1767,0.1813,203170.4738,348
+Bull_office_Chantel,Office,heat,9654.9,28.0163,23.7393,3,6,0.9157,0.8977,-0.1986,-0.18,-56627.8148,354
+Bull_office_Debbie,Office,chilledwater,4782.9,863.1073,776.0527,3,6,0.881,0.9366,-0.0125,-0.0418,-178021.7193,354
+Bull_office_Debbie,Office,electricity,4782.9,54.1015,78.0979,6,6,0.7039,0.6809,0.0037,0.0074,1836.4268,350
+Bull_office_Debbie,Office,heat,4782.9,33.2937,23.7393,1,6,1.0955,1.0807,-0.0175,0.001,141.4431,354
+Bull_office_Efren,Office,chilledwater,8005.2,611.9422,776.0527,6,6,0.3845,0.6447,0.1439,0.1031,456211.0119,354
+Bull_office_Efren,Office,electricity,8005.2,54.2797,78.0979,5,6,0.6206,0.6206,-0.024,-0.0215,-9239.1848,350
+Bull_office_Efren,Office,heat,8005.2,18.2139,23.7393,5,6,0.5924,0.6948,0.4105,0.5168,47202.2387,354
+Bull_office_Myron,Office,chilledwater,5583.1,1182.8421,776.0527,1,6,0.411,0.9006,-0.0316,-0.0549,-381116.705,354
+Bull_office_Myron,Office,electricity,5583.1,103.3887,78.0979,2,6,0.7,0.8771,0.0722,0.0714,36532.3215,346
+Bull_office_Myron,Office,heat,5583.1,19.4624,23.7393,4,6,0.85,1.0039,0.1528,0.2167,18210.1377,354
+Bull_office_Rob,Office,chilledwater,30885.3,688.9982,776.0527,4,6,0.7448,0.9078,-0.1032,-0.1063,-2500961.7734,354
+Bull_office_Rob,Office,electricity,30885.3,77.381,78.0979,4,6,0.7605,0.7471,-0.0118,-0.01,-23248.6837,350
+Bull_office_Rob,Office,heat,30885.3,29.1825,23.7393,2,6,0.9766,1.0496,0.0588,0.0902,70753.811,354
+Bull_office_Yvonne,Office,chilledwater,18019.5,657.6304,776.0527,5,6,0.7778,0.9287,0.0974,0.0483,531024.337,350
+Bull_office_Yvonne,Office,electricity,18019.5,78.8148,78.0979,3,6,0.7387,0.7508,-0.0392,-0.0368,-52188.0638,350
+Bull_office_Yvonne,Office,heat,18019.5,15.7412,23.7393,6,6,0.8583,1.0754,0.7066,0.7661,114452.2481,354
+Bull_public_Hyun,Public services,chilledwater,45791.7,665.4175,614.9353,1,2,0.9121,0.9119,-0.0574,-0.0748,-2441142.4979,354
+Bull_public_Hyun,Public services,electricity,45791.7,85.9245,71.047,1,2,0.9476,0.9327,0.017,0.0133,49642.5538,350
+Bull_public_Hyun,Public services,heat,45791.7,11.4544,15.1239,2,2,1.0068,1.0066,-0.1032,-0.0758,-40694.475,354
+Bull_public_Jefferson,Public services,chilledwater,6015.4,564.4532,614.9353,2,2,0.9923,0.9739,-0.0454,-0.0551,-194385.8932,354
+Bull_public_Jefferson,Public services,electricity,6015.4,56.1695,71.047,2,2,0.8247,0.7497,0.0001,0.0038,1216.7249,350
+Bull_public_Jefferson,Public services,heat,6015.4,18.7934,15.1239,1,2,1.1424,1.0168,-0.0438,-0.0042,-446.3668,354

@@ -1,0 +1,551 @@
+{
+ "tree_minus_rule1_by_meter": {
+  "electricity": {
+   "boosting": 0.5586622807017544,
+   "rule1": 0.549890350877193,
+   "gap": 0.008771929824561403,
+   "low": -0.010416666666666666,
+   "high": 0.026877741228070164
+  },
+  "chilledwater": {
+   "boosting": 0.37225877192982454,
+   "rule1": 0.1299342105263158,
+   "gap": 0.24232456140350878,
+   "low": 0.21271929824561403,
+   "high": 0.2730263157894737
+  },
+  "heat": {
+   "boosting": 0.022222222222222223,
+   "rule1": 0.013333333333333334,
+   "gap": 0.008888888888888889,
+   "low": -0.0011111111111111111,
+   "high": 0.020555555555555556
+  }
+ },
+ "stepwise_electricity": {
+  "recall": {
+   "boosting": 0.6085526315789473,
+   "rule1": 0.5466008771929824,
+   "gap": 0.06195175438596491,
+   "low": 0.04276315789473684,
+   "high": 0.08168859649122807
+  },
+  "by_size": {
+   "0.1": 0.23026315789473684,
+   "0.2": 0.600328947368421,
+   "0.4": 0.8092105263157895
+  }
+ },
+ "medians_2017": {
+  "electricity": {
+   "kwh_per_sqm": 88.14952353398049,
+   "night_share": 0.8265530366372924,
+   "weekend_ratio": 0.863422601448082,
+   "weather_adjusted_change": -0.0006991298378159483
+  },
+  "chilledwater": {
+   "kwh_per_sqm": 811.291679541345,
+   "night_share": 0.8580181701232996,
+   "weekend_ratio": 0.9389995457735101,
+   "weather_adjusted_change": -0.027653328937926602
+  },
+  "heat": {
+   "kwh_per_sqm": 19.534939348262178,
+   "night_share": 1.0042992315731585,
+   "weekend_ratio": 1.0169189408422237,
+   "weather_adjusted_change": -0.02488994367289904
+  }
+ },
+ "campus_change": {
+  "electricity": {
+   "plain": -0.0036037927103715105,
+   "weather_adjusted_total": -0.0230548746288769
+  },
+  "chilledwater": {
+   "plain": -0.011476918307504103,
+   "weather_adjusted_total": -0.04715044609670483
+  },
+  "heat": {
+   "plain": -0.03024661178880071,
+   "weather_adjusted_total": -0.019851390501198996
+  }
+ },
+ "odd_area_or_unit": [
+  "Bull_education_Bryon/heat"
+ ],
+ "night_share_top": [
+  {
+   "building": "Bull_lodging_Lettie",
+   "night_share": 1.024
+  },
+  {
+   "building": "Bull_lodging_Carie",
+   "night_share": 0.99
+  },
+  {
+   "building": "Bull_lodging_Perry",
+   "night_share": 0.99
+  },
+  {
+   "building": "Bull_lodging_Travis",
+   "night_share": 0.981
+  },
+  {
+   "building": "Bull_lodging_Hugo",
+   "night_share": 0.98
+  }
+ ],
+ "slow_changes": [
+  {
+   "building": "Bull_education_Lydia",
+   "usage": "教学",
+   "change": 0.3483,
+   "extra_kwh": 245838,
+   "extra_usd": 26206,
+   "jump_month": "2017-04",
+   "before": 2276,
+   "after": 3143,
+   "night_before": 82,
+   "night_after": 113,
+   "alarm_first": "2017-03-31",
+   "alarm_last": "2017-04-12",
+   "alarm_days": 13,
+   "monthly": [
+    [
+     "2016-01",
+     1987
+    ],
+    [
+     "2016-02",
+     2175
+    ],
+    [
+     "2016-03",
+     2116
+    ],
+    [
+     "2016-04",
+     2141
+    ],
+    [
+     "2016-05",
+     2085
+    ],
+    [
+     "2016-06",
+     2077
+    ],
+    [
+     "2016-07",
+     2117
+    ],
+    [
+     "2016-08",
+     2149
+    ],
+    [
+     "2016-09",
+     2206
+    ],
+    [
+     "2016-10",
+     2267
+    ],
+    [
+     "2016-11",
+     2202
+    ],
+    [
+     "2016-12",
+     2163
+    ],
+    [
+     "2017-01",
+     2378
+    ],
+    [
+     "2017-02",
+     2292
+    ],
+    [
+     "2017-03",
+     2276
+    ],
+    [
+     "2017-04",
+     3143
+    ],
+    [
+     "2017-05",
+     2979
+    ],
+    [
+     "2017-06",
+     3041
+    ],
+    [
+     "2017-07",
+     2986
+    ],
+    [
+     "2017-08",
+     3009
+    ],
+    [
+     "2017-09",
+     3123
+    ],
+    [
+     "2017-10",
+     3082
+    ],
+    [
+     "2017-11",
+     3034
+    ],
+    [
+     "2017-12",
+     2871
+    ]
+   ]
+  },
+  {
+   "building": "Bull_office_Chantel",
+   "usage": "办公",
+   "change": 0.1813,
+   "extra_kwh": 203170,
+   "extra_usd": 21658,
+   "jump_month": "2017-08",
+   "before": 3687,
+   "after": 4718,
+   "night_before": 139,
+   "night_after": 159,
+   "alarm_first": "2017-07-17",
+   "alarm_last": "2017-07-20",
+   "alarm_days": 4,
+   "monthly": [
+    [
+     "2016-01",
+     2802
+    ],
+    [
+     "2016-02",
+     3071
+    ],
+    [
+     "2016-03",
+     3098
+    ],
+    [
+     "2016-04",
+     3279
+    ],
+    [
+     "2016-05",
+     2934
+    ],
+    [
+     "2016-06",
+     3182
+    ],
+    [
+     "2016-07",
+     3088
+    ],
+    [
+     "2016-08",
+     3537
+    ],
+    [
+     "2016-09",
+     3746
+    ],
+    [
+     "2016-10",
+     3545
+    ],
+    [
+     "2016-11",
+     3453
+    ],
+    [
+     "2016-12",
+     2799
+    ],
+    [
+     "2017-01",
+     3075
+    ],
+    [
+     "2017-02",
+     3337
+    ],
+    [
+     "2017-03",
+     3242
+    ],
+    [
+     "2017-04",
+     3310
+    ],
+    [
+     "2017-05",
+     3148
+    ],
+    [
+     "2017-06",
+     3194
+    ],
+    [
+     "2017-07",
+     3687
+    ],
+    [
+     "2017-08",
+     4718
+    ],
+    [
+     "2017-09",
+     4843
+    ],
+    [
+     "2017-10",
+     4664
+    ],
+    [
+     "2017-11",
+     4476
+    ],
+    [
+     "2017-12",
+     3785
+    ]
+   ]
+  },
+  {
+   "building": "Bull_assembly_Vanessa",
+   "usage": "场馆",
+   "change": 0.1441,
+   "extra_kwh": 152242,
+   "extra_usd": 16229,
+   "jump_month": "2017-01",
+   "before": 3233,
+   "after": 3436,
+   "night_before": 110,
+   "night_after": 117,
+   "alarm_first": "2016-12-11",
+   "alarm_last": "2017-01-25",
+   "alarm_days": 5,
+   "monthly": [
+    [
+     "2016-01",
+     3090
+    ],
+    [
+     "2016-02",
+     3049
+    ],
+    [
+     "2016-03",
+     3091
+    ],
+    [
+     "2016-04",
+     3070
+    ],
+    [
+     "2016-05",
+     2954
+    ],
+    [
+     "2016-06",
+     2985
+    ],
+    [
+     "2016-07",
+     2767
+    ],
+    [
+     "2016-08",
+     2939
+    ],
+    [
+     "2016-09",
+     3062
+    ],
+    [
+     "2016-10",
+     3198
+    ],
+    [
+     "2016-11",
+     3083
+    ],
+    [
+     "2016-12",
+     3233
+    ],
+    [
+     "2017-01",
+     3436
+    ],
+    [
+     "2017-02",
+     3445
+    ],
+    [
+     "2017-03",
+     3531
+    ],
+    [
+     "2017-04",
+     3487
+    ],
+    [
+     "2017-05",
+     3541
+    ],
+    [
+     "2017-06",
+     3559
+    ],
+    [
+     "2017-07",
+     3570
+    ],
+    [
+     "2017-08",
+     3516
+    ],
+    [
+     "2017-09",
+     3336
+    ],
+    [
+     "2017-10",
+     3338
+    ],
+    [
+     "2017-11",
+     3334
+    ],
+    [
+     "2017-12",
+     3228
+    ]
+   ]
+  }
+ ],
+ "slow_change_count": 7,
+ "use_2017_kwh": {
+  "heat": 29002869.096286193,
+  "electricity": 138412613.79695135,
+  "chilledwater": 1128885365.3297021
+ },
+ "events": {
+  "boosting": 181,
+  "stepwise": {
+   "electricity": 48,
+   "chilledwater": 62,
+   "heat": 68
+  }
+ },
+ "longest_electric_events": [
+  {
+   "building_id": "Bull_assembly_Beau",
+   "meter": "electricity",
+   "from_day": "2017-09-12",
+   "to_day": "2017-09-17",
+   "span_days": 6,
+   "alarm_days": 3,
+   "used_kwh": 109083.0,
+   "expected_kwh": 62513.0,
+   "extra_kwh": 46570.0,
+   "extra_usd": 4964.362
+  },
+  {
+   "building_id": "Bull_lodging_Travis",
+   "meter": "electricity",
+   "from_day": "2017-08-31",
+   "to_day": "2017-09-04",
+   "span_days": 5,
+   "alarm_days": 4,
+   "used_kwh": 110222.0,
+   "expected_kwh": 87730.0,
+   "extra_kwh": 22492.0,
+   "extra_usd": 2397.6472
+  },
+  {
+   "building_id": "Bull_assembly_Beau",
+   "meter": "electricity",
+   "from_day": "2017-11-22",
+   "to_day": "2017-11-23",
+   "span_days": 2,
+   "alarm_days": 1,
+   "used_kwh": 41043.6522,
+   "expected_kwh": 22953.0,
+   "extra_kwh": 18090.6522,
+   "extra_usd": 1928.4635
+  },
+  {
+   "building_id": "Bull_assembly_Amalia",
+   "meter": "electricity",
+   "from_day": "2017-11-16",
+   "to_day": "2017-11-23",
+   "span_days": 8,
+   "alarm_days": 5,
+   "used_kwh": 121011.913,
+   "expected_kwh": 107627.2391,
+   "extra_kwh": 13384.6739,
+   "extra_usd": 1426.8062
+  },
+  {
+   "building_id": "Bull_assembly_Amalia",
+   "meter": "electricity",
+   "from_day": "2017-11-10",
+   "to_day": "2017-11-11",
+   "span_days": 2,
+   "alarm_days": 1,
+   "used_kwh": 37889.0,
+   "expected_kwh": 24533.5,
+   "extra_kwh": 13355.5,
+   "extra_usd": 1423.6963
+  },
+  {
+   "building_id": "Bull_assembly_Amalia",
+   "meter": "electricity",
+   "from_day": "2017-10-07",
+   "to_day": "2017-10-08",
+   "span_days": 2,
+   "alarm_days": 1,
+   "used_kwh": 31870.0,
+   "expected_kwh": 21667.5,
+   "extra_kwh": 10202.5,
+   "extra_usd": 1087.5865
+  },
+  {
+   "building_id": "Bull_assembly_Beau",
+   "meter": "electricity",
+   "from_day": "2017-10-21",
+   "to_day": "2017-10-22",
+   "span_days": 2,
+   "alarm_days": 1,
+   "used_kwh": 27061.0,
+   "expected_kwh": 20494.5,
+   "extra_kwh": 6566.5,
+   "extra_usd": 699.9889
+  },
+  {
+   "building_id": "Bull_lodging_Caren",
+   "meter": "electricity",
+   "from_day": "2017-08-31",
+   "to_day": "2017-09-04",
+   "span_days": 5,
+   "alarm_days": 4,
+   "used_kwh": 16423.0,
+   "expected_kwh": 11370.0,
+   "extra_kwh": 5053.0,
+   "extra_usd": 538.6498
+  }
+ ]
+}

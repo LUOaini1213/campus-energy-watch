@@ -1,0 +1,165 @@
+"""把 results/ 里的数填进 templates/，生成说明、文档和网页。说明里的数都从这里来，不手写。"""
+import csv
+import json
+import re
+
+from . import config
+
+DOCS = {"README.md": "README.md", "metrics.md": "docs/metrics.md", "manager-one-page.md": "docs/manager-one-page.md",
+        "product-brief.md": "docs/product-brief.md", "cases.md": "docs/cases.md", "page.html": "docs/index.html"}
+SHORT = {"rule1": "规则一", "rule2": "规则二", "regression": "线性回归", "boosting": "梯度提升树"}
+
+
+def load(name):
+    return json.loads((config.RESULTS / name).read_text(encoding="utf-8"))
+
+
+def pct(v, digits=1):
+    return f"{v * 100:.{digits}f}%"
+
+
+def pp(v):
+    return f"{v * 100:.1f} 个百分点"
+
+
+def num(v):
+    return f"{round(v):,}"
+
+
+def share(row, meter):
+    return next(r for r in row if r["meter"] == meter)
+
+
+def values():
+    hold, rank, first = load("holdout.json"), load("holdout_ranking.json"), load("first_step_ranking.json")
+    tune, tune0, health, summary = load("tuning.json"), load("tuning_first_try.json"), load("data_health.json"), load("summary.json")
+    beau, efren = load("cases.json")["cases"]
+    q = str(config.BUDGET)
+    M = hold["methods"]
+    eq = {m: M[m]["equal"][q]["recall"] for m in M}
+    used = {m: M[m]["carried"][q] for m in M}
+    gap = {s["to"]: s for s in hold["steps"]}
+    elec = summary["tree_minus_rule1_by_meter"]["electricity"]
+    med = summary["medians_2017"]
+    ef_eui = next(r for r in csv.DictReader(open(config.RESULTS / "metrics_2017.csv", encoding="utf-8"))
+                  if r["building_id"] == efren["building"]["building_id"] and r["meter"] == "chilledwater")
+    v = {
+        "n_buildings": health["kept_buildings"], "three_meter": health["three_meter_buildings"], "budget": config.BUDGET,
+        "double_budget": 2 * config.BUDGET, "n_cases": num(hold["cases"]),
+        "tree_recall": pct(eq["boosting"]["all"]["recall"]), "rule1_recall": pct(eq["rule1"]["all"]["recall"]),
+        "tree_elec": pct(elec["boosting"]), "rule1_elec": pct(elec["rule1"]),
+        "tree_heat": pct(eq["boosting"]["by_meter"]["heat"]["recall"]),
+        "gap_tree": pp(gap["boosting"]["gap"]), "gap_tree_low": f"{gap['boosting']['low'] * 100:.1f}",
+        "gap_tree_high": f"{gap['boosting']['high'] * 100:.1f}",
+        "gap_rule2": pp(gap["rule2"]["gap"]), "gap_reg": pp(gap["regression"]["gap"]),
+        "reg_fa": f"{gap['regression']['realised_false_alarms']:.2f}",
+        "gap_elec": pp(elec["gap"]), "gap_elec_low": f"{elec['low'] * 100:.1f}", "gap_elec_high": f"{elec['high'] * 100:.1f}",
+        "first_rule1": pct(max(t["recall"] for t in tune0["methods"]["rule1"]["tried"])),
+        "first_tree": pct(max(t["recall"] for t in tune0["methods"]["boosting"]["tried"])),
+        "tuned_rule1": pct(max(t["recall"] for t in tune["methods"]["rule1"]["tried"])),
+        "tuned_tree": pct(max(t["recall"] for t in tune["methods"]["boosting"]["tried"])),
+        "om_tree": pct(M["boosting"]["recall_when_window_in_one_month"]),
+        "om_rule1": pct(M["rule1"]["recall_when_window_in_one_month"]),
+        "fs_waste": pct(first["at5"]["waste"]), "fs_usage": pct(first["at5"]["usage"]), "rank_rounds": first["rounds"],
+        "fs_10": pct(summary["stepwise_electricity"]["by_size"]["0.1"], 0),
+        "fs_20": pct(summary["stepwise_electricity"]["by_size"]["0.2"], 0),
+        "fs_40": pct(summary["stepwise_electricity"]["by_size"]["0.4"], 0),
+        "r1_elec_fa": f"{used['rule1']['false_alarms']['electricity']:.2f}",
+        "r1_heat_fa": f"{used['rule1']['false_alarms']['heat']:.2f}",
+        "events_per_week": f"{summary['events']['stepwise']['electricity'] / 122 * 7:.0f}",
+        "down_days": len(health["days_all_electric_meters_down"]),
+        "elec_med": f"{med['electricity']['kwh_per_sqm']:.0f}", "cool_med": f"{med['chilledwater']['kwh_per_sqm']:.0f}",
+        "heat_med": f"{med['heat']['kwh_per_sqm']:.0f}",
+        "cool_times": f"{med['chilledwater']['kwh_per_sqm'] / med['electricity']['kwh_per_sqm']:.0f}",
+        "night_med": f"{med['electricity']['night_share']:.2f}", "weekend_med": f"{med['electricity']['weekend_ratio']:.2f}",
+        "change_med": pct(med["electricity"]["weather_adjusted_change"]),
+        "holdout_runs": len(load("holdout_log.json")), "skipped": len(load("cases.json")["skipped_before_first"]),
+    }
+    w_all = [rank["money"]] + list(rank["price_checks"].values())
+    for name, key in (("rank", "waste"), ("usage", "usage")):
+        got = [x["at5"][key] for x in w_all]
+        v[f"{name}_low"], v[f"{name}_high"] = pct(min(got)), pct(max(got))
+
+    v["table_equal"] = "\n".join(
+        f"| {SHORT[m]} | " + " | ".join(pct(x) for x in (
+            eq[m]["all"]["recall"], *(eq[m]["by_meter"][k]["recall"] for k in config.METERS),
+            *(eq[m]["by_size"][s]["recall"] for s in ("10%", "20%", "40%")))) + " |" for m in M)
+    v["table_carried"] = "\n".join(
+        f"| {SHORT[m]} | {pct(used[m]['recall']['all']['recall'])} | " + " | ".join(
+            f"{used[m]['false_alarms'][k]:.2f}" for k in ("total", *config.METERS)) + " |" for m in M)
+    names = [("waste", "按估计多用的量"), ("alarm_waste", "先看报了警的，再按估计多用的量"), ("usage", "按总用能"),
+             ("eui_gap", "按每平方米用能比同类高出多少 × 面积"), ("random", "随机"), ("oracle", "事先知道答案（上限）")]
+    v["table_rank"] = "\n".join(f"| {cn} | {pct(rank['money']['at5'][k])} | {pct(first['at5'][k])} |" for k, cn in names)
+
+    # 案例
+    hour = lambda c, h: next(x for x in c["hours"] if x["hour_of_day"] == h and not x["off_day"])  # noqa: E731
+    b_w, b_x = beau["which_meter"], beau["weather"]
+    v.update({
+        "be_extra": num(beau["event"]["extra_kwh"]), "be_past": beau["history"]["past_days"],
+        "be_same": beau["history"]["past_days_as_high"],
+        "be_every": round(beau["history"]["past_days"] / beau["history"]["past_days_as_high"]),
+        "be_s1_e": pct(share(b_w, "electricity")["extra_share"], 0), "be_s1_c": pct(share(b_w, "chilledwater")["extra_share"], 0),
+        "be_s1_h": pct(share(b_w, "heat")["extra_share"], 0), "be_s2_e": pct(share(b_x, "electricity")["extra_share"], 0),
+        "be_s3_campus": f"{share(beau['campus'], 'electricity')['campus_times']:.2f}",
+        "be_s3_self": f"{share(beau['campus'], 'electricity')['this_building_times']:.2f}",
+        "be_peak": num(max(x["more_kwh"] for x in beau["hours"] if not x["off_day"])),
+    })
+    e_x = efren["weather"]
+    night_hours = [23, 0, 1, 2, 3, 4, 5]
+    noon = {x["ts"][11:13]: x["kwh"] for x in efren["around_start"]
+            if x["meter"] == "chilledwater" and x["ts"].startswith("2017-09-15")}
+    v.update({
+        "ef_nights": efren["first_last"]["nights"], "ef_usual": num(efren["first_last"]["usual_per_hour"]),
+        "ef_high": num(efren["first_last"]["kwh_per_hour"]), "ef_rank": ef_eui["peer_rank"], "ef_peers": ef_eui["peers"],
+        "ef_alarm_span": efren["event"]["span_days"],
+        "ef_cool_share": pct(share(e_x, "chilledwater")["extra_share"], 0), "ef_cool_kwh": num(share(e_x, "chilledwater")["extra_kwh"]),
+        "ef_cool_usd": num(share(e_x, "chilledwater")["extra_kwh"] * config.USD_PER_KWH["chilledwater"]),
+        "ef_heat_times": f"{1 + share(e_x, 'heat')['extra_share']:.1f}",
+        "ef_elec_share": pct(share(e_x, "electricity")["extra_share"], 0), "ef_elec_kwh": num(share(e_x, "electricity")["extra_kwh"]),
+        "ef_elec_usd": num(share(e_x, "electricity")["extra_kwh"] * config.USD_PER_KWH_ELEC),
+        "ef_s3_campus": f"{share(efren['campus'], 'chilledwater')['campus_times']:.2f}", "ef_past": efren["history"]["past_days"],
+        "ef_h_before": num(sum(hour(efren, h)["before_kwh"] for h in night_hours) / 7),
+        "ef_h_during": num(sum(hour(efren, h)["during_kwh"] for h in night_hours) / 7),
+        "ef_noon_before": num(hour(efren, 13)["before_kwh"]), "ef_noon_during": num(hour(efren, 13)["during_kwh"]),
+        "ef_11": num(noon["11"]), "ef_12": num(noon["12"]),
+    })
+    for key, s in zip(("ly", "ch"), summary["slow_changes"]):
+        v.update({f"{key}_before": num(s["before"]), f"{key}_after": num(s["after"]), f"{key}_change": pct(s["change"], 0),
+                  f"{key}_kwh": num(s["extra_kwh"]), f"{key}_usd": num(s["extra_usd"]), f"{key}_alarm": s["alarm_days"]})
+
+    # 网页
+    page_cases = {
+        "ef": {"from": efren["params"]["from"], "to": efren["params"]["to"],
+               "days": [[d["d"], None if d["night_per_hour"] is None else round(d["night_per_hour"])] for d in efren["days"]],
+               "before": [round(hour(efren, h)["before_kwh"]) for h in range(24)],
+               "during": [round(hour(efren, h)["during_kwh"]) for h in range(24)]},
+        "be": {"days": [[d["d"], d["kwh"] and round(d["kwh"]), d["expected"] and round(d["expected"]), bool(d["is_alarm"])]
+                        for d in beau["days"]]},
+        "ly": summary["slow_changes"][0]["monthly"],
+        "recall": [{"name": config.METER_CN[k], "rows": [
+            [SHORT[m], round(eq[m]["by_meter"][k]["recall"], 4), m == {"electricity": "rule1", "chilledwater": "boosting"}.get(k)]
+            for m in M]} for k in config.METERS],
+        "cover": {k: first["curve"][k] for k in ("oracle", "waste", "usage", "random")},
+    }
+    compact = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))  # noqa: E731
+    v["PAGE"] = compact(load("page_data.json"))
+    v["EXTRA"] = compact(page_cases)
+    for name, key in (("mutation_check.json", "mut"), ("test_count.json", "tests")):
+        path = config.RESULTS / name
+        got = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        if key == "mut":
+            v["mut_total"], v["mut_caught"] = got.get("total", "?"), got.get("caught", "?")
+        else:
+            v["n_tests"] = got.get("tests", "?")
+    return v
+
+
+def render(template, v):
+    text = (config.ROOT / "templates" / template).read_text(encoding="utf-8")
+    text = text.replace("/*PAGE_DATA*/null", v["PAGE"]).replace("/*EXTRA*/null", v["EXTRA"])
+
+    def fill(m):
+        if m.group(1) not in v:
+            raise KeyError(f"{template} 里的 {m.group(1)} 没有对应的数")
+        return str(v[m.group(1)])
+    return re.sub(r"\{\{(\w+)\}\}", fill, text)

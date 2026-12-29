@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>园区用能监控</title>
+<style>
+:root{color-scheme:light;--bg:#f6f6f4;--card:#ffffff;--ink:#191919;--ink2:#5f5f5f;--line:#e3e3df;--grid:#ececea;
+--blue:#257de0;--orange:#f47230;--aqua:#00b894;--gray:#8d8d8a;--wash:#e8f1fc;--bad:#c92f30;--focus:#1757ac}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111111;--card:#191919;--ink:#efefef;--ink2:#a9a9a9;--line:#333333;--grid:#2a2a2a;
+--blue:#338ced;--orange:#e76624;--aqua:#00a888;--gray:#8a8a8a;--wash:#1b2b3d;--bad:#eb6263;--focus:#84b9f3}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:28px;line-height:1.3;margin:0 0 6px}
+h2{font-size:21px;line-height:1.4;margin:40px 0 6px}
+h3{font-size:16px;margin:0 0 4px}
+p{margin:6px 0 12px;max-width:46em}
+.sub{color:var(--ink2)}
+.small{font-size:14px;color:var(--ink2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:start}
+.half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.third{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.two,.half,.third{grid-template-columns:minmax(0,1fr)}h1{font-size:24px}}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tabs button{border:0;border-right:1px solid var(--line);border-radius:0}
+.tabs button:last-child{border-right:0}
+button{font:inherit;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--blue);color:#fff;font-weight:600}
+@media (prefers-color-scheme:light){button[aria-pressed=true]{background:#2370cd}}
+@media (prefers-color-scheme:dark){button[aria-pressed=true]{background:#1b64be}}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.date{display:flex;align-items:center;gap:8px;flex:1 1 320px;min-width:0}
+.date input{flex:1;min-width:60px;height:44px;accent-color:var(--blue)}
+.date output{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.list{list-style:none;margin:8px 0 0;padding:0}
+.list button{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:2px 8px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 6px;background:none}
+.list button[aria-pressed=true]{background:var(--wash);color:var(--ink);font-weight:400}
+.list .n{color:var(--ink2);font-variant-numeric:tabular-nums}
+.list .v{font-variant-numeric:tabular-nums;white-space:nowrap}
+.list .track{grid-column:2/4;height:6px;border-radius:3px;background:var(--grid)}
+.list .fill{display:block;height:6px;border-radius:3px;background:var(--blue)}
+.tag{font-size:13px;color:var(--bad);font-weight:600;white-space:nowrap}
+.tag::before{content:"\25B2 ";font-size:10px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{border-top:2px solid var(--line);padding-top:6px;font-size:13px;color:var(--ink2);line-height:1.45}
+.tile b{display:block;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.35}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink2);font-size:12px;font-family:inherit}
+svg text.k{fill:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--ink2);margin:4px 0}
+.key i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.key i.dot{width:0;height:0;border:5px solid transparent;border-top:0;border-bottom:9px solid var(--bad);border-radius:0}
+.plot{position:relative}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:13px;line-height:1.5;box-shadow:0 2px 8px rgba(0,0,0,.18);white-space:nowrap;visibility:hidden;z-index:2}
+.rows{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px 10px;align-items:center;font-size:14px;margin-top:8px}
+.rows .t{height:14px;border-radius:0 4px 4px 0;background:var(--gray)}
+.rows .t.on{background:var(--blue)}
+.rows b{font-variant-numeric:tabular-nums}
+.tree{list-style:none;padding:0;margin:0}
+.tree>li{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 16px}
+@media (max-width:640px){.tree>li{grid-template-columns:minmax(0,1fr)}}
+.tree b{font-weight:600}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+details{margin-top:8px}
+summary{cursor:pointer;min-height:32px;color:var(--ink2);font-size:14px}
+a{color:var(--focus)}
+</style>
+</head>
+<body>
+<main>
+<h1>园区用能监控</h1>
+<p class="sub">一个大学园区的 {{n_buildings}} 栋楼，2017 年 9 月到 12 月。每天看一眼：哪栋楼用得不对劲、先去哪一栋、是哪几个钟点变的。</p>
+
+<h2>今天先看哪几栋</h2>
+<p class="small">按最近 7 天比“本来该用的”多用了多少排。带红三角的，是连续两天都超过报警线。点一栋楼看它的曲线。</p>
+<div class="card">
+  <div class="bar">
+    <div class="tabs" role="group" aria-label="选哪种表" id="tabs"></div>
+    <div class="date"><button id="prev" aria-label="前一天">‹</button><input type="range" id="day" min="6" aria-label="选日期"><button id="next" aria-label="后一天">›</button><output id="dayText"></output></div>
+  </div>
+  <p class="small" id="note" style="margin:10px 0 0"></p>
+</div>
+<div class="two">
+  <div class="card"><h3 id="listTitle"></h3><ol class="list" id="list"></ol></div>
+  <div class="card">
+    <h3 id="name"></h3><div class="small" id="about"></div>
+    <div class="key"><span><i style="background:var(--blue)"></i>实际用了多少</span><span><i style="background:var(--gray)"></i>本来该用多少</span><span><i class="dot"></i>报警</span></div>
+    <div class="plot" id="main"></div>
+    <div class="tiles" id="tiles"></div>
+    <details><summary>看这条曲线的数字</summary><div class="scroll" id="mainTable"></div></details>
+  </div>
+</div>
+
+<h2>三件真事</h2>
+<p>下面三件都是真实数据里报出来的，没有插过假故障。</p>
+<div class="card">
+  <h3>办公楼 Efren：空调夜里连着 {{ef_nights}} 晚没停</h3>
+  <p>以前夜里冷冻水每小时用 {{ef_usual}} 千瓦时左右。从 9 月 15 日（周五）中午起，机器一直开着，夜里每小时用到 {{ef_high}} 千瓦时，周末也一样，到 10 月 18 日才恢复。同一时间全园的楼没有这样变，气温相近的日子也没有这么高。报警在第 2 天就响了。</p>
+  <div class="half">
+    <div><div class="small">每晚 0 点到 6 点，平均每小时用多少冷冻水（千瓦时）</div><div class="plot" id="efNight"></div></div>
+    <div><div class="small">上班日每个钟点平均用多少冷冻水（千瓦时）</div><div class="key"><span><i style="background:var(--orange)"></i>出事期间</span><span><i style="background:var(--gray)"></i>出事前 4 周</span></div><div class="plot" id="efHours"></div></div>
+  </div>
+  <p class="small"><b>不能确定的：</b>为什么没停。可能是定时设置被改过，也可能是有人特意要求整夜开。数据里看不出来，要去问那天中午谁动过。还有一点要小心：报警只响到 9 月 28 日，因为“本来该用多少”是拿最近 4 周算的，坏久了它就当成正常了。</p>
+</div>
+<div class="card">
+  <h3>会议中心 Beau：六天多用了 {{be_extra}} 度电，但多半不是浪费</h3>
+  <p>电、冷、热三种表一起涨，最高的一天是平时的两倍。可是这栋楼过去 {{be_past}} 天里有 {{be_same}} 天也这么高，大约每 {{be_every}} 天一次，不分季节。更像是那几天有人用，不像设备坏了。数据里没有活动日程，所以只能说“像”。</p>
+  <div class="small">每天用电（千瓦时）</div>
+  <div class="key"><span><i style="background:var(--blue)"></i>实际</span><span><i style="background:var(--gray)"></i>本来该用</span><span><i class="dot"></i>报警</span></div>
+  <div class="plot" id="beDays"></div>
+</div>
+<div class="card">
+  <h3>教学楼 Lydia：每天多用三成多电，报警响了 {{ly_alarm}} 天就不响了</h3>
+  <p>2017 年 3 月底起，每天用电从 {{ly_before}} 度涨到 {{ly_after}} 度，半夜也一样涨，到年底都没下来。报警把多用的量慢慢当成了新的平常。和去年同期比，才看出一年多用了约 {{ly_kwh}} 度。所以报警停了不能算结案，要有人填去向。</p>
+  <div class="small">每个月平均每天用电（度）</div>
+  <div class="plot" id="lyMonths"></div>
+</div>
+
+<h2>这套办法有多准</h2>
+<p>数据里没有真实的故障记录，所以我们往最后四个月的数据里插了 {{n_cases}} 个假故障（多用 10%、20%、40%，持续两到四周），看能找出来几成。先把误报定死：平均每栋楼每周不超过 {{budget}} 次，四种算法一样，再比谁找得多。</p>
+<div class="third" id="recall"></div>
+<p class="small">电表上，最简单的规则和树模型没有分出高下；冷冻水上树模型明显好；热力上谁都不行。所以第一步只上电表、用简单规则就够。</p>
+<div class="card">
+  <h3>每周只查 5 栋，能盖住多少浪费？</h3>
+  <p class="small">随机让 15 栋楼的电表出故障，重复 {{rank_rounds}} 次。按“估计多用了多少电”排，查 5 栋能盖住 {{fs_waste}} 的浪费；按总用电量从大到小查，只有 {{fs_usage}}。</p>
+  <div class="plot" id="cover"></div>
+  <details><summary>看数字</summary><div class="scroll" id="coverTable"></div></details>
+</div>
+
+<h2>看哪些数</h2>
+<ul class="tree card" style="padding:4px 16px">
+  <li><b>用得多不多</b><span>每平方米一年用多少，在同类楼里排第几</span></li>
+  <li><b>什么时候用的</b><span>夜间底数占比：半夜平均每小时用量 ÷ 全天平均每小时用量。周末和工作日之比：周末日均 ÷ 工作日日均</span></li>
+  <li><b>是不是天气</b><span>和去年气温差不多、同样上班或休息的日子比，多了还是少了</span></li>
+  <li><b>今天对不对</b><span>先算本来该用多少，再看差了多少、这个差是平时波动的几倍，连着两天都大就报警</span></li>
+  <li><b>先查谁</b><span>最近 7 天一共多用了多少</span></li>
+</ul>
+
+<h2>用之前要知道</h2>
+<ul>
+  <li>报警不等于浪费。会议中心那件事就是例子。先看日程，再派人。</li>
+  <li>小毛病看不住：只多用 10% 的电，用规则只找得出 {{fs_10}}；多用 40% 的能找出 {{fs_40}}。</li>
+  <li>一直都在浪费的楼不会报警，因为它跟自己的过去比没有变。这种要靠每平方米用能和去年同期来找。</li>
+  <li>冷冻水和蒸汽的单位没法核实：冷冻水偏高，蒸汽偏低。所以这两种只看自己比自己多了几成，不折成钱下结论。</li>
+</ul>
+<p class="small">数据：Building Data Genome Project 2（Miller 等，2020，<a href="https://doi.org/10.1038/s41597-020-00712-x">论文</a>，<a href="https://zenodo.org/records/3887306">Zenodo 3887306</a>），Bull 站点，经过筛选和按天汇总。Zenodo 写 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，数据仓库里的许可文件写 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>；本页的数据按 CC BY-SA 4.0 放出。楼名是数据集起的代号。本页不联网也能用。作者 Wenjie Luo（GitHub：LUOaini1213），个人学习项目，写代码时用了 AI 编程工具。</p>
+</main>
+<script>
+const P=/*PAGE_DATA*/null;
+const X=/*EXTRA*/null;
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const fmt=v=>v==null?"没有数":Math.round(v).toLocaleString("en-US"),pct=v=>(v*100).toFixed(0)+"%";
+const md=d=>{const[,m,x]=d.split("-");return +m+" 月 "+ +x+" 日"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function txt(p,x,y,s,a){const t=el("text",{x,y,...a},p);t.textContent=s;return t}
+function step(max){const r=max/3,p=10**Math.floor(Math.log10(r));return[1,2,2.5,5,10].map(k=>k*p).find(v=>v>=r)}
+/* 折线图：labels 横轴，series=[{v,color,name}]，alarm=下标，band=[起,止] */
+function lines(box,o){
+  box.innerHTML="";
+  const W=Math.max(280,box.clientWidth||600),H=o.h||230,L=o.left||52,R=o.right||10,T=12,B=26,n=o.labels.length;
+  const s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":o.title},box);
+  const max=o.max||Math.max(1,...o.series.flatMap(q=>q.v.filter(v=>v!=null)))*1.05,st=o.step||step(max);
+  const x=i=>L+(W-L-R)*(n>1?i/(n-1):.5),y=v=>H-B-(H-T-B)*v/max;
+  if(o.band)el("rect",{x:x(o.band[0]),y:T,width:Math.max(2,x(o.band[1])-x(o.band[0])),height:H-T-B,fill:"var(--wash)"},s);
+  for(let v=0;v<=max+1e-9;v+=st){el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--grid)"},s);txt(s,L-6,y(v)+4,o.yfmt?o.yfmt(v):fmt(v),{"text-anchor":"end"})}
+  let lastX=-99;
+  o.ticks.forEach(([i,t],k)=>{if(x(i)-lastX<(o.gap||56))return;lastX=x(i);txt(s,x(i),H-6,t,{"text-anchor":k==0?"start":x(i)>W-R-24?"end":"middle"})});
+  o.series.forEach(q=>{let d="",on=false;q.v.forEach((v,i)=>{if(v==null){on=false;return}d+=(on?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1);on=true});
+    el("path",{d,fill:"none",stroke:q.color,"stroke-width":2,"stroke-linejoin":"round"},s);
+    if(q.end){const i=q.v.length-1;txt(s,x(i)+6,y(q.v[i])+4+(q.dy||0),q.end,{class:"k"})}});
+  (o.alarm||[]).forEach(i=>{const v=o.series[0].v[i];if(v!=null)el("path",{d:`M${x(i)} ${y(v)-13}l5 9h-10z`,fill:"var(--bad)",stroke:"var(--card)","stroke-width":1.5},s)});
+  const tip=document.createElement("div");tip.className="tip";box.appendChild(tip);
+  const cross=el("line",{y1:T,y2:H-B,stroke:"var(--ink2)",visibility:"hidden"},s);
+  const move=e=>{const r=s.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round(((e.clientX-r.left)*W/r.width-L)/(W-L-R)*(n-1))));
+    cross.setAttribute("x1",x(i));cross.setAttribute("x2",x(i));cross.setAttribute("visibility","visible");
+    tip.innerHTML="<b>"+esc(o.labels[i])+"</b><br>"+o.series.map(q=>esc(q.name)+"："+(o.vfmt||fmt)(q.v[i])).join("<br>")+((o.alarm||[]).includes(i)?"<br>报警":"");
+    tip.style.visibility="visible";const w=tip.offsetWidth,px=x(i)*r.width/W;tip.style.left=Math.max(0,Math.min(r.width-w,px+(px>r.width/2?-w-12:12)))+"px"};
+  const hide=()=>{cross.setAttribute("visibility","hidden");tip.style.visibility="hidden"};
+  s.addEventListener("pointermove",move);s.addEventListener("pointerdown",move);s.addEventListener("pointerleave",hide);
+}
+const M={electricity:"电",chilledwater:"冷冻水",heat:"热力"};
+const NOTE={electricity:"电表用最简单的规则：过去 4 周同一个星期几的中位数。这是最有把握的一种。",
+chilledwater:"冷冻水用梯度提升树算“本来该用多少”。读数的单位没核实，看多了几成就好，别拿去算钱。",
+heat:"热力只供参考：试验里 100 个假故障只找得出两三个，不建议拿它派人。"};
+let meter="electricity",day=16,pick=null;
+function week(b){const m=b.meters[meter];let ex=0,use=0,ok=0;for(let i=day-6;i<=day;i++)if(m.use[i]!=null&&m.exp[i]!=null){ex+=m.use[i]-m.exp[i];use+=m.exp[i];ok++}
+  const last=m.alarm.filter(i=>i<=day&&i>day-7).pop();return{b,ex:Math.max(0,ex),share:use?ex/use:0,ok,last}}
+function ticks(days){const t=[];days.forEach((d,i)=>{if(i==0||d.endsWith("-01"))t.push([i,md(d)])});return t}
+function draw(){
+  $("tabs").innerHTML="";for(const k in M){const b=document.createElement("button");b.textContent=M[k];b.setAttribute("aria-pressed",k==meter);b.onclick=()=>{meter=k;pick=null;draw()};$("tabs").appendChild(b)}
+  $("day").value=day;$("dayText").textContent=md(P.days[day]);$("note").textContent=NOTE[meter];
+  $("prev").disabled=day<=6;$("next").disabled=day>=P.days.length-1;
+  const all=P.buildings.map(week).sort((a,b)=>b.ex-a.ex),top=all.slice(0,8);
+  if(!pick||!P.buildings.some(b=>b.id==pick))pick=top[0].b.id;
+  const nAlarm=all.filter(r=>r.last!=null).length,mx=top[0].ex||1;
+  $("listTitle").textContent="前 8 栋（最近 7 天报过警的共 "+nAlarm+" 栋）";
+  $("list").innerHTML="";
+  top.forEach((r,i)=>{const li=document.createElement("li"),b=document.createElement("button");b.setAttribute("aria-pressed",r.b.id==pick);
+    b.innerHTML=`<span class="n">${i+1}</span><span>${esc(r.b.name)}<span class="small">（${r.b.usage}）</span> ${r.last!=null?`<span class="tag">${r.last==day?"今天报警":md(P.days[r.last])+"报过"}</span>`:""}</span><span class="v">多用 ${fmt(r.ex)}</span><span class="track"><span class="fill" style="width:${Math.max(1,r.ex/mx*100)}%"></span></span>`;
+    b.onclick=()=>{pick=r.b.id;draw();if(innerWidth<=820)$("name").scrollIntoView({block:"start",behavior:"smooth"})};li.appendChild(b);$("list").appendChild(li)});
+  const b=P.buildings.find(q=>q.id==pick),m=b.meters[meter],w=week(b);
+  $("name").textContent=b.name+"（"+b.usage+"楼，"+fmt(b.sqm)+" 平方米）";
+  const money=meter=="electricity"?"，按每度 0.107 美元约 "+fmt(w.ex*P.usd.electricity)+" 美元":"";
+  $("about").textContent=w.ok?"最近 7 天"+(w.ex>0?"多用 "+fmt(w.ex)+" 千瓦时（多 "+pct(w.share)+"）"+money:"没有多用"):"最近 7 天没有读数";
+  lines($("main"),{title:b.name+M[meter]+"每天实际用量和本来该用的量",labels:P.days.map(md),ticks:ticks(P.days),alarm:m.alarm,band:[day-6,day],
+    series:[{v:m.use,color:"var(--blue)",name:"实际"},{v:m.exp,color:"var(--gray)",name:"本来该用"}]});
+  $("tiles").innerHTML=[["一年每平方米",m.sqmUse,"千瓦时；同类 "+m.peers+" 栋里第 "+m.rank+" 高"],["夜间底数占比",pct(m.night),"半夜每小时 ÷ 全天每小时"],["周末 ÷ 工作日",pct(m.weekend),"日均用量之比"],["比去年",(m.change>0?"多 ":"少 ")+pct(Math.abs(m.change)),"已经拉平天气"]]
+    .map(t=>`<div class="tile">${t[0]}<b>${t[1]}</b>${t[2]}</div>`).join("");
+  $("mainTable").innerHTML="<table><tr><th>日期</th><th class=r>实际</th><th class=r>本来该用</th><th>报警</th></tr>"+P.days.map((d,i)=>`<tr><td>${md(d)}</td><td class=r>${fmt(m.use[i])}</td><td class=r>${fmt(m.exp[i])}</td><td>${m.alarm.includes(i)?"是":""}</td></tr>`).join("")+"</table>";
+}
+function fixed(){
+  const e=X.ef,wd=e.days;
+  lines($("efNight"),{title:"Efren 每晚冷冻水用量",labels:wd.map(d=>md(d[0])),ticks:wd.map((d,i)=>[i,md(d[0])]).filter((_,i)=>i%14==0),h:210,left:44,band:[wd.findIndex(d=>d[0]==e.from),wd.findIndex(d=>d[0]==e.to)],
+    series:[{v:wd.map(d=>d[1]),color:"var(--orange)",name:"每小时"}]});
+  lines($("efHours"),{title:"Efren 出事前后每个钟点的冷冻水用量",labels:e.before.map((_,i)=>i+" 点"),ticks:[0,6,12,18,23].map(i=>[i,i+" 点"]),gap:30,h:210,left:44,
+    series:[{v:e.during,color:"var(--orange)",name:"出事期间"},{v:e.before,color:"var(--gray)",name:"出事前"}]});
+  const b=X.be.days;
+  lines($("beDays"),{title:"Beau 每天用电",labels:b.map(d=>md(d[0])),ticks:b.map((d,i)=>[i,md(d[0])]).filter((_,i)=>i%14==0),h:210,alarm:b.map((d,i)=>d[3]?i:-1).filter(i=>i>=0),
+    series:[{v:b.map(d=>d[1]),color:"var(--blue)",name:"实际"},{v:b.map(d=>d[2]),color:"var(--gray)",name:"本来该用"}]});
+  lines($("lyMonths"),{title:"Lydia 每月平均每天用电",labels:X.ly.map(d=>d[0].replace("-"," 年 ")+" 月"),ticks:X.ly.map((d,i)=>[i,d[0].replace("-0","-").replace("-"," 年 ")+" 月"]).filter((_,i)=>i%6==0),gap:80,h:200,
+    series:[{v:X.ly.map(d=>d[1]),color:"var(--blue)",name:"每天"}]});
+  $("recall").innerHTML=X.recall.map(m=>`<div class="card"><h3>${m.name}：找出来几成</h3><div class="rows">`+m.rows.map(r=>`<span>${r[0]}</span><span class="t${r[2]?" on":""}" style="width:${Math.max(1,r[1]*100)}%"></span><b>${(r[1]*100).toFixed(1)}%</b>`).join("")+"</div></div>").join("");
+  const c=X.cover,name={oracle:"知道答案",waste:"按估计多用",usage:"按总用电",random:"随机"},col={oracle:"var(--gray)",waste:"var(--blue)",usage:"var(--orange)",random:"var(--aqua)"};
+  const ks=["oracle","waste","usage","random"];
+  lines($("cover"),{title:"查前几栋能盖住多少浪费",labels:c.waste.map((_,i)=>"查 "+(i+1)+" 栋"),ticks:[0,4,9,14].map(i=>[i,(i+1)+" 栋"]),gap:30,h:260,max:1.02,step:.25,left:44,right:84,yfmt:pct,vfmt:pct,
+    series:ks.map(k=>({v:c[k],color:col[k],name:name[k],end:name[k]}))});
+  $("coverTable").innerHTML="<table><tr><th>查几栋</th>"+ks.map(k=>"<th class=r>"+name[k]+"</th>").join("")+"</tr>"+c.waste.map((_,i)=>`<tr><td>${i+1}</td>`+ks.map(k=>`<td class=r>${pct(c[k][i])}</td>`).join("")+"</tr>").join("")+"</table>";
+}
+$("day").max=P.days.length-1;
+$("day").oninput=e=>{day=+e.target.value;draw()};
+$("prev").onclick=()=>{if(day>6){day--;draw()}};$("next").onclick=()=>{if(day<P.days.length-1){day++;draw()}};
+let old=innerWidth;addEventListener("resize",()=>{if(innerWidth!=old){old=innerWidth;draw();fixed()}});
+draw();fixed();
+</script>
+</body>
+</html>

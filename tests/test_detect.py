@@ -8,7 +8,7 @@ from energywatch import config
 from energywatch import detect as D
 from energywatch.arrays import load_panel
 from energywatch.db import run_sql
-from energywatch.pipeline import build_alarm
+from energywatch.pipeline import build_alarm, build_rules
 
 NAN = np.nan
 
@@ -107,6 +107,7 @@ def with_fault():
         return y
     con = duckdb.connect()
     make_daily(con, edit)
+    build_rules(con)
     build_alarm(con, LIMITS)
     return con
 

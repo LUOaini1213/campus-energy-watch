@@ -18,7 +18,7 @@ from energywatch import detect as D
 from energywatch.arrays import load_panel
 from energywatch.db import connect
 from energywatch.evaluate import METHODS, SIGNALS, Lab, bootstrap_gap, choose, recall_table
-from energywatch.holdlog import note
+from energywatch.holdlog import add_result, note
 from energywatch.inject import sample_cases
 from energywatch.models import Boosting
 from energywatch.rank import draw_rounds, summarise, week_tables
@@ -115,6 +115,8 @@ result = {
     "cases_in_one_month": int(one_month.sum()),
 }
 save("", result)
+if hold and not args.replay:
+    add_result({"chosen": chosen, "recall": {m: round(float((found[m, main] > 0).mean()), 4) for m in METHODS}})
 with open(out_dir / f"{prefix}_cases.csv", "w", encoding="utf-8", newline="") as fh:
     w = csv.writer(fh, lineterminator="\n")
     w.writerow(["building_id", "meter", "kind", "size", "start", "days"] +

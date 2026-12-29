@@ -38,10 +38,8 @@ summary = {
     "same_series_pairs": twins, "area": area,
     "usage": {r["usage"]: r["n"] for r in rows(
         con, "SELECT usage, COUNT(*) AS n FROM building GROUP BY 1 ORDER BY 2 DESC")},
-    "electricity_gap_days_top": [
-        {"day": str(r["d"]), "meters_without_day": r["n"]} for r in rows(con, """
-            SELECT d, COUNT(*) AS n FROM daily WHERE meter = 'electricity' AND kwh_day IS NULL
-            GROUP BY d ORDER BY n DESC, d LIMIT 10""")],
+    "days_all_electric_meters_down": [str(r["d"]) for r in rows(con, """
+        SELECT d FROM daily WHERE meter = 'electricity' GROUP BY d HAVING COUNT(kwh_day) = 0 ORDER BY d""")],
 }
 (config.RESULTS / "data_health.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n",
                                                  encoding="utf-8", newline="\n")
