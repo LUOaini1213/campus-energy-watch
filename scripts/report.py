@@ -1,12 +1,14 @@
 """跑指标、报警、案例的查询，把结果写进 results/。网页和说明里的数都从这里来，不碰评估结果。"""
 import csv
 import json
+from datetime import date
 
 import _path  # noqa: F401
 import numpy as np
 
 from energywatch import config
 from energywatch.db import connect, rows, run_sql
+from energywatch.evaluate import gap_interval
 
 con = connect(read_only=True)
 
@@ -84,15 +86,20 @@ for e in eligible[:2]:
         "building": info, "params": {**p, **before}, "event": e,
         "which_meter": table("case/1_which_meter.sql", **p), "weather": table("case/2_weather.sql", **p),
         "campus": table("case/3_campus.sql", **p), "history": table("case/4_history.sql", **p)[0],
+        "place_in_list": {m: table("case/6_place_in_list.sql", **{**p, "meter": m}) for m in ("all", "electricity")},
+        "others_alarmed": con.execute(   # 报警响着的那段，全园还有几栋楼的同一种表也报过警
+            "SELECT COUNT(DISTINCT building_id) FROM alarm WHERE meter = ? AND is_alarm AND building_id <> ? AND d BETWEEN ? AND ?",
+            [e["meter"], p["building"], e["from_day"], e["to_day"]]).fetchone()[0],
         "first_last": run[0] if run else None, "hours": table("12_case_hours.sql", **p, **before),
         "days": rows(con, """SELECT d.d, d.temp_c, MAX(a.kwh) AS kwh, MAX(a.expected) AS expected,
                                     MAX(d.kwh_night) / 6 AS night_per_hour, BOOL_OR(a.is_alarm) AS is_alarm
                              FROM daily d JOIN alarm a USING (building_id, meter, d)
                              WHERE d.building_id = ? AND d.meter = ? AND d.d BETWEEN ?::DATE - 30 AND ?::DATE + 21
                              GROUP BY ALL ORDER BY 1""", [p["building"], p["meter"], p["from"], p["to"]]),
-        "around_start": rows(con, """SELECT meter, ts, kwh FROM hour_flag
-                                     WHERE building_id = ? AND ts::DATE BETWEEN ?::DATE - 3 AND ?::DATE + 1
-                                     ORDER BY meter, ts""", [p["building"], p["from"], p["from"]]),
+        **{key: rows(con, """SELECT meter, ts, kwh FROM hour_flag
+                             WHERE building_id = ? AND ts::DATE BETWEEN ?::DATE - 3 AND ?::DATE + 1
+                             ORDER BY meter, ts""", [p["building"], p[day], p[day]])
+           for key, day in (("around_start", "from"), ("around_end", "to"))},
     })
 write_json("cases.json", {"skipped_before_first": [
     {k: tidy(v) for k, v in e.items()} for e in events[: events.index(eligible[0])]], "cases": cases})
@@ -131,18 +138,12 @@ found = list(csv.DictReader(open(config.RESULTS / "holdout_cases.csv", encoding=
 
 
 def compare(meter, a, b, col="equal"):
-    """某种表上两种算法的查全和差的区间（按楼重抽）。"""
+    """某种表上两种算法的查全和差的区间。"""
     part = [r for r in found if r["meter"] == meter]
-    names = sorted({r["building_id"] for r in part})
-    d = {n: [] for n in names}
-    for r in part:
-        d[r["building_id"]].append((int(r[f"{a}_{col}"]) > 0) - (int(r[f"{b}_{col}"]) > 0))
-    total, count = np.array([sum(d[n]) for n in names]), np.array([len(d[n]) for n in names])
-    pick = np.random.default_rng(config.SEED_BOOT).integers(0, len(names), size=(1000, len(names)))
-    g = total[pick].sum(1) / count[pick].sum(1)
-    rate = {m: float(np.mean([int(r[f"{m}_{col}"]) > 0 for r in part])) for m in (a, b)}
-    return {**rate, "gap": float(total.sum() / count.sum()), "low": float(np.quantile(g, 0.025)),
-            "high": float(np.quantile(g, 0.975))}
+    hit = {m: np.array([int(r[f"{m}_{col}"]) > 0 for r in part], dtype=float) for m in (a, b)}
+    week = [(date.fromisoformat(r["start"]) - config.DATA_START).days // 7 for r in part]
+    return {m: float(h.mean()) for m, h in hit.items()} | gap_interval(
+        [r["building_id"] for r in part], week, hit[a] - hit[b], config.SEED_BOOT)
 
 
 def recall_at(method, meter, size, col):
