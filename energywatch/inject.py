@@ -23,8 +23,8 @@ def added_use(case, usual_hourly, dow):
         day, night = np.full(n, 8 * x), np.full(n, 6 * x)
     elif case.kind == "allday":
         day, night = np.full(n, 24 * x), np.full(n, 6 * x)
-    elif case.kind == "drift":      # 第 1 天加 1/28，第 28 天加满
-        ramp = np.arange(1, n + 1) / n
+    elif case.kind == "drift":      # 第 1 天加 1/28，第 28 天加满，之后保持
+        ramp = np.minimum(np.arange(1, n + 1) / config.FAULT_DAYS["drift"], 1)
         day, night = 24 * x * ramp, 6 * x * ramp
     elif case.kind == "weekend":
         on = (dow[case.start:case.start + n] >= 6).astype(float)

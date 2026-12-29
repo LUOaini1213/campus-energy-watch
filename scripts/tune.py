@@ -62,8 +62,8 @@ for m in METHODS:
         clean, dirty = lab.scores(m, opt), lab.scores(m, opt, injected=True)
         limits = lab.thresholds(clean, config.BUDGET)
         found = lab.detect(clean, dirty, limits)
-        tried.append({"options": opt, "recall": round(float((found > 0).mean()), 4)})
-        print(m, tried[-1], f"{time.time() - t0:.0f}s", flush=True)
+        tried.append({"options": opt, "recall": round(float((found > 0).mean()), 4), "limits": limits})
+        print(m, opt, tried[-1]["recall"], f"{time.time() - t0:.0f}s", flush=True)
     best = max(tried, key=lambda r: r["recall"])["options"]
     clean, dirty = lab.scores(m, best), lab.scores(m, best, injected=True)
     limits = {str(q): lab.thresholds(clean, q) for q in [config.BUDGET] + config.BUDGETS_ALSO}

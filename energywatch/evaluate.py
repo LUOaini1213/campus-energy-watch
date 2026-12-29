@@ -83,6 +83,10 @@ class Lab:
         parts = []
         for s in SIGNALS:
             base = self.base[s][self.rows] if injected else self.base[s]
+            if method == "percent":   # 最省事的对照：比规则一的预期多了百分之几，不管这块表平时波动大不大
+                e = self._expected(store, "rule1", opt, s)
+                parts.append((use[s] - e) / np.fmax(e, config.SMALL_EXPECTED * base[:, None]))
+                continue
             parts.append(D.anomaly_score(use[s], self._expected(store, method, opt, s), base,
                                          opt["width"], opt["smooth"], self.first - opt["hold"] + 1))
         score = D.persist(D.combine(*parts), opt["hold"])[:, : self.last + 1]
@@ -140,18 +144,37 @@ def recall_table(panel, cases, day_found):
     }
 
 
-def bootstrap_gap(panel, cases, found_a, found_b, seed, times=1000):
-    """查全之差（a 减 b）的 95% 区间。按楼整栋重抽，因为同一栋楼的案例不是互相独立的。"""
+def gap_interval(building, week, diff, seed, times=1000):
+    """查全之差的 95% 区间，两种：
+
+    low、high：只按楼整栋重抽（设计稿事先定的，选算法用这个）。
+    wide_low、wide_high：楼和开始的那一周两边一起重抽。同一周开始的假故障碰上的是同一段天气，也不是互相独立的。
+    """
     rng = np.random.default_rng(seed)
-    b = panel.building[[c.row for c in cases]]
-    names = sorted(set(b))
-    diff = (found_a > 0).astype(float) - (found_b > 0).astype(float)
-    total = np.array([diff[b == n].sum() for n in names])
-    count = np.array([(b == n).sum() for n in names])
-    pick = rng.integers(0, len(names), size=(times, len(names)))
-    gaps = total[pick].sum(1) / count[pick].sum(1)
-    return {"gap": float(diff.mean()), "low": float(np.quantile(gaps, 0.025)),
-            "high": float(np.quantile(gaps, 0.975))}
+    b, w = (np.unique(x, return_inverse=True)[1] for x in (building, week))
+    total, count = np.zeros((b.max() + 1, w.max() + 1)), np.zeros((b.max() + 1, w.max() + 1))
+    np.add.at(total, (b, w), diff)
+    np.add.at(count, (b, w), 1)
+    pick = rng.integers(0, len(total), size=(times, len(total)))
+    gaps = total.sum(1)[pick].sum(1) / count.sum(1)[pick].sum(1)
+    wide = []
+    for _ in range(6 * times):   # 两边一起抽，跳动更大，次数要多
+        i, j = (np.bincount(rng.integers(0, n, n), minlength=n) for n in total.shape)
+        wide.append((i @ total @ j) / (i @ count @ j))
+    return {"gap": float(np.mean(diff)), "low": float(np.quantile(gaps, 0.025)), "high": float(np.quantile(gaps, 0.975)),
+            "wide_low": float(np.quantile(wide, 0.025)), "wide_high": float(np.quantile(wide, 0.975))}
+
+
+def bootstrap_gap(panel, cases, found_a, found_b, seed, times=1000):
+    """a 减 b。"""
+    return gap_interval(panel.building[[c.row for c in cases]], [c.start // 7 for c in cases],
+                        (found_a > 0).astype(float) - (found_b > 0).astype(float), seed, times)
+
+
+def simple_mix(tuning):
+    """每种表在调参期查全最高的那种简单算法（不算树）。"""
+    return {m: max(("rule1", "rule2", "regression"),
+                   key=lambda a: tuning["methods"][a]["recall"]["by_meter"][m]["recall"]) for m in config.METERS}
 
 
 def choose(gaps, realised_total, order=METHODS):
