@@ -8,7 +8,7 @@
 
 ![看板](docs/img/page.png)
 
-看板是一个网页，下载后双击 `docs/index.html` 就能打开，不用联网。
+看板是一个网页，[在线看](https://luoaini1213.github.io/campus-energy-watch/)；也可以下载后双击 `docs/index.html` 打开，不用联网。
 
 ## 查出来的三件真事
 
