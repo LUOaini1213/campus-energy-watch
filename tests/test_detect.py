@@ -57,6 +57,11 @@ def test_floor_stops_tiny_changes_on_a_nearly_idle_meter():
     assert z[0, 4] == pytest.approx(1 / 30)               # 离差下限 = 3% × 2016 年日均 1000
 
 
+def test_combine_takes_the_higher_of_day_and_night():
+    got = D.combine(np.array([[1.0, 5.0, 3.0, NAN]]), np.array([[4.0, 2.0, NAN, 9.0]]))
+    np.testing.assert_allclose(got, [[4, 5, 3, NAN]])     # 夜间没数就只看全天；全天没数就不打分
+
+
 def test_persist_takes_the_lower_of_two_days():
     s = np.array([[1.0, 5.0, 4.0, NAN, 9.0, 8.0]])
     np.testing.assert_allclose(D.persist(s, 2), [[NAN, 1, 4, NAN, NAN, 8]])
@@ -107,6 +112,8 @@ def with_fault():
         return y
     con = duckdb.connect()
     make_daily(con, edit)
+    # 夜间不能总是全天的固定比例，不然全天和夜间两个分数一样，取大取小看不出差别
+    con.execute("UPDATE daily SET kwh_night = kwh_night * (1 + 0.05 * sin(dayofyear(d) * 2.3))")
     build_rules(con)
     build_alarm(con, LIMITS)
     return con
@@ -171,3 +178,38 @@ def test_priority_puts_the_faulty_building_first(with_fault):
     assert rows[0]["building_id"] == "B" and rows[0]["main_meter"] == "electricity" and rows[0]["alarmed"]
     assert rows[0]["spend_order"] > 1 and len(rows) == 6
     assert all(r["waste_usd"] >= 0 for r in rows)
+
+
+def test_score_needs_two_weeks_of_history():
+    """前 13 天有偏差还不打分，第 14 天开始打。SQL 和 Python 的门槛一样。"""
+    con = duckdb.connect()
+    con.execute("""CREATE TABLE expected_use AS SELECT 'A' AS building_id, 'heat' AS meter, 'day' AS part,
+        DATE '2017-01-01' + i::INT AS d, 100.0 + i % 3 AS kwh, 100.0 AS mean_2016, 100.0 AS expected FROM range(20) t(i)""")
+    con.execute("CREATE TABLE alarm_line AS SELECT 'heat' AS meter, 1.0 AS line")
+    run_sql(con, "09_alarm.sql")
+    first = con.execute("SELECT MIN(d) FROM alarm WHERE score IS NOT NULL").fetchone()[0]
+    y = np.array([[100.0 + i % 3 for i in range(20)]])
+    z = D.anomaly_score(y, np.full((1, 20), 100.0), np.array([100.0]), 28, 1)
+    assert first.isoformat() == "2017-01-15" and np.flatnonzero(~np.isnan(z[0]))[0] == 14
+
+
+def test_priority_adds_up_exactly_seven_days(with_fault):
+    cur = run_sql(with_fault, "11_priority.sql", day="2017-10-09")
+    names = [c[0] for c in cur.description]
+    b = next(r for r in (dict(zip(names, r)) for r in cur.fetchall()) if r["building_id"] == "B")
+    spend, = with_fault.execute("""SELECT SUM(kwh * usd) FROM alarm JOIN price USING (meter)
+        WHERE building_id = 'B' AND d BETWEEN DATE '2017-10-03' AND DATE '2017-10-09'""").fetchone()
+    assert b["spend_usd"] == pytest.approx(spend)
+
+
+def test_tuning_and_held_out_periods_do_not_touch():
+    assert (config.HOLD_START - config.TUNE_END).days == 1 and config.TUNE_START < config.TUNE_END < config.HOLD_START
+    assert config.HOLD_END == config.DATA_END
+
+
+def test_base_year_mean_uses_2016_only(campus):
+    p = load_panel(campus)
+    want = np.nanmean(p.use["day"][:, :366], axis=1)
+    p.use["day"] = p.use["day"].copy()
+    p.use["day"][:, 366:] *= 5
+    np.testing.assert_allclose(p.base_year_mean["day"], want)

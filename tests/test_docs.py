@@ -69,3 +69,26 @@ def test_core_queries_stay_at_twelve():
     assert [n[:2] for n in core] == [f"{i:02d}" for i in range(1, 13)]
     for p in config.SQL.rglob("*.sql"):
         assert p.read_text(encoding="utf-8").startswith("--"), f"{p.name} 开头要有一句话说明"
+
+
+def test_words_follow_the_numbers():
+    """说明里有些话是下结论的文字，数变了文字不会自己变。这里逐条核对它们还站得住。"""
+    get = lambda n: json.loads((config.RESULTS / n).read_text(encoding="utf-8"))  # noqa: E731
+    hold, rank, tune, summary = get("holdout.json"), get("holdout_ranking.json"), get("tuning.json"), get("summary.json")
+    limit, quota = 2 * config.BUDGET, config.BUDGET / 3
+    fa = hold["methods"]["boosting"]["carried"][str(config.BUDGET)]["false_alarms"]
+    assert fa["total"] > limit and fa["heat"] > 2 * quota > max(fa["electricity"], fa["chilledwater"]), "树的误报主要超在热力"
+    elec = summary["tree_minus_rule1_by_meter"]["electricity"]
+    assert elec["gap"] < 0.05 and elec["wide_low"] < 0 < elec["wide_high"], "电表上分不出高下"
+    mix = hold["also"]["mix"]
+    assert mix["boosting_minus_mix"]["wide_low"] < 0 and mix["false_alarms"]["total"] > limit
+    assert mix["boosting_minus_mix"]["gap"] < hold["steps"][-1]["gap"] / 2, "领先的大半来自只准用同一种算法"
+    other = hold["also"]["boosting_28"]
+    assert other["false_alarms"]["total"] <= limit and other["recall"] - hold["methods"]["rule1"]["equal"]["0.2"]["recall"]["all"]["recall"] >= 0.05
+    best = {(m, h): max(t["recall"] for t in tune["methods"][m]["tried"] if (t["options"]["hold"] == 2) == h and t["options"]["hold"] < 3)
+            for m in ("rule1", "boosting") for h in (False, True)}
+    two, swap = best["rule1", True] - best["rule1", False], best["boosting", False] - best["rule1", False]
+    assert abs(two - swap) < 0.02, "连着两天才报，和换算法，好处差不多大"
+    first, ages = rank["electricity_only"], rank["electricity_already_weeks"]
+    assert first["waste_minus_usage"]["low"] > 0.1 and abs(first["at5"]["waste"] - first["at5"]["mean4"]) < 0.02
+    assert abs(ages["3"]["waste"] - ages["3"]["usage"]) < 0.05 and all(ages[k]["waste"] < ages[k]["usage"] for k in "456")
