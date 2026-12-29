@@ -42,6 +42,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visi
 .list .v{font-variant-numeric:tabular-nums;white-space:nowrap}
 .list .track{grid-column:2/4;height:6px;border-radius:3px;background:var(--grid)}
 .list .fill{display:block;height:6px;border-radius:3px;background:var(--blue)}
+.list .sep{border-top:1px solid var(--line);padding:12px 6px 4px}
 .tag{font-size:13px;color:var(--bad);font-weight:600;white-space:nowrap}
 .tag::before{content:"\25B2 ";font-size:10px}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
@@ -79,7 +80,7 @@ a{color:var(--focus)}
 <p class="sub">一个大学园区的 {{n_buildings}} 栋楼，2017 年 9 月到 12 月。每天看一眼：哪栋楼用得不对劲、先去哪一栋、是哪几个钟点变的。</p>
 
 <h2>今天先看哪几栋</h2>
-<p class="small">按最近 7 天比“本来该用的”多用了多少排。带红三角的，是连续两天都超过报警线。点一栋楼看它的曲线。</p>
+<p class="small">按最近 7 天比“本来该用的”多用了多少排。带红三角的，是连续两天都超过报警线；报过警但没进前 8 的，列在下面。点一栋楼看它的曲线。</p>
 <div class="card">
   <div class="bar">
     <div class="tabs" role="group" aria-label="选哪种表" id="tabs"></div>
@@ -102,16 +103,17 @@ a{color:var(--focus)}
 <p>下面三件都是真实数据里报出来的，没有插过假故障。</p>
 <div class="card">
   <h3>办公楼 Efren：空调夜里连着 {{ef_nights}} 晚没停</h3>
-  <p>以前夜里冷冻水每小时用 {{ef_usual}} 千瓦时左右。从 9 月 15 日（周五）中午起，机器一直开着，夜里每小时用到 {{ef_high}} 千瓦时，周末也一样，到 10 月 18 日才恢复。同一时间全园的楼没有这样变，气温相近的日子也没有这么高。报警在第 2 天就响了。</p>
+  <p>以前夜里冷冻水每小时用 {{ef_usual}} 千瓦时左右。9 月 14 日下午 4 点它先几乎停了约 {{ef_quiet_hours}} 个小时，15 日（周五）中午重新开起来，之后夜里每小时用到 {{ef_high}} 千瓦时，周末也一样，到 10 月 17 日才恢复。别的楼夜里没有涨成这样，气温相近的日子也没有这么高。</p>
+  <p>报警在第 2 天就响了。可是那两周天气转热，另有 {{ef_others}} 栋楼的冷冻水表也报过警，按多用多少排，它在三种表的总名单里到 {{ef_top5_all}}才进前 5。所以上面的名单把报了警的单独列出来。</p>
   <div class="half">
     <div><div class="small">每晚 0 点到 6 点，平均每小时用多少冷冻水（千瓦时）</div><div class="plot" id="efNight"></div></div>
     <div><div class="small">上班日每个钟点平均用多少冷冻水（千瓦时）</div><div class="key"><span><i style="background:var(--orange)"></i>出事期间</span><span><i style="background:var(--gray)"></i>出事前 4 周</span></div><div class="plot" id="efHours"></div></div>
   </div>
-  <p class="small"><b>不能确定的：</b>为什么没停。可能是定时设置被改过，也可能是有人特意要求整夜开。数据里看不出来，要去问那天中午谁动过。还有一点要小心：报警只响到{{ef_alarm_to}}，因为“本来该用多少”是拿最近 4 周算的，坏久了它就当成正常了。</p>
+  <p class="small"><b>不能确定的：</b>为什么没停。可能是定时设置被改过，也可能是有人特意要求整夜开。数据里看不出来，要去问那两天谁动过。还有一点要小心：报警只响到{{ef_alarm_to}}，因为“本来该用多少”是拿最近 4 周算的，坏久了它就当成正常了。</p>
 </div>
 <div class="card">
   <h3>会议中心 Beau：六天多用了 {{be_extra}} 度电，但多半不是浪费</h3>
-  <p>电、冷、热三种表一起涨，最高的一天是平时的两倍。可是这栋楼过去 {{be_past}} 天里有 {{be_same}} 天也这么高，大约每 {{be_every}} 天一次，几乎每个月都有。更像是那几天有人用，不像设备坏了。数据里没有活动日程，所以只能说“像”。</p>
+  <p>电、冷、热三种表一起涨，最高的一天是平时的两倍。可是这栋楼过去 {{be_past}} 天里有 {{be_same}} 天也这么高，分成 {{be_times}} 次，几乎每个月都有。更像是那几天有人用，不像设备坏了。数据里没有活动日程，所以只能说“像”。</p>
   <div class="small">每天用电（千瓦时）</div>
   <div class="key"><span><i style="background:var(--blue)"></i>实际</span><span><i style="background:var(--gray)"></i>本来该用</span><span><i class="dot"></i>报警</span></div>
   <div class="plot" id="beDays"></div>
@@ -126,12 +128,17 @@ a{color:var(--focus)}
 <h2>这套办法有多准</h2>
 <p>数据里没有真实的故障记录，所以我们往最后四个月的数据里插了 {{n_cases}} 个假故障（多用 10%、20%、40%，持续两到四周），看能找出来几成。先把误报定死：平均每栋楼每周不超过 {{budget}} 次，四种算法一样，再比谁找得多。</p>
 <div class="third" id="recall"></div>
-<p class="small">蓝色是选中的规则一。树模型找得最多，可是搬到新的月份，误报涨到预定的 {{tree_fa_times}} 倍，没过事先定的线。规则一在电表上够用，误报也压得住；在冷冻水和热力上压不住。所以第一步只上电表。</p>
+<p class="small">蓝色是选中的规则一。树模型找得最多，可是搬到新的月份，误报涨到预定的 {{tree_fa_times}} 倍（主要在热力），没过事先定的线。规则一在电表上够用，误报也压得住，树在电表上和它分不出高下；在冷冻水和热力上，规则一的误报压不住。所以第一步只上电表。</p>
 <div class="card">
   <h3>每周只查 5 栋，能盖住多少浪费？</h3>
-  <p class="small">随机让 15 栋楼的电表出故障，重复 {{rank_rounds}} 次。按“估计多用了多少电”排，查 5 栋能盖住 {{fs_waste}} 的浪费；按总用电量从大到小查，只有 {{fs_usage}}。</p>
+  <p class="small">随机让 15 栋楼的电表出故障，重复 {{rank_rounds}} 次。按“估计多用了多少电”排，查 5 栋能盖住 {{fs_waste}} 的浪费；按总用电量从大到小查，只有 {{fs_usage}}。这是故障刚开始那一周的数。</p>
   <div class="plot" id="cover"></div>
   <details><summary>看数字</summary><div class="scroll" id="coverTable"></div></details>
+</div>
+<div class="card">
+  <h3>坏了几周才来查，还盖得住多少？</h3>
+  <p class="small">还是每周只查 5 栋。坏了三周，盖住的从 {{fs_waste}} 掉到 {{age3_waste}}，和按总用电量排差不多，因为“本来该用多少”是拿最近 4 周算的。所以名单要每周看；老毛病要和去年同期比。另外，直接用这周减前四周的平均来排，效果一样好（刚开始时 {{fs_mean4}}）。</p>
+  <div class="plot" id="age"></div>
 </div>
 
 <h2>看哪些数</h2>
@@ -145,6 +152,7 @@ a{color:var(--focus)}
 
 <h2>用之前要知道</h2>
 <ul>
+  <li>先看带红三角的，再看排在前面的。只看前几名会漏掉 Efren 那样的楼。</li>
   <li>报警不等于浪费。会议中心那件事就是例子。先看日程，再派人。</li>
   <li>小毛病看不住：只多用 10% 的电，用规则只找得出 {{fs_10}}；多用 40% 的能找出 {{fs_40}}。</li>
   <li>一直都在浪费的楼不会报警，因为它跟自己的过去比没有变。这种要靠每平方米用能和去年同期来找。</li>
@@ -205,16 +213,20 @@ function draw(){
   const nAlarm=all.filter(r=>r.last!=null).length,mx=top[0].ex||1;
   $("listTitle").textContent="前 8 栋，单位千瓦时（最近 7 天报过警的共 "+nAlarm+" 栋）";
   $("list").innerHTML="";
-  top.forEach((r,i)=>{const li=document.createElement("li"),b=document.createElement("button");b.setAttribute("aria-pressed",r.b.id==pick);
+  const more=all.map((r,i)=>({r,i})).slice(8).filter(q=>q.r.last!=null),shown=more.slice(0,10);
+  const add=(r,i)=>{const li=document.createElement("li"),b=document.createElement("button");b.setAttribute("aria-pressed",r.b.id==pick);
     b.innerHTML=`<span class="n">${i+1}</span><span>${esc(r.b.name)}<span class="small">（${r.b.usage}）</span> ${r.last!=null?`<span class="tag">${r.last==day?"今天报警":md(P.days[r.last])+"报过"}</span>`:""}</span><span class="v">多用 ${fmt(r.ex)}</span><span class="track"><span class="fill" style="width:${Math.max(1,r.ex/mx*100)}%"></span></span>`;
-    b.onclick=()=>{pick=r.b.id;draw();if(innerWidth<=820)$("name").scrollIntoView({block:"start",behavior:"smooth"})};li.appendChild(b);$("list").appendChild(li)});
+    b.onclick=()=>{pick=r.b.id;draw();if(innerWidth<=820)$("name").scrollIntoView({block:"start",behavior:"smooth"})};li.appendChild(b);$("list").appendChild(li)};
+  top.forEach(add);
+  if(more.length){const li=document.createElement("li");li.className="small sep";li.textContent="报过警、没进前 8 的"+(more.length>shown.length?"（共 "+more.length+" 栋，列前 "+shown.length+" 栋）":"");$("list").appendChild(li)}
+  shown.forEach(q=>add(q.r,q.i));
   const b=P.buildings.find(q=>q.id==pick),m=b.meters[meter],w=week(b);
   $("name").textContent=b.name+"（"+b.usage+"楼，"+fmt(b.sqm)+" 平方米）";
   const money=meter=="electricity"?"，按每度 0.107 美元约 "+fmt(w.ex*P.usd.electricity)+" 美元":"";
   $("about").textContent=w.ok?"最近 7 天"+(w.ex>0?"多用 "+fmt(w.ex)+" 千瓦时（多 "+pct(w.share)+"）"+money:"没有多用"):"最近 7 天没有读数";
   lines($("main"),{title:b.name+M[meter]+"每天实际用量和本来该用的量",labels:P.days.map(md),ticks:ticks(P.days),alarm:m.alarm,band:[day-6,day],
     series:[{v:m.use,color:"var(--blue)",name:"实际"},{v:m.exp,color:"var(--gray)",name:"本来该用"}]});
-  $("tiles").innerHTML=[["一年每平方米",m.sqmUse,"千瓦时；同类 "+m.peers+" 栋里第 "+m.rank+" 高"],["夜间底数占比",pct(m.night),"半夜每小时 ÷ 全天每小时"],["周末 ÷ 工作日",pct(m.weekend),"日均用量之比"],["比去年",Math.abs(m.change)<.005?"持平":(m.change>0?"多 ":"少 ")+pct(Math.abs(m.change)),"已经拉平天气"]]
+  $("tiles").innerHTML=[["一年每平方米",m.sqmUse,"千瓦时；同类"+(m.peers<5?"只有 "+m.peers+" 栋，不排名":" "+m.peers+" 栋里第 "+m.rank+" 高")],["夜间底数占比",pct(m.night),"半夜每小时 ÷ 全天每小时"],["周末 ÷ 工作日",pct(m.weekend),"日均用量之比"],["比去年",Math.abs(m.change)<.005?"持平":(m.change>0?"多 ":"少 ")+pct(Math.abs(m.change)),"已经拉平天气"]]
     .map(t=>`<div class="tile">${t[0]}<b>${t[1]}</b>${t[2]}</div>`).join("");
   $("mainTable").innerHTML="<table><tr><th>日期</th><th class=r>实际</th><th class=r>本来该用</th><th>报警</th></tr>"+P.days.map((d,i)=>`<tr><td>${md(d)}</td><td class=r>${fmt(m.use[i])}</td><td class=r>${fmt(m.exp[i])}</td><td>${m.alarm.includes(i)?"是":""}</td></tr>`).join("")+"</table>";
 }
@@ -234,6 +246,10 @@ function fixed(){
   const ks=["oracle","waste","usage","random"];
   lines($("cover"),{title:"查前几栋能盖住多少浪费",labels:c.waste.map((_,i)=>"查 "+(i+1)+" 栋"),ticks:[0,4,9,14].map(i=>[i,(i+1)+" 栋"]),h:260,max:1.02,step:.25,left:44,right:84,yfmt:pct,vfmt:pct,
     series:ks.map(k=>({v:c[k],color:col[k],name:name[k],end:name[k]}))});
+  const an={waste:"按估计多用",mean4:"减前四周平均",usage:"按总用电"},ac={waste:"var(--blue)",mean4:"var(--gray)",usage:"var(--orange)"};
+  $("age").insertAdjacentHTML("beforebegin",$("ageKey")?"":'<div class="key" id="ageKey">'+Object.keys(an).map(k=>`<span><i style="background:${ac[k]}"></i>${an[k]}</span>`).join("")+"</div>");
+  lines($("age"),{title:"坏了几周才查，查 5 栋能盖住多少浪费",labels:X.age.waste.map((_,i)=>i?"坏了 "+i+" 周":"刚开始"),ticks:X.age.waste.map((_,i)=>[i,i?i+" 周":"刚开始"]),h:230,max:.8,step:.2,left:44,right:14,yfmt:pct,vfmt:pct,
+    series:Object.keys(an).map(k=>({v:X.age[k],color:ac[k],name:an[k]}))});
   $("coverTable").innerHTML="<table><tr><th>查几栋</th>"+ks.map(k=>"<th class=r>"+name[k]+"</th>").join("")+"</tr>"+c.waste.map((_,i)=>`<tr><td>${i+1}</td>`+ks.map(k=>`<td class=r>${pct(c[k][i])}</td>`).join("")+"</tr>").join("")+"</table>";
 }
 $("day").max=P.days.length-1;

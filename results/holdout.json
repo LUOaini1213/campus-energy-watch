@@ -12,6 +12,8 @@
    "gap": 0.03487518355359765,
    "low": 0.02184287812041116,
    "high": 0.048094906870700976,
+   "wide_low": 0.006171244343559944,
+   "wide_high": 0.06537206600937584,
    "realised_false_alarms": 0.3729508196721312,
    "switch": false
   },
@@ -21,6 +23,8 @@
    "gap": 0.05011013215859031,
    "low": 0.03358571953010279,
    "high": 0.06633771929824561,
+   "wide_low": 0.026287687996957423,
+   "wide_high": 0.07660293441521702,
    "realised_false_alarms": 0.4242881794650561,
    "switch": false
   },
@@ -30,6 +34,8 @@
    "gap": 0.08314977973568281,
    "low": 0.06636896059932687,
    "high": 0.09850146198830409,
+   "wide_low": 0.054834972047022125,
+   "wide_high": 0.1113298679645351,
    "realised_false_alarms": 0.43863244176013805,
    "switch": false
   }
@@ -5654,5 +5660,55 @@
    "recall_when_window_in_one_month": 0.3290825363088912
   }
  },
- "cases_in_one_month": 2823
+ "cases_in_one_month": 2823,
+ "also": {
+  "percent": {
+   "recall": 0.15602055800293685,
+   "by_meter": {
+    "electricity": 0.4024122807017544,
+    "chilledwater": 0.039473684210526314,
+    "heat": 0.024444444444444446
+   }
+  },
+  "boosting_28": {
+   "recall": 0.31332599118942733,
+   "by_meter": {
+    "electricity": 0.5520833333333334,
+    "chilledwater": 0.3580043859649123,
+    "heat": 0.026111111111111113
+   },
+   "false_alarms": {
+    "total": 0.2732959447799828,
+    "electricity": 0.07776100086281278,
+    "chilledwater": 0.06115185504745471,
+    "heat": 0.13438308886971528
+   }
+  },
+  "mix": {
+   "picked": {
+    "electricity": "regression",
+    "chilledwater": "rule2",
+    "heat": "regression"
+   },
+   "recall": 0.2944199706314244,
+   "by_meter": {
+    "electricity": 0.5411184210526315,
+    "chilledwater": 0.2708333333333333,
+    "heat": 0.06833333333333333
+   },
+   "false_alarms": {
+    "electricity": 0.08455565142364108,
+    "chilledwater": 0.09210526315789475,
+    "heat": 0.2559318377911993,
+    "total": 0.43259275237273515
+   },
+   "boosting_minus_mix": {
+    "gap": 0.020741556534508078,
+    "low": 0.002396755162241888,
+    "high": 0.037999797766168956,
+    "wide_low": -0.002978073077088025,
+    "wide_high": 0.04471475681084595
+   }
+  }
+ }
 }

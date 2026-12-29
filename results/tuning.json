@@ -39,7 +39,12 @@
       "smooth": 1,
       "hold": 1
      },
-     "recall": 0.2489
+     "recall": 0.2489,
+     "limits": {
+      "electricity": 5.645970936802528,
+      "chilledwater": 3.064563311144057,
+      "heat": 9.813312616417322
+     }
     },
     {
      "options": {
@@ -48,7 +53,12 @@
       "smooth": 3,
       "hold": 1
      },
-     "recall": 0.2346
+     "recall": 0.2346,
+     "limits": {
+      "electricity": 4.303185692639334,
+      "chilledwater": 2.6097262453035963,
+      "heat": 12.087309106812171
+     }
     },
     {
      "options": {
@@ -57,7 +67,12 @@
       "smooth": 1,
       "hold": 2
      },
-     "recall": 0.311
+     "recall": 0.311,
+     "limits": {
+      "electricity": 3.798447961262931,
+      "chilledwater": 2.3797242503287186,
+      "heat": 5.55643917592281
+     }
     },
     {
      "options": {
@@ -66,7 +81,12 @@
       "smooth": 1,
       "hold": 3
      },
-     "recall": 0.2657
+     "recall": 0.2657,
+     "limits": {
+      "electricity": 2.9530225688008915,
+      "chilledwater": 1.794868869775279,
+      "heat": 3.862990334384235
+     }
     },
     {
      "options": {
@@ -75,7 +95,12 @@
       "smooth": 1,
       "hold": 1
      },
-     "recall": 0.2255
+     "recall": 0.2255,
+     "limits": {
+      "electricity": 5.476864966949953,
+      "chilledwater": 3.147818293324873,
+      "heat": 8.99180729530285
+     }
     },
     {
      "options": {
@@ -84,7 +109,12 @@
       "smooth": 3,
       "hold": 1
      },
-     "recall": 0.2149
+     "recall": 0.2149,
+     "limits": {
+      "electricity": 4.505352571022847,
+      "chilledwater": 2.6108870684388332,
+      "heat": 10.047491058327898
+     }
     },
     {
      "options": {
@@ -93,7 +123,12 @@
       "smooth": 1,
       "hold": 2
      },
-     "recall": 0.2756
+     "recall": 0.2756,
+     "limits": {
+      "electricity": 3.976562912392448,
+      "chilledwater": 2.383569418669735,
+      "heat": 5.121645454733731
+     }
     },
     {
      "options": {
@@ -102,7 +137,12 @@
       "smooth": 1,
       "hold": 3
      },
-     "recall": 0.2562
+     "recall": 0.2562,
+     "limits": {
+      "electricity": 3.146641897110996,
+      "chilledwater": 1.7014772508299842,
+      "heat": 3.6458070867697403
+     }
     },
     {
      "options": {
@@ -111,7 +151,12 @@
       "smooth": 1,
       "hold": 1
      },
-     "recall": 0.2456
+     "recall": 0.2456,
+     "limits": {
+      "electricity": 5.806894864145013,
+      "chilledwater": 3.22870358397022,
+      "heat": 9.81395277083309
+     }
     },
     {
      "options": {
@@ -120,7 +165,12 @@
       "smooth": 3,
       "hold": 1
      },
-     "recall": 0.2149
+     "recall": 0.2149,
+     "limits": {
+      "electricity": 4.7729507699947415,
+      "chilledwater": 2.6983195328933083,
+      "heat": 11.09904034875376
+     }
     },
     {
      "options": {
@@ -129,7 +179,12 @@
       "smooth": 1,
       "hold": 2
      },
-     "recall": 0.2745
+     "recall": 0.2745,
+     "limits": {
+      "electricity": 4.269135877409737,
+      "chilledwater": 2.528630899212169,
+      "heat": 6.226848016635193
+     }
     },
     {
      "options": {
@@ -138,7 +193,12 @@
       "smooth": 1,
       "hold": 3
      },
-     "recall": 0.2354
+     "recall": 0.2354,
+     "limits": {
+      "electricity": 3.3645476350927352,
+      "chilledwater": 1.8898750730805878,
+      "heat": 4.706147580498577
+     }
     },
     {
      "options": {
@@ -147,7 +207,12 @@
       "smooth": 1,
       "hold": 1
      },
-     "recall": 0.208
+     "recall": 0.208,
+     "limits": {
+      "electricity": 5.480237420747336,
+      "chilledwater": 3.716096321495577,
+      "heat": 6.881839880992252
+     }
     },
     {
      "options": {
@@ -156,7 +221,12 @@
       "smooth": 3,
       "hold": 1
      },
-     "recall": 0.1974
+     "recall": 0.1974,
+     "limits": {
+      "electricity": 4.551220151131834,
+      "chilledwater": 3.2024201156425636,
+      "heat": 7.840506833394237
+     }
     },
     {
      "options": {
@@ -165,7 +235,12 @@
       "smooth": 1,
       "hold": 2
      },
-     "recall": 0.2661
+     "recall": 0.2661,
+     "limits": {
+      "electricity": 4.1218879745791925,
+      "chilledwater": 2.7855328278169873,
+      "heat": 4.275050059809707
+     }
     },
     {
      "options": {
@@ -174,7 +249,12 @@
       "smooth": 1,
       "hold": 3
      },
-     "recall": 0.2405
+     "recall": 0.2405,
+     "limits": {
+      "electricity": 3.3477394304094648,
+      "chilledwater": 2.2165907969029632,
+      "heat": 3.2375904489324188
+     }
     }
    ],
    "options": {
@@ -435,7 +515,12 @@
       "smooth": 1,
       "hold": 1
      },
-     "recall": 0.2628
+     "recall": 0.2628,
+     "limits": {
+      "electricity": 5.564938474080005,
+      "chilledwater": 5.09972544470814,
+      "heat": 9.763443649162237
+     }
     },
     {
      "options": {
@@ -444,7 +529,12 @@
       "smooth": 3,
       "hold": 1
      },
-     "recall": 0.2478
+     "recall": 0.2478,
+     "limits": {
+      "electricity": 4.638408653638992,
+      "chilledwater": 4.081541820310405,
+      "heat": 12.080216393979072
+     }
     },
     {
      "options": {
@@ -453,7 +543,12 @@
       "smooth": 1,
       "hold": 2
      },
-     "recall": 0.3567
+     "recall": 0.3567,
+     "limits": {
+      "electricity": 3.80080246203761,
+      "chilledwater": 3.4792879397047973,
+      "heat": 4.98017925006881
+     }
     },
     {
      "options": {
@@ -462,7 +557,12 @@
       "smooth": 1,
       "hold": 3
      },
-     "recall": 0.2961
+     "recall": 0.2961,
+     "limits": {
+      "electricity": 3.028422580517422,
+      "chilledwater": 2.645013493649081,
+      "heat": 3.405725737229542
+     }
     },
     {
      "options": {
@@ -471,7 +571,12 @@
       "smooth": 1,
       "hold": 1
      },
-     "recall": 0.2537
+     "recall": 0.2537,
+     "limits": {
+      "electricity": 5.603537792084643,
+      "chilledwater": 5.1854025679365074,
+      "heat": 8.090218792029598
+     }
     },
     {
      "options": {
@@ -480,7 +585,12 @@
       "smooth": 3,
       "hold": 1
      },
-     "recall": 0.239
+     "recall": 0.239,
+     "limits": {
+      "electricity": 4.5320598610528195,
+      "chilledwater": 4.29617587511707,
+      "heat": 9.58990722292962
+     }
     },
     {
      "options": {
@@ -489,7 +599,12 @@
       "smooth": 1,
       "hold": 2
      },
-     "recall": 0.3202
+     "recall": 0.3202,
+     "limits": {
+      "electricity": 3.9360989751117756,
+      "chilledwater": 3.8846415079427246,
+      "heat": 4.301656424725995
+     }
     },
     {
      "options": {
@@ -498,7 +613,12 @@
       "smooth": 1,
       "hold": 3
      },
-     "recall": 0.2756
+     "recall": 0.2756,
+     "limits": {
+      "electricity": 3.285234015208404,
+      "chilledwater": 2.948751498058536,
+      "heat": 3.1160242965836766
+     }
     },
     {
      "options": {
@@ -507,7 +627,12 @@
       "smooth": 1,
       "hold": 1
      },
-     "recall": 0.2606
+     "recall": 0.2606,
+     "limits": {
+      "electricity": 5.757304916145104,
+      "chilledwater": 5.0170540575158435,
+      "heat": 9.659610800108036
+     }
     },
     {
      "options": {
@@ -516,7 +641,12 @@
       "smooth": 3,
       "hold": 1
      },
-     "recall": 0.2405
+     "recall": 0.2405,
+     "limits": {
+      "electricity": 4.846510303299206,
+      "chilledwater": 4.10478409098435,
+      "heat": 10.404731605478696
+     }
     },
     {
      "options": {
@@ -525,7 +655,12 @@
       "smooth": 1,
       "hold": 2
      },
-     "recall": 0.3216
+     "recall": 0.3216,
+     "limits": {
+      "electricity": 4.107782632192348,
+      "chilledwater": 3.5006934540224153,
+      "heat": 5.611358633441227
+     }
     },
     {
      "options": {
@@ -534,7 +669,12 @@
       "smooth": 1,
       "hold": 3
      },
-     "recall": 0.2599
+     "recall": 0.2599,
+     "limits": {
+      "electricity": 3.3097046564759447,
+      "chilledwater": 2.7898365716171765,
+      "heat": 4.312139713564197
+     }
     },
     {
      "options": {
@@ -543,7 +683,12 @@
       "smooth": 1,
       "hold": 1
      },
-     "recall": 0.2357
+     "recall": 0.2357,
+     "limits": {
+      "electricity": 5.676604149736521,
+      "chilledwater": 5.56755920241514,
+      "heat": 6.556267694178237
+     }
     },
     {
      "options": {
@@ -552,7 +697,12 @@
       "smooth": 3,
       "hold": 1
      },
-     "recall": 0.216
+     "recall": 0.216,
+     "limits": {
+      "electricity": 4.73929826362505,
+      "chilledwater": 4.82521072295743,
+      "heat": 7.385549170393232
+     }
     },
     {
      "options": {
@@ -561,7 +711,12 @@
       "smooth": 1,
       "hold": 2
      },
-     "recall": 0.311
+     "recall": 0.311,
+     "limits": {
+      "electricity": 4.093544785387055,
+      "chilledwater": 4.166682555561153,
+      "heat": 3.5544232608537856
+     }
     },
     {
      "options": {
@@ -570,7 +725,12 @@
       "smooth": 1,
       "hold": 3
      },
-     "recall": 0.261
+     "recall": 0.261,
+     "limits": {
+      "electricity": 3.4960071676831688,
+      "chilledwater": 3.481715781162075,
+      "heat": 2.791247169694955
+     }
     }
    ],
    "options": {
@@ -830,7 +990,12 @@
       "smooth": 1,
       "hold": 1
      },
-     "recall": 0.2555
+     "recall": 0.2555,
+     "limits": {
+      "electricity": 5.16813855325099,
+      "chilledwater": 5.498185421009669,
+      "heat": 6.591861744320878
+     }
     },
     {
      "options": {
@@ -838,7 +1003,12 @@
       "smooth": 3,
       "hold": 1
      },
-     "recall": 0.2686
+     "recall": 0.2686,
+     "limits": {
+      "electricity": 4.141473041907195,
+      "chilledwater": 3.829118441160156,
+      "heat": 5.045907975118176
+     }
     },
     {
      "options": {
@@ -846,7 +1016,12 @@
       "smooth": 1,
       "hold": 2
      },
-     "recall": 0.3523
+     "recall": 0.3523,
+     "limits": {
+      "electricity": 3.6108693444265865,
+      "chilledwater": 3.2527461166103437,
+      "heat": 3.8682127384265366
+     }
     },
     {
      "options": {
@@ -854,7 +1029,12 @@
       "smooth": 1,
       "hold": 3
      },
-     "recall": 0.2876
+     "recall": 0.2876,
+     "limits": {
+      "electricity": 2.938996140298891,
+      "chilledwater": 2.5184927212158716,
+      "heat": 2.831132505253965
+     }
     },
     {
      "options": {
@@ -862,7 +1042,12 @@
       "smooth": 1,
       "hold": 1
      },
-     "recall": 0.2968
+     "recall": 0.2968,
+     "limits": {
+      "electricity": 5.011312541659281,
+      "chilledwater": 4.718324281276478,
+      "heat": 5.120279419620745
+     }
     },
     {
      "options": {
@@ -870,7 +1055,12 @@
       "smooth": 3,
       "hold": 1
      },
-     "recall": 0.2906
+     "recall": 0.2906,
+     "limits": {
+      "electricity": 4.320368543779153,
+      "chilledwater": 3.441465044171279,
+      "heat": 4.57320047598017
+     }
     },
     {
      "options": {
@@ -878,7 +1068,12 @@
       "smooth": 1,
       "hold": 2
      },
-     "recall": 0.3808
+     "recall": 0.3808,
+     "limits": {
+      "electricity": 3.8057996276794905,
+      "chilledwater": 3.048201299396894,
+      "heat": 3.3723208819331667
+     }
     },
     {
      "options": {
@@ -886,7 +1081,12 @@
       "smooth": 1,
       "hold": 3
      },
-     "recall": 0.3056
+     "recall": 0.3056,
+     "limits": {
+      "electricity": 3.349618427715459,
+      "chilledwater": 2.3459838399548487,
+      "heat": 2.6978265005666207
+     }
     }
    ],
    "options": {
@@ -1145,7 +1345,12 @@
       "smooth": 1,
       "hold": 1
      },
-     "recall": 0.3158
+     "recall": 0.3158,
+     "limits": {
+      "electricity": 5.479419329399527,
+      "chilledwater": 4.895226694212559,
+      "heat": 8.52578881819951
+     }
     },
     {
      "options": {
@@ -1153,7 +1358,12 @@
       "smooth": 3,
       "hold": 1
      },
-     "recall": 0.2891
+     "recall": 0.2891,
+     "limits": {
+      "electricity": 4.48245326072771,
+      "chilledwater": 3.9688780483983153,
+      "heat": 7.2574983224820935
+     }
     },
     {
      "options": {
@@ -1161,7 +1371,12 @@
       "smooth": 1,
       "hold": 2
      },
-     "recall": 0.3724
+     "recall": 0.3724,
+     "limits": {
+      "electricity": 3.8389008927581174,
+      "chilledwater": 3.6233249498093265,
+      "heat": 5.493364415442067
+     }
     },
     {
      "options": {
@@ -1169,7 +1384,12 @@
       "smooth": 1,
       "hold": 3
      },
-     "recall": 0.3077
+     "recall": 0.3077,
+     "limits": {
+      "electricity": 3.108734967099078,
+      "chilledwater": 2.774801666751139,
+      "heat": 4.11436462002581
+     }
     },
     {
      "options": {
@@ -1177,7 +1397,12 @@
       "smooth": 1,
       "hold": 1
      },
-     "recall": 0.3151
+     "recall": 0.3151,
+     "limits": {
+      "electricity": 5.504813553633282,
+      "chilledwater": 4.648539415720511,
+      "heat": 6.892265823731547
+     }
     },
     {
      "options": {
@@ -1185,7 +1410,12 @@
       "smooth": 3,
       "hold": 1
      },
-     "recall": 0.288
+     "recall": 0.288,
+     "limits": {
+      "electricity": 4.636581590361332,
+      "chilledwater": 3.9016219902160802,
+      "heat": 6.215306028697115
+     }
     },
     {
      "options": {
@@ -1193,7 +1423,12 @@
       "smooth": 1,
       "hold": 2
      },
-     "recall": 0.3874
+     "recall": 0.3874,
+     "limits": {
+      "electricity": 3.9048854630431227,
+      "chilledwater": 3.6051639008679546,
+      "heat": 4.0919816665131945
+     }
     },
     {
      "options": {
@@ -1201,7 +1436,12 @@
       "smooth": 1,
       "hold": 3
      },
-     "recall": 0.3183
+     "recall": 0.3183,
+     "limits": {
+      "electricity": 3.2059961986505225,
+      "chilledwater": 2.9871800151618157,
+      "heat": 3.2808282997263642
+     }
     }
    ],
    "options": {

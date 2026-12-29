@@ -1,7 +1,7 @@
 {
- "tests": 59,
- "total": 26,
- "caught": 26,
+ "tests": 85,
+ "total": 54,
+ "caught": 54,
  "mutations": [
   {
    "file": "sql/01_hour_flag.sql",
@@ -131,6 +131,146 @@
   {
    "file": "energywatch/config.py",
    "what": "冷和电一个价",
+   "caught": true
+  },
+  {
+   "file": "energywatch/models.py",
+   "what": "线性回归训练时偷看了当月",
+   "caught": true
+  },
+  {
+   "file": "energywatch/models.py",
+   "what": "树训练时偷看了以后",
+   "caught": true
+  },
+  {
+   "file": "energywatch/evaluate.py",
+   "what": "区间按案例抽，不按楼",
+   "caught": true
+  },
+  {
+   "file": "energywatch/evaluate.py",
+   "what": "宽区间没有抽星期",
+   "caught": true
+  },
+  {
+   "file": "energywatch/evaluate.py",
+   "what": "故障结束以后的报警也算查到",
+   "caught": true
+  },
+  {
+   "file": "energywatch/evaluate.py",
+   "what": "算全园变化时自己算了两遍",
+   "caught": true
+  },
+  {
+   "file": "energywatch/load.py",
+   "what": "一种表合格就留下整栋楼",
+   "caught": true
+  },
+  {
+   "file": "energywatch/load.py",
+   "what": "没有面积的楼也留",
+   "caught": true
+  },
+  {
+   "file": "energywatch/load.py",
+   "what": "蒸汽和热水重复读进来",
+   "caught": true
+  },
+  {
+   "file": "energywatch/load.py",
+   "what": "选站点的门槛放宽",
+   "caught": true
+  },
+  {
+   "file": "energywatch/load.py",
+   "what": "读数一样的两栋楼留错了",
+   "caught": true
+  },
+  {
+   "file": "energywatch/rank.py",
+   "what": "慢慢变差按第一周算",
+   "caught": true
+  },
+  {
+   "file": "energywatch/rank.py",
+   "what": "和同类最高的比，不和中位数比",
+   "caught": true
+  },
+  {
+   "file": "energywatch/rank.py",
+   "what": "同一个星期的几轮当成各不相干",
+   "caught": true
+  },
+  {
+   "file": "energywatch/rank.py",
+   "what": "说坏了几周，其实刚坏",
+   "caught": true
+  },
+  {
+   "file": "energywatch/detect.py",
+   "what": "全天和夜间取了小的",
+   "caught": true
+  },
+  {
+   "file": "energywatch/arrays.py",
+   "what": "2016 年日均里混进了后面的数",
+   "caught": true
+  },
+  {
+   "file": "energywatch/pipeline.py",
+   "what": "说是规则一，其实用了规则二",
+   "caught": true
+  },
+  {
+   "file": "energywatch/config.py",
+   "what": "调参期伸进了留出期",
+   "caught": true
+  },
+  {
+   "file": "sql/02_meter_health.sql",
+   "what": "坏小时只数了缺的",
+   "caught": true
+  },
+  {
+   "file": "sql/03_daily.sql",
+   "what": "夜间算到了早上 8 点",
+   "caught": true
+  },
+  {
+   "file": "sql/09_alarm.sql",
+   "what": "历史只有一天也打分",
+   "caught": true
+  },
+  {
+   "file": "sql/11_priority.sql",
+   "what": "看了两周不是一周",
+   "caught": true
+  },
+  {
+   "file": "sql/12_case_hours.sql",
+   "what": "坏读数也平均进去",
+   "caught": true
+  },
+  {
+   "file": "sql/case/1_which_meter.sql",
+   "what": "没读数的天当成少用",
+   "caught": true
+  },
+  {
+   "file": "sql/case/3_campus.sql",
+   "what": "全天和夜间混在一起平均",
+   "caught": true
+  },
+  {
+   "file": "sql/case/4_history.sql",
+   "what": "出事以后的日子也算过去",
+   "caught": true
+  },
+  {
+   "file": "sql/case/6_place_in_list.sql",
+   "what": "先看报警的那种排法没有生效",
    "caught": true
   }
  ]

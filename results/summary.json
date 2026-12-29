@@ -5,21 +5,27 @@
    "rule1": 0.54989,
    "gap": 0.031798,
    "low": 0.007113,
-   "high": 0.058662
+   "high": 0.058662,
+   "wide_low": -0.004317,
+   "wide_high": 0.06696
   },
   "chilledwater": {
    "boosting": 0.345395,
    "rule1": 0.129934,
    "gap": 0.215461,
    "low": 0.179263,
-   "high": 0.249465
+   "high": 0.249465,
+   "wide_low": 0.139049,
+   "wide_high": 0.290173
   },
   "heat": {
    "boosting": 0.014444,
    "rule1": 0.013333,
    "gap": 0.001111,
    "low": -0.009444,
-   "high": 0.012778
+   "high": 0.012778,
+   "wide_low": -0.013091,
+   "wide_high": 0.017029
   }
  },
  "rule2_minus_rule1_by_meter": {
@@ -28,21 +34,27 @@
    "rule1": 0.54989,
    "gap": -0.035636,
    "low": -0.046615,
-   "high": -0.024657
+   "high": -0.024657,
+   "wide_low": -0.059426,
+   "wide_high": -0.011795
   },
   "chilledwater": {
    "rule2": 0.270833,
    "rule1": 0.129934,
    "gap": 0.140899,
    "low": 0.104139,
-   "high": 0.175452
+   "high": 0.175452,
+   "wide_low": 0.067597,
+   "wide_high": 0.213621
   },
   "heat": {
    "rule2": 0.012222,
    "rule1": 0.013333,
    "gap": -0.001111,
    "low": -0.010556,
-   "high": 0.008333
+   "high": 0.008333,
+   "wide_low": -0.015676,
+   "wide_high": 0.015343
   }
  },
  "electricity_rule1": {
